@@ -4,7 +4,7 @@ data.js stays a separate file at the repo root so the daily refresh only touches
 import pathlib, sys
 
 ROOT = pathlib.Path(__file__).parent
-SITE_URL = "https://sachinms206.github.io/sharp-markets/"   # change to your own domain once it is set up
+SITE_URL = "https://sachinms206.github.io/Sharp-Markets/"   # change to your own domain once it is set up
 NAME = "Sharp Markets"
 DESC = "Markets, on the record. What moved, and why, every trading day after the New York close."
 JS = ["land.js", "core.js", "pages.js", "tools.js", "careers.js", "live.js", "realtime.js"]
