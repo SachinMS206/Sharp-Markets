@@ -4,6 +4,8 @@
 
 Live site: https://sachinms206.github.io/sharp-markets/
 
+Prices stream in the browser: crypto tick by tick from Binance (CoinGecko fallback every 60 s), and indices, yields, FX, commodities, the S&P 500 heatmap, news and the economic calendar through TradingView widgets. Research is written after every New York close.
+
 A single-page markets research site with six desks:
 
 - **Markets**: live markets, dashboards, Fed & rates, calendar, world exchanges (open/closed now), FX, companies

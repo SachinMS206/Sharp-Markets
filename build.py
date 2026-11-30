@@ -7,11 +7,11 @@ ROOT = pathlib.Path(__file__).parent
 SITE_URL = "https://sachinms206.github.io/sharp-markets/"   # change to your own domain once it is set up
 NAME = "Sharp Markets"
 DESC = "Markets, on the record. What moved, and why, every trading day after the New York close."
-JS = ["land.js", "core.js", "pages.js", "tools.js", "careers.js", "live.js"]
+JS = ["land.js", "core.js", "pages.js", "tools.js", "careers.js", "live.js", "realtime.js"]
 
 css = (ROOT / "src/style.css").read_text()
 js = "\n".join((ROOT / "src" / f).read_text() for f in JS)
-js += '\nshell();addEventListener("hashchange",go);go();\n'
+js += '\nshell();liveHeader();addEventListener("hashchange",()=>go());go();cryptoFeed();\n'
 
 stack = ("new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;"
          "while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}})"
