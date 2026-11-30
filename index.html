@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sharp Markets</title><meta name="description" content="Markets, on the record. What moved, and why, every trading day after the New York close.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sharp Markets"><meta property="og:title" content="Sharp Markets: Markets, on the record">
+<meta property="og:description" content="Markets, on the record. What moved, and why, every trading day after the New York close."><meta property="og:url" content="https://sachinms206.github.io/sharp-markets/">
+<meta property="og:image" content="https://sachinms206.github.io/sharp-markets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://sachinms206.github.io/sharp-markets/og.png">
+<link rel="artifact-thumbnail" href="og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>/*
+VOICE: a newspaper of record for markets — calm, exact, nothing shouted.
+IDEA: an engraved broadsheet and its ledger: every figure dated and sourced, "on the record".
+PICTURE: engraved (hatched) charts of the session, and a dot-matrix Earth for the maps.
+COLOUR and TYPE: paper white and ink black, one signal blue; Newsreader for headlines, Inter Tight for the work.
+LAYOUT: masthead and tape, then full-width bands; hubs are draggable maps, tools open mid-use.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf8,#0b0b0c);--panel:light-dark(#ffffff,#141416);--ink:light-dark(#0d0d0f,#ecebe6);
+--mute:light-dark(#5d5d63,#9c9ba3);--line:light-dark(#dcdbd5,#2a2a2e);--soft:light-dark(#f0efea,#1b1b1e);
+--acc:light-dark(#2448f0,#8197ff);--accbg:light-dark(#e8ecff,#1a2048);--up:light-dark(#0b7d47,#3ccf86);--dn:light-dark(#c92a33,#ff6b70);
+--ser:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;font-variant-numeric:tabular-nums}
+a{color:inherit}
+h1,h2,h3{font-family:var(--ser);font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .4em;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5.4vw,60px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:21px}
+p{margin:0 0 1em;max-width:70ch}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:8px;z-index:99;background:var(--ink);color:var(--bg);padding:8px 12px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mute{color:var(--mute)}.small{font-size:14px}.up{color:var(--up)}.dn{color:var(--dn)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:320px}.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+
+/* masthead */
+header.top{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.mast{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 21px var(--ser);white-space:nowrap}
+.logo svg{width:30px;height:30px}
+nav.main{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+nav.main a{text-decoration:none;padding:9px 11px;border-radius:8px;font-size:15px;color:var(--mute)}
+nav.main a:hover{color:var(--ink);background:var(--soft)}nav.main a[aria-current]{color:var(--ink);font-weight:600}
+nav.main a.cta{background:var(--ink);color:var(--bg);margin-left:6px}
+.menu{display:none;margin-left:auto}
+.tape{display:flex;overflow:hidden;border-top:1px solid var(--line);font-size:13.5px;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tape .run{display:flex;width:max-content;gap:28px;padding:7px 0;animation:run 80s linear infinite;padding-left:28px}
+.tape b{font-weight:600}.tape span{display:inline-flex;gap:7px;flex:none}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tape .run{animation:none}}
+@media(max-width:980px){nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:8px max(5vw,16px) 16px;border-bottom:1px solid var(--line)}
+nav.main.open{display:flex}nav.main a{padding:12px}nav.main a.cta{margin:6px 0 0}.menu{display:inline-flex}}
+
+/* controls */
+button,.btn{font:600 15px var(--sans);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:10px 16px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+button:hover,.btn:hover{border-color:var(--ink)}
+.btn.pri,button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.acc,button.acc{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.sm{min-height:34px;padding:5px 11px;font-size:13.5px}
+input,select,textarea{font:16px var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:44px;width:100%}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-size:14px;color:var(--mute);margin:0 0 4px}
+.field{margin-bottom:12px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:820px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chips button{min-height:36px;padding:6px 13px;font-weight:500;border-radius:99px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag{display:inline-block;font-size:12.5px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.note{font-size:13.5px;color:var(--mute);border-left:2px solid var(--line);padding-left:10px;margin:12px 0}
+
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:600;text-align:left;color:var(--mute);font-size:13.5px;border-bottom:1px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+
+/* page heads */
+.phead{border-bottom:1px solid var(--line);padding-bottom:clamp(22px,3vw,36px)}
+.crumbs{font-size:14px;color:var(--mute);margin-bottom:12px}.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.lede{font:400 clamp(19px,2vw,23px)/1.4 var(--ser);color:var(--mute);max-width:46ch}
+.secnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.secnav a{font-size:14px;text-decoration:none;padding:7px 12px;border:1px solid var(--line);border-radius:99px}
+.secnav a:hover{border-color:var(--ink)}
+section.part{border-top:1px solid var(--line);padding-top:28px;margin-top:36px}
+section.part:first-child{border:0;margin:0;padding:0}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,7vw,84px);line-height:.98}
+.hero .fig{min-height:400px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .fig{min-height:300px}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.kpis div{padding:14px 16px;border-left:1px solid var(--line)}.kpis div:first-child{border:0;padding-left:0}
+.kpis b{display:block;font:600 clamp(22px,2.6vw,30px) var(--ser)}.kpis small{color:var(--mute);font-size:13.5px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div:nth-child(3){border:0;padding-left:0}}
+.hubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.hubs a{display:block;text-decoration:none;padding:22px 22px 26px 0;border-bottom:1px solid var(--line);margin-right:22px}
+.hubs a:hover h3{text-decoration:underline}
+.hubs .num{font:600 13px var(--sans);color:var(--acc)}
+@media(max-width:820px){.hubs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.hubs{grid-template-columns:minmax(0,1fr)}}
+
+/* map */
+.mapbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.map{position:relative;height:min(74vh,760px);min-height:460px;border:1px solid var(--line);border-radius:16px;overflow:hidden;touch-action:none;
+background:var(--soft) radial-gradient(circle,var(--line) 1px,transparent 1.3px) 0 0/22px 22px;cursor:grab}
+.map.grabbing{cursor:grabbing}
+.map .world{position:absolute;left:0;top:0;transform-origin:0 0}
+.map svg.links{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.node{position:absolute;width:250px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(0,0,0,.35);user-select:none}
+.node .hd{display:flex;gap:10px;align-items:baseline;padding:12px 14px 8px;cursor:move;border-bottom:1px solid var(--line)}
+.node .hd b{font:600 13px var(--sans);color:var(--acc)}.node .hd a{font:600 19px var(--ser);text-decoration:none}
+.node .hd a:hover{text-decoration:underline}
+.node ul{list-style:none;margin:0;padding:6px 6px 8px}.node li a{display:block;padding:6px 8px;border-radius:7px;text-decoration:none;font-size:14.5px}
+.node li a:hover{background:var(--soft)}
+.node.root{width:280px;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.node.root .hd{border-color:#ffffff22}.node.root .hd a{font-size:26px}.node.root p{padding:8px 14px 12px;margin:0;font-size:14px;opacity:.8}
+.maplist{margin-top:18px}
+.maplist ol{columns:3 240px;padding-left:20px}.maplist li{break-inside:avoid;margin-bottom:12px}
+
+/* charts */
+.chart{position:relative;min-height:280px}.chart>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.chart text{font:12.5px var(--sans);fill:var(--mute)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:5px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-120%);display:none;z-index:3}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:6px}
+.bars .row{display:grid;grid-template-columns:9em minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:5px 0;font-size:14.5px}
+.bars .trk{height:12px;background:var(--soft);border-radius:3px;position:relative}
+.bars .trk i{position:absolute;top:0;bottom:0;border-radius:3px}
+.heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:4px}
+.heat div{padding:12px 10px;border-radius:6px;color:#fff;font-size:14px;min-height:74px}.heat b{display:block;font-size:15px}
+
+/* tools */
+.tool{display:grid;grid-template-columns:minmax(260px,4fr) minmax(0,8fr);gap:24px;align-items:start}
+.tool .inputs{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tool .result{min-width:0}
+.big{font:600 clamp(34px,5vw,56px)/1 var(--ser)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0}
+.stats div{background:var(--panel);padding:12px 14px}.stats small{display:block;color:var(--mute);font-size:13px}.stats b{font-size:19px;white-space:nowrap}
+@media(max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}.tool .result{order:-1}}
+.toolgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.toolgrid a{text-decoration:none;display:block}.toolgrid a .card{height:100%}.toolgrid a:hover .card{border-color:var(--ink)}
+.toolgrid h3{font-size:19px;margin:6px 0}
+.game{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px)}
+.choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:14px 0}
+.choices button.right{background:var(--up);color:#fff;border-color:var(--up)}.choices button.wrong{background:var(--dn);color:#fff;border-color:var(--dn)}
+
+/* research */
+article.note-body{max-width:740px}
+article.note-body p{font:18px/1.65 var(--ser);max-width:none}
+article.note-body h3{margin-top:1.4em}
+.dateline{font-size:14px;color:var(--mute);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:8px 0;margin-bottom:22px}
+
+/* kanban */
+.kan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kan .col{background:var(--soft);border-radius:12px;padding:10px;min-height:200px}
+.kan .col.over{outline:2px dashed var(--acc)}
+.kan h3{font:600 15px var(--sans);display:flex;justify-content:space-between;margin:4px 4px 10px}
+.kc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:grab}
+.kc b{display:block}.kc small{color:var(--mute)}.kc .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+@media(max-width:900px){.kan{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.kan{grid-template-columns:minmax(0,1fr)}}
+
+/* chat */
+.chat{display:flex;flex-direction:column;gap:10px;max-height:520px;overflow:auto;padding:4px}
+.msg{padding:11px 14px;border-radius:12px;max-width:85%;white-space:pre-wrap}
+.msg.ai{background:var(--soft)}.msg.me{background:var(--ink);color:var(--bg);align-self:flex-end}
+
+/* footer */
+footer.foot{border-top:1px solid var(--ink);margin-top:40px}
+.fcols{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:24px}
+.fcols h4{font:600 14px var(--sans);margin:0 0 8px}.fcols a{display:block;text-decoration:none;color:var(--mute);font-size:14.5px;padding:3px 0}.fcols a:hover{color:var(--ink)}
+@media(max-width:820px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.legalline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line);margin-top:24px;padding-top:14px}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:80;padding:16px}
+.modal.open{display:flex}.modal .card{max-width:520px;width:100%;max-height:90vh;overflow:auto}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<noscript><p style="padding:20px">Sharp Markets needs JavaScript to draw its charts and tools.</p></noscript>
+<script src="data.js"></script>
+<script>
+const LAND={rows:71,cols:180,lat0:83,lon0:-179,step:2,b64:"AAAAAAAAHwAfvAAAAAAAAAAAAAAAAAAAAAAAAx37///+AAAAAGoABAAAAAAAAAAAAAIe8P///wAA8AAAAAA0AAAAAAAAAAAwADw////4AAIAAAAAAHAAAAAAAAAAALivwAf//wAAAAADAAP/wAHIAAAAAADsj38AH/+gAAAAAEAH///OAAAAgBgAAfw3/gB/+gAAAgAMHe///+/9gBAP/7/nbdrwD/+AAAH/Ag7H////////8H//////g8H/gAAAf/6//f////////Mf/////9H4D4A+AA+ev///////////AP/////4A0B4AAAD5/////////////Af1////gHgA4AAAP5///////////LwAHgD///gH0AAAAAG4/////////+AMAABAC///4D+AAAAGCx/////////4A4AAAAB////n/gAAAOCR/////////4A4AAAAAf///3/wAAAbH//////////9AgAAAAAP/////gAAADf//////////9AAAAAAAF////0YAAAB///////////8AAAAAAAD////8EAAAB///v///////5AAAAAAAD////+AAAAB/f5f///////wAAAAAAAD////gAAAAfxnwP///////jgAAAAAAD///+AAAAAPCb3///////+AAAAAAAAD///8AAAAAfCJf//////+ECAAAAAAAB///8AAAAAGDRf///////mMAAAAAAAA///8AAAAAH+Ai///////E8AAAAAAAAf//wAAAAAP/AA///////BgAAAAAAAAP//gAAAAAf/73///////gAAAAAAAAAD/AQAAAAAf//9/f/////gAAAAAAAAAF+AQAAAAB///+/n/////AAAAAAAAAAC+AAAAAAB///+fwH///+AAAAAAAAAAAeAwAAAAD////f/D///8gAAAAAAAAAAeGEAAAAD////v+B/j/AAAAAAAAAAAAPMAwAAAD////n+AfB+gAAAAAAAAAAAD8AAAAAD////34AeBfAgAAAAAAAAAAAPAAAAAH////3gAcAfAgAAAAAAAAAAADAAAAAD////6AAcAfgwAAAAAAAAAAABBwAAAD////8wAMATAIAAAAAAAAAAAAr/AAAB/////gAIASAAAAAAAAAAAAAAH/gAAA/////gACAAAIAAAAAAAAAAAAH/8AAAYH///AAAAsGAAAAAAAAAAAAAH/+AAAAB//+AAAAUOAAAAAAAAAAAAAP/+AAAAB//8AAAAc+gAAAAAAAAAAAAP//gAAAD//4AAAAMeBgAAAAAAAAAAAP//8AAAB//wAAAAGdCuAAAAAAAAAAAf///AAAA//wAAAACAAHgAAAAAAAAAAP///gAAA//wAAAAB4AHggAAAAAAAAAH///AAAAf/wAAAAACIDQIAAAAAAAAAH//+AAAAf/wAAAAAAAAAAAAAAAAAAAD//+AAAA//wgAAAAABxAAAAAAAAAAAD//8AAAA//wgAAAAAHxgBAAAAAAAAAA//8AAAA//zgAAAAAf/gAAAAAAAAAAAf/8AAAA//DgAAAAAf/gAAAAAAAAAAAf/8AAAAf/DAAAAAD//4CAAAAAAAAAAf/wAAAAf/DAAAAAH//4AAAAAAAAAAAf/AAAAAf+DAAAAAH//8AAAAAAAAAAAf/AAAAAP8AAAAAAH//+AAAAAAAAAAA/+AAAAAP8AAAAAAH//+AAAAAAAAAAA/8AAAAAH4AAAAAAD//+AAAAAAAAAAA/8AAAAAHwAAAAAADwf8AAAAAAAAAAA/gAAAAAAAAAAAAACAP4AAAAAAAAAAB/wAAAAAAAAAAAAAAAD4AEAAAAAAAAB+AAAAAAAAAAAAAAAAAAAGAAAAAAAAB6AAAAAAAAAAAAAAAAAwAMAAAAAAAAA8AAAAAAAAAAAAAAAAAQAYAAAAAAAAB4AAAAAAAAAAAAAAAAAAAwAAAAAAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAACAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="};
+
+/* ===== helpers ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf=(v,d=2)=>v==null||!isFinite(v)?"—":Number(v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=(v,d=2,suf="%")=>v==null||!isFinite(v)?"—":(v>0?"+":v<0?"−":"")+nf(Math.abs(v),d)+suf;
+const cl=v=>v==null?"":v>0?"up":v<0?"dn":"";
+const store={get(k,d){try{const v=localStorage.getItem("daybook:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("daybook:"+k,JSON.stringify(v))}catch(e){}}};
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())}
+/* Brownian bridge (in logs) through recorded anchors */
+function bridge(p){const n=p.x.length,r=rng(p.seed),out=new Array(n);
+ for(let k=0;k<p.anch.length-1;k++){const[i0,v0]=p.anch[k],[i1,v1]=p.anch[k+1],m=i1-i0,w=[0];
+  for(let j=1;j<=m;j++)w.push(w[j-1]+gauss(r)*p.vol);
+  for(let j=0;j<=m;j++){const t=j/m;out[i0+j]=Math.exp(Math.log(v0)*(1-t)+Math.log(v1)*t+(w[j]-t*w[m]))}}
+ return out}
+const SERIES={};for(const k in PATHS)SERIES[k]=bridge(PATHS[k]);
+const instById=id=>INST.find(i=>i.id===id);
+function fmtInst(i,v=i.last){if(v==null)return"—";const s=nf(v,i.dp);return i.unit==="%"?s+"%":i.unit==="$"?"$"+s:s}
+function srcLink(k){const s=SOURCES[k];return s?`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`:""}
+
+/* ===== charts ===== */
+const OBS=[];
+function observe(el,fn){const ro=new ResizeObserver(()=>fn());ro.observe(el);OBS.push(ro);fn()}
+function nice(lo,hi,n=5){const sp=(hi-lo)/n,p=Math.pow(10,Math.floor(Math.log10(sp))),m=sp/p,st=(m<1.5?1:m<3?2:m<7?5:10)*p,out=[];
+ for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st)out.push(+v.toFixed(10));return out}
+/* line / bar chart. o={x,series:[{name,data,color,dash,fill}],yf,hatch,marks,zero,kind,minY,maxY,ref} */
+function chart(el,o){el.classList.add("chart");el.innerHTML='<svg role="img"></svg><div class="tip"></div>';const s=el.firstChild,tip=el.lastChild;
+ if(o.label)s.setAttribute("aria-label",o.label);
+ const yf=o.yf||(v=>nf(v,2));let geo=null;
+ const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;const sm=W<520,n=o.x.length;
+  const P={l:sm?44:62,r:sm?8:16,t:12,b:sm?26:32};
+  const all=o.series.flatMap(q=>q.data).filter(v=>v!=null&&isFinite(v));
+  let lo=o.minY??Math.min(...all),hi=o.maxY??Math.max(...all);if(o.zero||o.kind==="bar"){lo=Math.min(lo,0);hi=Math.max(hi,0)}
+  if(o.ref!=null){lo=Math.min(lo,o.ref);hi=Math.max(hi,o.ref)}
+  const pad=(hi-lo)*.08||Math.abs(hi)*.05||1;if(o.minY==null)lo-=pad;if(o.maxY==null)hi+=pad;
+  const bw=o.kind==="bar"?(W-P.l-P.r)/n:0;
+  const X=i=>o.kind==="bar"?P.l+bw*(i+.5):P.l+(n<2?0:i*(W-P.l-P.r)/(n-1)),Y=v=>P.t+(hi-v)*(H-P.t-P.b)/(hi-lo);
+  let h="";
+  if(o.hatch)h+=`<defs><pattern id="ht${o.hatch}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="1.1" opacity=".55"/></pattern></defs>`;
+  for(const t of nice(lo,hi,sm?3:5)){const y=Y(t);h+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${P.l-8}" y="${y+4}" text-anchor="end">${esc(yf(t))}</text>`}
+  if(o.ref!=null)h+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" stroke="var(--ink)" stroke-dasharray="3 3"/>`;
+  const step=Math.max(1,Math.ceil(n/(sm?3:6)));
+  for(let i=0;i<n;i+=step)h+=`<text x="${X(i)}" y="${H-8}" text-anchor="${i===0&&o.kind!=="bar"?"start":"middle"}">${esc(o.x[i])}</text>`;
+  o.series.forEach((q,si)=>{const c=q.color||"var(--ink)";
+   if(o.kind==="bar"){q.data.forEach((v,i)=>{if(v==null)return;const y0=Y(0),y=Y(v);h+=`<rect x="${X(i)-bw*.36}" width="${bw*.72}" y="${Math.min(y,y0)}" height="${Math.max(1,Math.abs(y0-y))}" fill="${q.colorFn?q.colorFn(v,i):c}" rx="2"/>`});return}
+   let d="";q.data.forEach((v,i)=>{if(v==null)return;d+=(d?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)});
+   if(o.hatch&&si===0){const fi=q.data.findIndex(v=>v!=null);h+=`<path d="${d}L${X(n-1)} ${H-P.b}L${X(fi)} ${H-P.b}Z" fill="url(#ht${o.hatch})" style="color:${c}"/>`}
+   h+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${o.hatch&&si===0?2.6:2}" ${q.dash?'stroke-dasharray="5 4"':""} stroke-linejoin="round"/>`;
+   if(o.marks&&si===0)for(const i of o.marks){if(q.data[i]==null)continue;h+=`<circle cx="${X(i)}" cy="${Y(q.data[i])}" r="4.2" fill="var(--bg)" stroke="${c}" stroke-width="2"/>`}
+   if(o.endLabel&&si===0){const i=n-1;h+=`<circle cx="${X(i)}" cy="${Y(q.data[i])}" r="4.5" fill="${c}"/>`}
+  });
+  h+=`<line class="hv" y1="${P.t}" y2="${H-P.b}" stroke="var(--mute)" stroke-dasharray="2 3" visibility="hidden"/>`;
+  s.innerHTML=h;geo={X,n,P,W}};
+ observe(el,draw);
+ el.onpointermove=e=>{if(!geo)return;const r=el.getBoundingClientRect(),x=e.clientX-r.left;let i;
+  if(o.kind==="bar")i=Math.floor((x-geo.P.l)/((geo.W-geo.P.l-geo.P.r)/geo.n));else i=Math.round((x-geo.P.l)/((geo.W-geo.P.l-geo.P.r)/Math.max(1,geo.n-1)));
+  if(i<0||i>=geo.n){el.onpointerleave();return}
+  const ln=s.querySelector(".hv");ln.setAttribute("x1",geo.X(i));ln.setAttribute("x2",geo.X(i));ln.setAttribute("visibility","visible");
+  tip.style.display="block";tip.style.left=Math.min(Math.max(geo.X(i),70),geo.W-70)+"px";tip.style.top=(e.clientY-r.top)+"px";
+  tip.textContent=o.x[i]+"  "+o.series.map(q=>(o.series.length>1?q.name+" ":"")+(q.data[i]==null?"—":yf(q.data[i]))).join("  ·  ")+(o.marks&&o.marks.includes(i)?"  (recorded)":"")};
+ el.onpointerleave=()=>{tip.style.display="none";const ln=s.querySelector(".hv");if(ln)ln.setAttribute("visibility","hidden")};
+}
+/* xy chart: o={series:[{pts,color,dots,name,w}],xf,yf,xl,yl,points:[{x,y,label,color}]} */
+function xy(el,o){el.classList.add("chart");el.innerHTML="<svg></svg>";const s=el.firstChild;
+ const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;const sm=W<520,P={l:sm?46:62,r:14,t:12,b:sm?40:44};
+  const xs=o.series.flatMap(q=>q.pts.map(p=>p[0])).concat((o.points||[]).map(p=>p.x)),ys=o.series.flatMap(q=>q.pts.map(p=>p[1])).concat((o.points||[]).map(p=>p.y));
+  let x0=o.x0??Math.min(...xs),x1=Math.max(...xs),y0=o.y0??Math.min(...ys),y1=Math.max(...ys);const px=(x1-x0)*.06||1,py=(y1-y0)*.08||1;if(o.x0==null)x0-=px;x1+=px;if(o.y0==null)y0-=py;y1+=py;
+  const X=v=>P.l+(v-x0)*(W-P.l-P.r)/(x1-x0),Y=v=>P.t+(y1-v)*(H-P.t-P.b)/(y1-y0);let h="";
+  for(const t of nice(y0,y1,sm?3:5))h+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${P.l-8}" y="${Y(t)+4}" text-anchor="end">${esc((o.yf||nf)(t))}</text>`;
+  for(const t of nice(x0,x1,sm?3:6))h+=`<text x="${X(t)}" y="${H-P.b+18}" text-anchor="middle">${esc((o.xf||nf)(t))}</text>`;
+  if(o.xl)h+=`<text x="${(W+P.l)/2}" y="${H-4}" text-anchor="middle">${esc(o.xl)}</text>`;
+  if(o.zeroY&&y0<0&&y1>0)h+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)"/>`;
+  for(const q of o.series){if(q.dots){for(const p of q.pts)h+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${q.r||2.6}" fill="${q.color}" opacity="${q.op||.6}"/>`}
+   else h+=`<path d="${q.pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("")}" fill="none" stroke="${q.color}" stroke-width="${q.w||2.2}" ${q.dash?'stroke-dasharray="5 4"':""}/>`}
+  for(const p of o.points||[])h+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="6" fill="${p.color||"var(--acc)"}" stroke="var(--bg)" stroke-width="2"/><text x="${X(p.x)+(X(p.x)>W-140?-10:10)}" y="${Y(p.y)-10}" text-anchor="${X(p.x)>W-140?"end":"start"}" style="fill:var(--ink);font-weight:600">${esc(p.label)}</text>`;
+  s.innerHTML=h};observe(el,draw)}
+function spark(data,color="currentColor",w=120,h=32){const lo=Math.min(...data),hi=Math.max(...data),n=data.length;
+ return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${data.map((v,i)=>(i?"L":"M")+(i*w/(n-1)).toFixed(1)+" "+(h-2-(v-lo)/(hi-lo||1)*(h-4)).toFixed(1)).join("")}" fill="none" stroke="${color}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`}
+const heatC=(v,scale=3)=>{if(v==null)return"#77777a";const t=Math.min(1,Math.abs(v)/scale);return v>=0?`rgb(${Math.round(40-20*t)},${Math.round(120+20*t)},${Math.round(80-10*t)})`:`rgb(${Math.round(150+60*t)},${Math.round(60-25*t)},${Math.round(64-20*t)})`};
+
+/* ===== dot-matrix Earth ===== */
+let LANDPATH=null;
+function landPath(){if(LANDPATH)return LANDPATH;const bin=atob(LAND.b64);let d="",k=0;
+ for(let r=0;r<LAND.rows;r++)for(let c=0;c<LAND.cols;c++,k++){if(bin.charCodeAt(k>>3)>>(7-(k&7))&1)d+=`M${c*2+1} ${r*2+1}h0`}
+ return LANDPATH=d}
+const geoX=lon=>(lon+180),geoY=lat=>(83-lat)+1;
+/* markers: [{lat,lon,label,color,size,id}] */
+function earth(markers=[],opts={}){const H=(LAND.rows*2+2);
+ return `<svg class="earth" viewBox="0 0 360 ${H}" width="100%" role="img" aria-label="${esc(opts.label||"Map of the world")}" style="display:block">
+ <path d="${landPath()}" stroke="var(--mute)" stroke-opacity=".45" stroke-width="1.15" stroke-linecap="round"/>
+ ${markers.map(m=>`<g ${m.id?`data-id="${esc(m.id)}" style="cursor:pointer"`:""}><circle cx="${geoX(m.lon)}" cy="${geoY(m.lat)}" r="${m.size||2.6}" fill="${m.color||"var(--acc)"}" stroke="var(--bg)" stroke-width=".7"><title>${esc(m.label)}</title></circle>${m.text?`<text x="${geoX(m.lon)+(m.left?-4:4)}" y="${geoY(m.lat)+1.6}" text-anchor="${m.left?"end":"start"}" style="font:600 4.4px var(--sans);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:1.2">${esc(m.text)}</text>`:""}</g>`).join("")}</svg>`}
+
+/* ===== the draggable, zoomable map used by hubs ===== */
+function hubMap(el,key,root,nodes){
+ const def=(i,n)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[800+Math.cos(a)*470-125,560+Math.sin(a)*330-90]};
+ let pos=store.get("map:"+key,null)||{};nodes.forEach((nd,i)=>{if(!pos[nd.href])pos[nd.href]=def(i,nodes.length)});
+ el.innerHTML=`<div class="mapbar"><button class="sm" data-z="1.2" aria-label="Zoom in">＋ Zoom in</button><button class="sm" data-z="0.83" aria-label="Zoom out">− Zoom out</button><button class="sm" data-fit>Fit</button><button class="sm" data-reset>Reset layout</button><span class="mute small">Drag a section where you like. Pinch, or Ctrl + scroll, to zoom.</span></div>
+ <div class="map" tabindex="0" aria-label="${esc(root.t)} map"><div class="world"><svg class="links" width="1600" height="1120"></svg>
+ <div class="node root" style="left:${800-140}px;top:${560-70}px"><div class="hd"><a href="#${root.href}">${esc(root.t)}</a></div><p>${esc(root.d)}</p></div>
+ ${nodes.map((nd,i)=>`<div class="node" data-h="${nd.href}" style="left:${pos[nd.href][0]}px;top:${pos[nd.href][1]}px"><div class="hd"><b>${i+1}</b><a href="#${nd.href}">${esc(nd.t)}</a></div><ul>${nd.links.map(l=>`<li><a href="#${l[1]}">${esc(l[0])}</a></li>`).join("")}</ul></div>`).join("")}</div></div>
+ <details class="maplist"><summary class="small mute" style="cursor:pointer;padding:8px 0">Prefer a list?</summary><ol>${nodes.map(nd=>`<li><a href="#${nd.href}"><b>${esc(nd.t)}</b></a><br>${nd.links.map(l=>`<a class="small mute" href="#${l[1]}">${esc(l[0])}</a>`).join(" · ")}</li>`).join("")}</ol></details>`;
+ const map=$(".map",el),world=$(".world",el),svg=$("svg.links",el);let tx=0,ty=0,sc=1;
+ const apply=()=>world.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;
+ const links=()=>{const r=$(".node.root",el),cx=r.offsetLeft+r.offsetWidth/2,cy=r.offsetTop+r.offsetHeight/2;
+  svg.innerHTML=$$(".node[data-h]",el).map(n=>{const nx=n.offsetLeft+n.offsetWidth/2,ny=n.offsetTop+n.offsetHeight/2;return `<path d="M${cx} ${cy}C${(cx+nx)/2} ${cy} ${(cx+nx)/2} ${ny} ${nx} ${ny}" fill="none" stroke="var(--mute)" stroke-opacity=".5" stroke-width="1.4" stroke-dasharray="4 5"/>`}).join("")};
+ const fit=()=>{const ns=$$(".node",el);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const n of ns){x0=Math.min(x0,n.offsetLeft);y0=Math.min(y0,n.offsetTop);x1=Math.max(x1,n.offsetLeft+n.offsetWidth);y1=Math.max(y1,n.offsetTop+n.offsetHeight)}
+  const W=map.clientWidth,H=map.clientHeight;sc=Math.min(1.15,Math.min((W-40)/(x1-x0),(H-40)/(y1-y0)));tx=(W-(x1-x0)*sc)/2-x0*sc;ty=(H-(y1-y0)*sc)/2-y0*sc;apply()};
+ const zoom=(f,cx=map.clientWidth/2,cy=map.clientHeight/2)=>{const n=Math.min(2.5,Math.max(.3,sc*f));tx=cx-(cx-tx)*n/sc;ty=cy-(cy-ty)*n/sc;sc=n;apply()};
+ $$("[data-z]",el).forEach(b=>b.onclick=()=>zoom(+b.dataset.z));$("[data-fit]",el).onclick=fit;
+ $("[data-reset]",el).onclick=()=>{pos={};$$(".node[data-h]",el).forEach((n,i)=>{const p=def(i,nodes.length);pos[n.dataset.h]=p;n.style.left=p[0]+"px";n.style.top=p[1]+"px"});store.set("map:"+key,null);links();fit()};
+ map.addEventListener("wheel",e=>{e.preventDefault();const r=map.getBoundingClientRect();if(e.ctrlKey||e.metaKey)zoom(Math.exp(-e.deltaY*.01),e.clientX-r.left,e.clientY-r.top);else{tx-=e.deltaX;ty-=e.deltaY;apply()}},{passive:false});
+ const pts=new Map();let drag=null,pinch=null;
+ map.addEventListener("pointerdown",e=>{if(e.target.closest("a"))return;pts.set(e.pointerId,[e.clientX,e.clientY]);map.setPointerCapture(e.pointerId);
+  if(pts.size===2){const[a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),sc};drag=null;return}
+  const nd=e.target.closest(".node[data-h]");drag=nd&&e.target.closest(".hd")?{nd,x:e.clientX,y:e.clientY,l:nd.offsetLeft,t:nd.offsetTop}:{pan:1,x:e.clientX,y:e.clientY,tx,ty};map.classList.add("grabbing")});
+ map.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pinch&&pts.size===2){const[a,b]=[...pts.values()],r=map.getBoundingClientRect();zoom(pinch.sc*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d/sc,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);return}
+  if(!drag)return;if(drag.pan){tx=drag.tx+e.clientX-drag.x;ty=drag.ty+e.clientY-drag.y;apply()}else{const l=drag.l+(e.clientX-drag.x)/sc,t=drag.t+(e.clientY-drag.y)/sc;drag.nd.style.left=l+"px";drag.nd.style.top=t+"px";pos[drag.nd.dataset.h]=[l,t];links()}});
+ const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(drag&&!drag.pan)store.set("map:"+key,pos);drag=null;map.classList.remove("grabbing")};
+ map.addEventListener("pointerup",up);map.addEventListener("pointercancel",up);
+ map.addEventListener("keydown",e=>{const k={ArrowLeft:[40,0],ArrowRight:[-40,0],ArrowUp:[0,40],ArrowDown:[0,-40]}[e.key];if(k){tx+=k[0];ty+=k[1];apply();e.preventDefault()}if(e.key==="+"||e.key==="=")zoom(1.2);if(e.key==="-")zoom(.83)});
+ requestAnimationFrame(()=>{links();fit()});observe(map,()=>{});
+}
+
+/* ===== page scaffolding ===== */
+const ROUTES={},SECMAP={};
+function route(name,o){ROUTES[name]=o;(o.secs||[]).forEach(s=>SECMAP[s]=name)}
+function head(o){return `<div class="band phead"><div class="wrap"><div class="crumbs"><a href="#home">${SITE.name}</a>${o.hub?` / <a href="#${o.hub[1]}">${esc(o.hub[0])}</a>`:""}</div><h1>${esc(o.t)}</h1>${o.d?`<p class="lede">${esc(o.d)}</p>`:""}${o.nav?`<nav class="secnav" aria-label="On this page">${o.nav.map(n=>`<a href="#${n[1]}">${esc(n[0])}</a>`).join("")}</nav>`:""}</div></div>`}
+const asofLine=(extra="")=>`<p class="note">On the record: ${ASOF}.${extra?" "+extra:""}</p>`;
+const MODELLED="Circles are recorded closes; the path between them is modelled.";
+
+const NAV=[["Markets","markets"],["Research","research"],["Hedge Fund Data","hedge-fund-data"],["Tools","tools"],["Crypto","crypto"],["Careers","careers"]];
+const LOGO=`<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--ink)"/><path d="M7 24 L13 9 L16 16 L19 12 L25 24" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 27.5h18" stroke="var(--bg)" stroke-width="1.2" opacity=".6"/></svg>`;
+function shell(){
+ const tape=INST.filter(i=>i.last!=null).map(i=>`<span><b>${esc(i.name.replace(/ \(.+\)/,""))}</b>${fmtInst(i)}<em class="${cl(i.day??i.mon)}" style="font-style:normal">${i.day!=null?sg(i.day):i.mon!=null?sg(i.mon)+" "+MONTH_LABEL:""}</em></span>`).join("");
+ document.body.insertAdjacentHTML("afterbegin",`<a class="skip" href="#main" id="skiplink">Skip to content</a>
+ <header class="top"><div class="mast" style="position:relative"><a class="logo" href="#home">${LOGO}${SITE.name}</a>
+ <button class="menu sm" aria-expanded="false" aria-controls="mainnav">Menu</button>
+ <nav class="main" id="mainnav" aria-label="Main">${NAV.map(n=>`<a href="#${n[1]}">${n[0]}</a>`).join("")}<a class="cta" href="#contact">Contact us</a></nav></div>
+ <div class="tape" aria-label="Closing levels"><div class="run">${tape}${tape}</div></div></header><main id="main" tabindex="-1"></main>
+ <footer class="foot band"><div class="wrap"><div class="fcols">
+ <div><a class="logo" href="#home">${LOGO}${SITE.name}</a><p class="mute small" style="margin-top:10px">Research on US and global markets. What moved, and why, every trading day after the New York close.</p><a class="btn" href="#contact">Contact us</a></div>
+ <div><h4>Markets</h4><a href="#markets">All markets</a><a href="#live-markets">Live Markets</a><a href="#fed-rates">Fed &amp; Rates</a><a href="#calendar">Calendar</a><h4 style="margin-top:14px">Research</h4><a href="#research">All research</a><a href="#daily-note">Daily note</a></div>
+ <div><h4>Hedge Fund Data</h4><a href="#hedge-fund-data">All eight screens</a><h4 style="margin-top:14px">Tools</h4><a href="#tools">All tools</a><a href="#lab">Lab</a><a href="#simulators">Simulators</a></div>
+ <div><h4>Crypto</h4><a href="#crypto-exchanges">Where it trades</a><a href="#crypto-prices">Prices</a><a href="#crypto-bitcoin">Bitcoin</a><a href="#crypto-derivatives">Derivatives</a><a href="#crypto-network">Network</a><a href="#crypto-stablecoins">Stablecoins &amp; DeFi</a></div>
+ <div><h4>Careers</h4><a href="#careers">All of Careers</a><a href="#application-tracker">Application tracker</a><h4 style="margin-top:14px">${SITE.name}</h4><a href="#methodology">Methodology</a><a href="#sources">Data sources</a><a href="#legal">Legal notice</a><a href="#privacy">Privacy and cookies</a></div></div>
+ <div class="legalline"><span>© 2026 ${SITE.name}</span><span><a href="#legal">For information only. Not investment advice.</a></span></div></div></footer>`);
+ const mb=$(".menu"),nv=$("#mainnav");mb.onclick=()=>{const o=nv.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
+ $("#skiplink").onclick=e=>{e.preventDefault();$("#main").focus()};
+}
+let CUR="";
+function go(){const h=(location.hash||"#home").slice(1)||"home";let name=ROUTES[h]?h:SECMAP[h];if(!name){name="home"}
+ $("#mainnav").classList.remove("open");
+ if(name!==CUR){OBS.splice(0).forEach(o=>o.disconnect());if(window.__cleanup){window.__cleanup();window.__cleanup=null}
+  const r=ROUTES[name],m=$("#main");m.innerHTML=r.html();document.title=name==="home"?SITE.name:(r.title+": "+SITE.name);
+  $$("#mainnav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+(r.top||name)));
+  try{r.init&&r.init(m)}catch(e){console.error(e)}CUR=name}
+ if(h!==name){const t=document.getElementById(h);if(t)setTimeout(()=>t.scrollIntoView({behavior:"smooth",block:"start"}),30)}else window.scrollTo(0,0)}
+
+/* ===== Home ===== */
+const HUBS=[
+ ["Markets","markets","Prices, rates and what is coming.","Live markets, dashboards, the Fed, the calendar, the world's exchanges, currencies and companies."],
+ ["Research","research","What happened and why, after every close.","The daily note, the library, the chart of the day, central banks, recession watch and market history."],
+ ["Hedge Fund Data","hedge-fund-data","What ships, jets, satellites, filings, bets and readers show.","Eight kinds of alternative data, before it reaches the prices."],
+ ["Tools","tools","Twenty tools that run in your browser.","Eleven calculators for options, bonds, risk and valuation; nine market simulators."],
+ ["Crypto","crypto","Where the coins trade, what they are worth and how their networks run.","Venues around the Earth, prices, bitcoin, derivatives, networks, stablecoins."],
+ ["Careers","careers","For students breaking into markets.","Interview prep, a mock interview, the guide, the recruiting calendar, the firms and your tracker."]];
+route("home",{title:SITE.name,html:()=>{const k=["spx","us10y","dxy","btc"].map(instById);
+ return `<div class="band"><div class="wrap hero"><div><h1>Markets, on the record.</h1><p class="lede">What moved, and why. Every trading day, after the New York close.</p>
+ <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn pri" href="#live-markets">Live Markets</a><a class="btn" href="#daily-note">Read today's note</a></p>
+ <p class="small mute" style="margin-top:18px">${ASOF}</p></div>
+ <figure style="margin:0"><div class="fig" id="heroC"></div><figcaption class="small mute">S&amp;P 500 through November: −3.1% on the month, +0.65% on its last day to 7,344.73. ${MODELLED}</figcaption></figure></div></div>
+ <div class="band" style="padding-top:0"><div class="wrap"><div class="kpis">${k.map(i=>`<div><small>${esc(i.name)}</small><b>${fmtInst(i)}</b><small class="${cl(i.day??i.mon)}">${i.day!=null?sg(i.day)+" today":""}${i.mon!=null?(i.day!=null?" · ":"")+(i.bp?sg(i.mon*100,1," bp"):sg(i.mon))+" in "+MONTH_LABEL:""}</small></div>`).join("")}</div>
+ <div class="grid g3" style="margin-top:28px">
+ <div><h3>Stocks snapped back, the month did not</h3><p class="mute">The Nasdaq rose 1.45% on Monday but lost 3.8% in November, its second monthly fall in a row. All three benchmarks were in a correction at one point.</p></div>
+ <div><h3>A hike is priced for 9 December</h3><p class="mute">Futures give a quarter-point Fed increase roughly 85–89% odds. The 10-year sits near 4.94%, back where it started the month.</p></div>
+ <div><h3>Dollar up, bitcoin down</h3><p class="mute">The dollar index gained 2.1% to a 22-month high. Bitcoin fell about 23% in November, its worst month of 2026.</p></div></div>
+ <p><a href="#daily-note">The full note →</a></p></div></div>
+ <div class="band" style="background:var(--soft)"><div class="wrap"><h2>Six desks, one record</h2><div class="hubs">${HUBS.map((h,i)=>`<a href="#${h[1]}"><span class="num">${i+1}</span><h3>${h[0]}</h3><p class="mute" style="margin:0">${h[2]}</p><p class="small mute" style="margin:6px 0 0">${h[3]}</p></a>`).join("")}</div></div></div>
+ <div class="band"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap"><h2 style="margin:0">On the record, every trading day.</h2><a class="btn pri" href="#contact">Contact us</a></div></div>`},
+ init(){const d=SERIES.spx;chart($("#heroC"),{x:TD,series:[{name:"S&P 500",data:d,color:"var(--ink)"}],hatch:"h",marks:[0,19,20],yf:v=>nf(v,0),label:"S&P 500 in November 2026"})}});
+
+/* ===== Markets hub ===== */
+route("markets",{title:"Markets",html:()=>head({t:"Markets",d:"Prices, rates and what is coming."})+`<div class="band"><div class="wrap" id="hm"></div></div>`,
+ init(){hubMap($("#hm"),"markets",{t:"Markets",href:"live-markets",d:"Twenty-seven markets, sixteen exchanges, four central banks, on one map."},[
+  {t:"Live Markets",href:"live-markets",links:[["Chart","lm-chart"],["Market overview","lm-overview"],["Movers","lm-movers"],["Heatmap","lm-heatmap"],["World economy","lm-world"],["Currencies","lm-fx"],["Screener","lm-screener"]]},
+  {t:"Dashboards",href:"dashboards",links:[["Rates","db-rates"],["Macro","db-macro"],["Equities","db-equities"],["Cross-asset","db-cross"]]},
+  {t:"Fed & Rates",href:"fed-rates",links:[["Policy rate","fr-policy"],["What markets price","fr-pricing"],["Yield curve","fr-curve"],["Real rates","fr-real"]]},
+  {t:"Calendar",href:"calendar",links:[["This week","cal-week"],["Central banks","cal-cb"],["Earnings","cal-earn"]]},
+  {t:"World",href:"world",links:[["The Earth","w-earth"],["Each market","w-markets"],["Every figure","w-figures"]]},
+  {t:"FX",href:"fx",links:[["Every pair","fx-pairs"],["Charts","fx-charts"]]},
+  {t:"Companies",href:"companies",links:[["Technology","co-technology"],["Financials","co-financials"],["Health care","co-health-care"],["Energy","co-energy"]]}])}});
+
+/* Live Markets */
+const CHARTABLE=[["spx","S&P 500"],["ccmp","Nasdaq Composite"],["indu","Dow Jones"],["us10y","US 10-year yield"],["dxy","Dollar index"],["eurusd","EUR/USD"],["usdjpy","USD/JPY"],["gold","Gold"],["btc","Bitcoin"],["eth","Ether"]];
+function overviewTable(rows){return `<div class="scroll"><table class="stack"><thead><tr><th>Market</th><th class="n">Last</th><th class="n">Day</th><th class="n">${MONTH_LABEL} to date</th><th>Source</th></tr></thead><tbody>${rows.map(i=>`<tr><td>${esc(i.name)}${i.note?`<br><span class="small mute">${esc(i.note)}</span>`:""}</td><td class="n">${fmtInst(i)}</td><td class="n ${cl(i.day)}">${sg(i.day)}</td><td class="n ${cl(i.mon)}">${i.bp?sg(i.mon*100,1," bp"):sg(i.mon)}</td><td class="small mute">${srcLink(i.src)}</td></tr>`).join("")}</tbody></table></div>`}
+route("live-markets",{title:"Live Markets",top:"markets",secs:["lm-chart","lm-overview","lm-movers","lm-heatmap","lm-world","lm-fx","lm-screener","lm-live"],
+ html:()=>head({t:"Live Markets",hub:["Markets","markets"],d:"Indices, shares, currencies, commodities, bonds and crypto, as they closed.",nav:[["Chart","lm-chart"],["Overview","lm-overview"],["Movers","lm-movers"],["Heatmap","lm-heatmap"],["World economy","lm-world"],["Currencies","lm-fx"],["Screener","lm-screener"],["Live feed","lm-live"]]})+
+ `<div class="band"><div class="wrap">
+ <section class="part" id="lm-chart"><h2>Chart</h2><div class="grid g2" style="max-width:640px"><div class="field"><label for="c1">Market</label><select id="c1">${CHARTABLE.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("")}</select></div><div class="field"><label for="c2">Compare with</label><select id="c2"><option value="">Nothing</option>${CHARTABLE.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("")}</select></div></div>
+ <div id="cTitle" class="big" style="font-size:clamp(28px,4vw,42px)"></div><div id="cSub" class="mute" style="margin:6px 0 10px"></div><div class="chart" id="cMain" style="min-height:360px"></div><div class="legend" id="cLeg"></div><p class="note">${MODELLED} Compared markets are rebased to 100 at the start of November.</p></section>
+ <section class="part" id="lm-overview"><h2>Market overview</h2><div class="chips" id="ovChips"></div><div id="ovT"></div>${asofLine()}</section>
+ <section class="part" id="lm-movers"><h2>Movers</h2><p class="mute">Ranked by recorded change. Choose the day or the month.</p><div class="chips" id="mvChips"><button aria-pressed="true" data-k="day">Today</button><button aria-pressed="false" data-k="mon">${MONTH_LABEL} to date</button></div><div class="grid g2"><div><h3 class="up">Up most</h3><div class="bars" id="mvUp"></div></div><div><h3 class="dn">Down most</h3><div class="bars" id="mvDn"></div></div></div></section>
+ <section class="part" id="lm-heatmap"><h2>Heatmap</h2><p class="mute">Every market with a recorded month-to-date change, coloured by size of move. Select one to chart it.</p><div class="heat" id="heat"></div></section>
+ <section class="part" id="lm-world"><h2>World economy</h2>${worldEconomy()}</section>
+ <section class="part" id="lm-fx"><h2>Currencies</h2><p class="mute">Each row currency priced in each column currency, from the recorded pairs.</p>${fxMatrix()}</section>
+ <section class="part" id="lm-screener"><h2>Screener</h2><div class="grid g3" style="max-width:820px"><div class="field"><label for="scQ">Search</label><input id="scQ" placeholder="e.g. yield, gold, Nasdaq"></div><div class="field"><label for="scC">Asset class</label><select id="scC"><option value="">All</option>${[...new Set(INST.map(i=>i.cls))].map(c=>`<option>${c}</option>`).join("")}</select></div><div class="field"><label for="scM">${MONTH_LABEL} change at least (%)</label><input id="scM" type="number" step="0.5" placeholder="any"></div></div><div class="scroll"><table id="scT"></table></div></section>
+ <section class="part" id="lm-live"><h2>Live feed</h2><p class="mute">On your own domain this panel draws TradingView's live chart. Where outside scripts are blocked it stays on the record above.</p><div id="tv" style="height:480px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center" class="mute small">Connecting to TradingView…</div><p class="small" style="margin-top:8px"><a href="https://www.tradingview.com/markets/" target="_blank" rel="noopener">Track all markets on TradingView</a></p></section>
+ </div></div>`,
+ init(){const draw=()=>{const a=$("#c1").value,b=$("#c2").value,ia=instById(a),A=SERIES[a];
+   $("#cTitle").textContent=(CHARTABLE.find(c=>c[0]===a)[1])+"  "+fmtInst(ia,A[A.length-1]);
+   const ch=(A[A.length-1]/A[0]-1)*100;$("#cSub").innerHTML=`<span class="${cl(ch)}">${a==="us10y"?sg((A[A.length-1]-A[0])*100,1," bp"):sg(ch)}</span> since ${PATHS[a].x[0]}`;
+   if(b&&b!==a&&PATHS[a].x.length===PATHS[b].x.length){const B=SERIES[b],r=s=>s.map(v=>v/s[0]*100);chart($("#cMain"),{x:PATHS[a].x,series:[{name:CHARTABLE.find(c=>c[0]===a)[1],data:r(A),color:"var(--ink)"},{name:CHARTABLE.find(c=>c[0]===b)[1],data:r(B),color:"var(--acc)"}],ref:100,yf:v=>nf(v,1)});
+    $("#cLeg").innerHTML=`<span><i style="background:var(--ink)"></i>${esc(CHARTABLE.find(c=>c[0]===a)[1])}</span><span><i style="background:var(--acc)"></i>${esc(CHARTABLE.find(c=>c[0]===b)[1])}</span>`}
+   else{chart($("#cMain"),{x:PATHS[a].x,series:[{name:a,data:A,color:"var(--ink)"}],hatch:"lm",marks:PATHS[a].anch.map(x=>x[0]),yf:v=>a==="us10y"?nf(v,2)+"%":nf(v,v<10?3:v<1000?1:0)});$("#cLeg").innerHTML=b&&b!==a?`<span class="mute">These two are on different calendars (crypto trades at weekends), so they are shown one at a time.</span>`:""}};
+  $("#c1").onchange=draw;$("#c2").onchange=draw;draw();
+  const classes=["All",...new Set(INST.map(i=>i.cls))];let ov="All";
+  const ovR=()=>{$("#ovChips").innerHTML=classes.map(c=>`<button aria-pressed="${c===ov}" data-c="${c}">${c}</button>`).join("");$("#ovT").innerHTML=overviewTable(INST.filter(i=>ov==="All"||i.cls===ov));$$("#ovChips button").forEach(b=>b.onclick=()=>{ov=b.dataset.c;ovR()})};ovR();
+  const mv=k=>{const L=INST.filter(i=>i[k]!=null&&!i.bp).sort((a,b)=>b[k]-a[k]),mx=Math.max(...L.map(i=>Math.abs(i[k])));
+   const row=i=>`<div class="row"><span>${esc(i.name.replace(/ \(.+\)/,""))}</span><span class="trk"><i style="left:0;width:${Math.abs(i[k])/mx*100}%;background:${i[k]>=0?"var(--up)":"var(--dn)"}"></i></span><span class="n ${cl(i[k])}" style="text-align:right">${sg(i[k])}</span></div>`;
+   $("#mvUp").innerHTML=L.filter(i=>i[k]>0).slice(0,6).map(row).join("")||'<p class="mute">None recorded.</p>';$("#mvDn").innerHTML=L.filter(i=>i[k]<0).reverse().slice(0,6).map(row).join("")||'<p class="mute">None recorded.</p>'};
+  $$("#mvChips button").forEach(b=>b.onclick=()=>{$$("#mvChips button").forEach(x=>x.setAttribute("aria-pressed",x===b));mv(b.dataset.k)});mv("day");
+  $("#heat").innerHTML=INST.filter(i=>i.mon!=null&&!i.bp).sort((a,b)=>a.mon-b.mon).map(i=>`<div style="background:${heatC(i.mon,12)};cursor:${PATHS[i.id]?"pointer":"default"}" data-id="${i.id}"><b>${esc(i.name.replace(/ \(.+\)/,""))}</b>${sg(i.mon)}</div>`).join("");
+  $$("#heat div").forEach(d=>d.onclick=()=>{if(PATHS[d.dataset.id]){$("#c1").value=d.dataset.id;draw();$("#lm-chart").scrollIntoView({behavior:"smooth"})}});
+  const sc={k:"mon",dir:-1};const scR=()=>{const q=$("#scQ").value.toLowerCase(),c=$("#scC").value,m=parseFloat($("#scM").value);
+   const L=INST.filter(i=>(!q||(i.name+i.cls).toLowerCase().includes(q))&&(!c||i.cls===c)&&(isNaN(m)||(i.mon!=null&&i.mon>=m))).sort((a,b)=>{const x=a[sc.k],y=b[sc.k];if(typeof x==="string")return x.localeCompare(y)*sc.dir;return((x??-1e9)-(y??-1e9))*sc.dir});
+   const H=[["name","Market"],["cls","Class"],["last","Last"],["day","Day"],["mon",MONTH_LABEL+" to date"]];
+   $("#scT").innerHTML=`<thead><tr>${H.map(h=>`<th class="${h[0]==="name"||h[0]==="cls"?"":"n"}"><button class="sm" data-k="${h[0]}" style="border:0;background:none;padding:0;min-height:30px;color:inherit">${h[1]}${sc.k===h[0]?(sc.dir>0?" ↑":" ↓"):""}</button></th>`).join("")}</tr></thead><tbody>${L.map(i=>`<tr><td>${esc(i.name)}</td><td>${esc(i.cls)}</td><td class="n">${fmtInst(i)}</td><td class="n ${cl(i.day)}">${sg(i.day)}</td><td class="n ${cl(i.mon)}">${i.bp?sg(i.mon*100,1," bp"):sg(i.mon)}</td></tr>`).join("")||'<tr><td colspan="5" class="mute">No market matches.</td></tr>'}</tbody>`;
+   $$("#scT th button").forEach(b=>b.onclick=()=>{sc.dir=sc.k===b.dataset.k?-sc.dir:-1;sc.k=b.dataset.k;scR()})};
+  ["scQ","scC","scM"].forEach(id=>$("#"+id).oninput=scR);scR();
+  tradingView($("#tv"))}});
+function tradingView(box){try{const w=document.createElement("div");w.className="tradingview-widget-container";w.style.cssText="height:100%;width:100%";w.innerHTML='<div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>';
+ const s=document.createElement("script");s.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";s.async=true;
+ s.textContent=JSON.stringify({autosize:true,symbol:"FOREXCOM:SPXUSD",interval:"D",timezone:"America/New_York",theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light",style:"1",locale:"en",allow_symbol_change:true,compareSymbols:[],studies:[]});
+ s.onerror=()=>{box.textContent="TradingView could not load here (outside scripts are blocked in this preview). On your own domain the live chart appears in this panel."};
+ w.appendChild(s);box.textContent="";box.style.display="block";box.appendChild(w);
+ setTimeout(()=>{if(!box.querySelector("iframe")){box.style.display="grid";box.textContent="TradingView could not load here (outside scripts are blocked in this preview). On your own domain the live chart appears in this panel."}},6000)}catch(e){}}
+function worldEconomy(){const R=WORLD_ECON;
+ return `<div class="scroll"><table class="stack"><thead><tr><th>Economy</th><th>Policy rate</th><th>Inflation</th><th>Unemployment</th></tr></thead><tbody>${R.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?`<b>${c}</b>`:esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="note">Only figures on the record are shown; a dash means none was recorded for this snapshot. Sources: ${WORLD_ECON_SRC.map(srcLink).join("; ")}.</p>`}
+function fxRates(){return{USD:1,EUR:1/1.09358,JPY:159.513,INR:92.42}} // units per USD
+function fxMatrix(){const r=fxRates(),C=Object.keys(r);return `<div class="scroll"><table><thead><tr><th></th>${C.map(c=>`<th class="n">${c}</th>`).join("")}</tr></thead><tbody>${C.map(a=>`<tr><th>1 ${a}</th>${C.map(b=>{const v=r[b]/r[a];return `<td class="n">${a===b?"—":nf(v,v>=100?2:v>=1?4:6)}</td>`}).join("")}</tr>`).join("")}</tbody></table></div><p class="note">Pairs recorded 27 Nov (EUR, JPY) and 30 Nov (INR); crosses are derived. ${srcLink("miyano")}.</p>`}
+
+/* Dashboards */
+function kpiCard(i,extra=""){return `<div class="card"><small class="mute">${esc(i.name)}</small><div style="font:600 28px var(--ser);margin:4px 0">${fmtInst(i)}</div><div class="small"><span class="${cl(i.day)}">${i.day!=null?sg(i.day)+" day":""}</span> <span class="${cl(i.mon)}">${i.mon!=null?(i.bp?sg(i.mon*100,1," bp"):sg(i.mon))+" "+MONTH_LABEL:""}</span></div>${PATHS[i.id]?`<div style="color:var(--acc);margin-top:8px">${spark(SERIES[i.id],"currentColor")}</div>`:""}${extra}</div>`}
+route("dashboards",{title:"Dashboards",top:"markets",secs:["db-rates","db-macro","db-equities","db-cross"],
+ html:()=>head({t:"Dashboards",hub:["Markets","markets"],d:"Four screens: rates, macro, equities and everything at once.",nav:[["Rates","db-rates"],["Macro","db-macro"],["Equities","db-equities"],["Cross-asset","db-cross"]]})+`<div class="band"><div class="wrap">
+ <section class="part" id="db-rates"><h2>Rates</h2><div class="grid g4">${["us2y","us10y","us30y","tips10"].map(k=>kpiCard(instById(k))).join("")}</div><div class="grid g2" style="margin-top:16px"><div class="card"><h3>10-year yield, November</h3><div class="chart" id="dbY" style="min-height:220px"></div></div><div class="card"><h3>Spreads that matter</h3><div class="stats">${SPREADS.map(s=>`<div><small>${s[0]}</small><b>${s[1]}</b></div>`).join("")}</div><p class="small mute">Breakeven inflation is nominal minus real yield. ${srcLink("street")}</p></div></div></section>
+ <section class="part" id="db-macro"><h2>Macro</h2><div class="scroll"><table class="stack"><thead><tr><th>Figure</th><th class="n">Latest</th><th>Context</th></tr></thead><tbody>${MACRO.map(m=>`<tr><td>${esc(m[0])}</td><td class="n"><b>${esc(m[1])}</b></td><td class="mute">${esc(m[2])} · ${srcLink(m[3])}</td></tr>`).join("")}</tbody></table></div></section>
+ <section class="part" id="db-equities"><h2>Equities</h2><div class="grid g4">${["spx","ccmp","indu","vix"].map(k=>kpiCard(instById(k))).join("")}</div><div class="card" style="margin-top:16px"><h3>Three US benchmarks, rebased</h3><div class="chart" id="dbE" style="min-height:260px"></div><div class="legend"><span><i style="background:var(--ink)"></i>S&amp;P 500</span><span><i style="background:var(--acc)"></i>Nasdaq</span><span><i style="background:var(--mute)"></i>Dow</span></div></div></section>
+ <section class="part" id="db-cross"><h2>Cross-asset</h2><div class="grid g4">${["dxy","eurusd","gold","silver","brent","btc","eth","usdjpy"].map(k=>kpiCard(instById(k))).join("")}</div>${asofLine(MODELLED)}</section></div></div>`,
+ init(){chart($("#dbY"),{x:TD,series:[{data:SERIES.us10y,color:"var(--acc)"}],marks:PATHS.us10y.anch.map(a=>a[0]),yf:v=>nf(v,2)+"%"});
+  const r=s=>s.map(v=>v/s[0]*100);chart($("#dbE"),{x:TD,series:[{name:"S&P",data:r(SERIES.spx),color:"var(--ink)"},{name:"Nasdaq",data:r(SERIES.ccmp),color:"var(--acc)"},{name:"Dow",data:r(SERIES.indu),color:"var(--mute)"}],ref:100,yf:v=>nf(v,1)})}});
+
+/* Fed & Rates */
+route("fed-rates",{title:"Fed & Rates",top:"markets",secs:["fr-policy","fr-pricing","fr-curve","fr-real"],
+ html:()=>head({t:"Fed & Rates",hub:["Markets","markets"],d:"The policy rate, what markets price for 9 December, the curve and real yields.",nav:[["Policy rate","fr-policy"],["What markets price","fr-pricing"],["Yield curve","fr-curve"],["Real rates","fr-real"]]})+`<div class="band"><div class="wrap">
+ <section class="part" id="fr-policy"><div class="grid g2" style="align-items:center"><div><h2>Policy rate</h2><div class="big">3.75–4.00%</div><p class="mute" style="margin-top:10px">Federal funds target range. The Fed hiked in September and held on 28 October with two dissents in favour of another increase. Effective rate about 3.88%.</p></div>
+ <div class="card"><h3>Next decision</h3><p style="font:600 24px var(--ser);margin:0">Wednesday 9 December, 14:00 ET</p><p class="mute">Meeting 8–9 December. New projections with the statement; Chair Kevin Warsh speaks at 14:30.</p><div id="cd" class="stats"></div></div></div></section>
+ <section class="part" id="fr-pricing"><h2>What markets price</h2><p class="mute">Futures-implied odds for the December meeting, from the most recent readings.</p><div class="bars" style="max-width:720px">${[["Hold at 3.75–4.00%",0],["+25 bp to 4.00–4.25%",87],["+50 bp to 4.25–4.50%",13]].map(r=>`<div class="row"><span>${r[0]}</span><span class="trk"><i style="width:${r[1]}%;background:var(--acc)"></i></span><span class="n" style="text-align:right">${r[1]}%</span></div>`).join("")}</div><p class="note">Midpoint of reported ranges (25 bp: 85–89%; 50 bp: 11–15%). Prediction markets show about 96% for a 25 bp increase (see <a href="#hf-predictions">Predictions</a>). ${srcLink("fed")}</p></section>
+ <section class="part" id="fr-curve"><h2>Yield curve</h2><div class="grid g2"><div class="chart" id="frC" style="min-height:320px"></div><div><table><thead><tr><th>Maturity</th><th class="n">Yield</th></tr></thead><tbody>${CURVE.filter(c=>c[1]!=null).map(c=>`<tr><td>${c[0]}</td><td class="n">${nf(c[1])}%</td></tr>`).join("")}</tbody></table><p class="note">27 November. Upward sloping beyond two years; 3-month implied from the +67 bp 10Y–3M spread. ${srcLink("street")}</p></div></div></section>
+ <section class="part" id="fr-real"><h2>Real rates</h2><div class="grid g3"><div class="card"><small class="mute">10-year nominal</small><div class="big" style="font-size:34px">4.94%</div></div><div class="card"><small class="mute">10-year real (TIPS)</small><div class="big" style="font-size:34px">2.78%</div><small class="dn">+11.8 bp in November</small></div><div class="card"><small class="mute">Implied 10-year inflation</small><div class="big" style="font-size:34px">${nf(4.94-2.78)}%</div></div></div><p class="mute" style="margin-top:14px">Real yields rose while nominal yields round-tripped, so the month's tightening came through inflation expectations falling, not nominal rates rising. That is what pressed on gold (−6% in November). ${srcLink("miyano")}</p></section></div></div>`,
+ init(){const C=CURVE.filter(c=>c[1]!=null);chart($("#frC"),{x:C.map(c=>c[0]),series:[{data:C.map(c=>c[1]),color:"var(--acc)"}],marks:C.map((_,i)=>i),yf:v=>nf(v,2)+"%"});
+  const t=Date.parse("2026-12-09T19:00:00Z");const tick=()=>{const ms=t-Date.now(),el=$("#cd");if(!el)return;if(ms<=0){el.innerHTML="<div><small>Status</small><b>Decided</b></div>";return}
+   const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);el.innerHTML=`<div><small>Days</small><b>${d}</b></div><div><small>Hours</small><b>${h}</b></div><div><small>Minutes</small><b>${m}</b></div>`};tick();const iv=setInterval(tick,30000);window.__cleanup=()=>clearInterval(iv)}});
+
+/* Calendar */
+route("calendar",{title:"Calendar",top:"markets",secs:["cal-week","cal-cb","cal-earn"],
+ html:()=>head({t:"Calendar",hub:["Markets","markets"],d:"What is coming, in the order it arrives.",nav:[["This week","cal-week"],["Central banks","cal-cb"],["Earnings","cal-earn"]]})+`<div class="band"><div class="wrap">
+ <section class="part" id="cal-week"><h2>The next three weeks</h2><div class="chips" id="calF"><button aria-pressed="true" data-t="">All</button><button aria-pressed="false" data-t="Macro">Macro</button><button aria-pressed="false" data-t="Central bank">Central banks</button></div><div id="calL"></div><p class="note">Times are local to the release. Consensus where recorded; ${srcLink("fed")}, ${srcLink("cbcal")}.</p></section>
+ <section class="part" id="cal-cb"><h2>Central banks, in nine days</h2><p class="mute">The Fed, ECB, Bank of England and Bank of Japan all decide between 9 and 18 December. Only the Fed is fully priced to move.</p>${cbTable()}</section>
+ <section class="part" id="cal-earn"><h2>Earnings</h2><p class="mute">${esc(EARNINGS_TEXT)}</p></section></div></div>`,
+ init(){const r=t=>{$("#calL").innerHTML=`<table class="stack"><thead><tr><th>Date</th><th>Time</th><th>Event</th><th>Previous</th><th>Expected</th></tr></thead><tbody>${CALENDAR.filter(e=>!t||e.tag===t).map(e=>`<tr><td style="white-space:nowrap"><b>${e.d}</b></td><td class="mute" style="white-space:nowrap">${e.t||""}</td><td>${esc(e.what)} <span class="tag">${e.tag}</span></td><td>${esc(e.prev)}</td><td>${esc(e.cons)}</td></tr>`).join("")}</tbody></table>`};
+  $$("#calF button").forEach(b=>b.onclick=()=>{$$("#calF button").forEach(x=>x.setAttribute("aria-pressed",x===b));r(b.dataset.t)});r("")}});
+function cbTable(){return `<div class="scroll"><table class="stack"><thead><tr><th>Central bank</th><th>Rate</th><th>Last decision</th><th>Next</th><th>Market lean</th></tr></thead><tbody>${CENTRAL_BANKS.map(c=>`<tr><td><b>${c.cb}</b> <span class="tag">${c.ccy}</span></td><td style="white-space:nowrap">${c.rate}</td><td>${esc(c.last)}</td><td style="white-space:nowrap">${c.next}</td><td class="mute">${esc(c.lean)} · ${srcLink(c.src)}</td></tr>`).join("")}</tbody></table></div>`}
+
+/* World */
+function sessionState(x){try{const now=new Date(),f=new Intl.DateTimeFormat("en-GB",{timeZone:x.tz,hour:"2-digit",minute:"2-digit",weekday:"short",hour12:false}).formatToParts(now),g=t=>f.find(p=>p.type===t).value;
+ const hm=+g("hour")%24*60+ +g("minute"),wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")),days=x.days||[1,2,3,4,5],[oh,om]=x.o.split(":").map(Number),[ch,cm]=x.c.split(":").map(Number);
+ const open=days.includes(wd)&&hm>=oh*60+om&&hm<ch*60+cm;return{open,local:g("hour")+":"+g("minute")+" "+g("weekday")}}catch(e){return{open:false,local:"—"}}}
+route("world",{title:"World",top:"markets",secs:["w-earth","w-markets","w-figures"],
+ html:()=>head({t:"World",hub:["Markets","markets"],d:"Sixteen exchanges around the Earth, which are open now, and the figures on the record.",nav:[["The Earth","w-earth"],["Each market","w-markets"],["Every figure","w-figures"]]})+`<div class="band"><div class="wrap">
+ <section class="part" id="w-earth"><h2>The Earth, now</h2><div id="wE"></div><div class="legend"><span><i style="background:var(--up);height:10px;width:10px;border-radius:9px"></i>Open now</span><span><i style="background:var(--mute);height:10px;width:10px;border-radius:9px"></i>Closed</span></div></section>
+ <section class="part" id="w-markets"><h2>Each market</h2><div id="wT"></div><p class="note">Regular sessions in local time; lunch breaks and holidays are not shown.</p></section>
+ <section class="part" id="w-figures"><h2>Every figure</h2>${overviewTable(INST.filter(i=>i.cls!=="Crypto"))}</section></div></div>`,
+ init(){const r=()=>{const S=EXCH.map(x=>({...x,...sessionState(x)}));
+  $("#wE").innerHTML=earth(S.map((x,i)=>({lat:x.lat,lon:x.lon,label:x.n+(x.open?" (open)":" (closed)"),color:x.open?"var(--up)":"var(--mute)",size:x.open?3.4:2.4,text:["Toronto","Paris","Zurich"].some(z=>x.n.startsWith(z))?"":x.n.split(" (")[0],left:x.n.startsWith("London")||x.n.startsWith("Seoul")})),{label:"World exchanges"});
+  $("#wT").innerHTML=`<table class="stack"><thead><tr><th>Exchange</th><th>Local time</th><th>Session</th><th>Now</th><th>Last on the record</th></tr></thead><tbody>${S.map(x=>`<tr><td><b>${esc(x.n)}</b></td><td style="white-space:nowrap">${x.local}</td><td style="white-space:nowrap">${x.o}–${x.c}</td><td class="${x.open?"up":"mute"}">${x.open?"Open":"Closed"}</td><td class="mute">${x.idx&&instById(x.idx)?esc(instById(x.idx).name.replace(/ \(.+\)/,""))+" "+fmtInst(instById(x.idx))+" ("+sg(instById(x.idx).day)+")":"—"}</td></tr>`).join("")}</tbody></table>`};
+  r();const iv=setInterval(r,60000);window.__cleanup=()=>clearInterval(iv)}});
+
+/* FX */
+route("fx",{title:"FX",top:"markets",secs:["fx-pairs","fx-charts"],
+ html:()=>head({t:"FX",hub:["Markets","markets"],d:FX_DEK,nav:[["Every pair","fx-pairs"],["Charts","fx-charts"]]})+`<div class="band"><div class="wrap">
+ <div class="grid g3">${["dxy","eurusd","usdjpy"].map(k=>kpiCard(instById(k))).join("")}</div>
+ <section class="part" id="fx-pairs"><h2>Every pair</h2>${fxMatrix()}<div class="grid g2" style="margin-top:16px;max-width:640px"><div class="field"><label for="fxA">Amount</label><input id="fxA" type="number" value="1000"></div><div class="field"><label for="fxF">From → to</label><select id="fxF">${["USD","EUR","JPY","INR"].flatMap(a=>["USD","EUR","JPY","INR"].filter(b=>b!==a).map(b=>`<option value="${a}-${b}">${a} → ${b}</option>`)).join("")}</select></div></div><div class="big" id="fxO" style="font-size:36px"></div><p id="fxLive" class="note"></p></section>
+ <section class="part" id="fx-charts"><h2>Charts</h2><div class="grid g3"><div><h3>Dollar index</h3><div class="chart" id="fx1" style="min-height:220px"></div></div><div><h3>EUR/USD</h3><div class="chart" id="fx2" style="min-height:220px"></div></div><div><h3>USD/JPY</h3><div class="chart" id="fx3" style="min-height:220px"></div></div></div>${asofLine(MODELLED)}</section></div></div>`,
+ init(){let R=fxRates();const cv=()=>{const[a,b]=$("#fxF").value.split("-"),v=(+$("#fxA").value||0)*R[b]/R[a];$("#fxO").textContent=nf(v,2)+" "+b};$("#fxA").oninput=cv;$("#fxF").onchange=cv;cv();
+  [["fx1","dxy",2],["fx2","eurusd",4],["fx3","usdjpy",2]].forEach(([e,k,d])=>chart($("#"+e),{x:TD,series:[{data:SERIES[k],color:"var(--acc)"}],marks:PATHS[k].anch.map(a=>a[0]),yf:v=>nf(v,d)}));
+  fetch("https://api.frankfurter.app/latest?from=USD&to=EUR,JPY,INR,GBP").then(r=>r.json()).then(j=>{if(!j.rates)return;R={USD:1,...j.rates};$("#fxF").insertAdjacentHTML("beforeend",["USD","EUR","JPY"].map(a=>`<option value="${a}-GBP">${a} → GBP</option>`).join(""));cv();$("#fxLive").textContent="Converter now uses live reference rates (Frankfurter / ECB), "+j.date+"."}).catch(()=>{$("#fxLive").textContent="Converter uses the recorded rates. Live reference rates load when the site is on its own domain."})}});
+
+/* Companies */
+route("companies",{title:"Companies",top:"markets",secs:["co-technology","co-financials","co-health-care","co-energy"],
+ html:()=>head({t:"Companies",hub:["Markets","markets"],d:"The companies that move the indices, by sector. Each opens its live page on TradingView.",nav:Object.keys(COMPANIES).map(s=>[s,"co-"+s.toLowerCase().replace(/ /g,"-")])})+`<div class="band"><div class="wrap"><div class="field" style="max-width:420px"><label for="coQ">Find a company</label><input id="coQ" placeholder="Name or ticker"></div>
+ ${Object.entries(COMPANIES).map(([s,L])=>`<section class="part" id="co-${s.toLowerCase().replace(/ /g,"-")}"><h2>${s}</h2><div class="toolgrid">${L.map(c=>`<a class="co" data-q="${esc((c[0]+" "+c[1]).toLowerCase())}" href="https://www.tradingview.com/symbols/${encodeURIComponent(c[0].replace(".","-"))}/" target="_blank" rel="noopener"><div class="card"><span class="tag">${c[0]}</span><h3>${esc(c[1])}</h3><p class="small mute" style="margin:0">${esc(c[2])}</p></div></a>`).join("")}</div></section>`).join("")}
+ <p class="note">${SITE.name} does not republish share prices; the reference list is a starting point for the Screener and the daily note.</p></div></div>`,
+ init(){$("#coQ").oninput=e=>{const q=e.target.value.toLowerCase();$$(".co").forEach(a=>a.style.display=a.dataset.q.includes(q)?"":"none")}}});
+
+/* ===== Research ===== */
+route("research",{title:"Research",html:()=>head({t:"Research",d:"What happened and why, on the record."})+`<div class="band"><div class="wrap" id="hm"></div></div>`,
+ init(){hubMap($("#hm"),"research",{t:"Research",href:"daily-note",d:"Six desks: the note, the library, the chart, central banks, recession watch and history."},[
+  {t:"Daily note",href:"daily-note",links:[["Latest note","daily-note"],["Every note","dn-archive"]]},
+  {t:"Research Library",href:"library",links:[["Equities","lib-equities"],["Rates","lib-rates"],["FX","lib-fx"],["Macro","lib-macro"],["Credit","lib-credit"]]},
+  {t:"Chart of the day",href:"chart-of-the-day",links:[["Today's chart","chart-of-the-day"],["Every chart","cotd-every"]]},
+  {t:"Central banks",href:"central-banks",links:[["Policy rates now","cb-now"],["The four rates","cb-rates"],["Every central bank","cb-world"]]},
+  {t:"Recession watch",href:"recession-watch",links:[["Treasury curve","rw-curve"],["Sahm rule","rw-sahm"],["Jobless claims","rw-claims"],["Credit and conditions","rw-credit"]]},
+  {t:"Market history",href:"market-history",links:[["Every bear market","mh-over"],["Every episode","mh-tl"]]}])}});
+
+route("daily-note",{title:"Daily note",top:"research",secs:["dn-archive"],html:()=>head({t:"Stocks end a bruising November higher",hub:["Research","research"]})+`<div class="band"><div class="wrap"><article class="note-body">
+ <div class="dateline">Daily note · ${ASOF} · 5 minute read</div>
+ <p><b>The close.</b> The S&amp;P 500 rose 0.65% to 7,344.73 and the Nasdaq Composite 1.45% to 24,479.21; the Dow added 0.1% to 50,823.73. It was a good end to a bad month: the Nasdaq lost 3.8% in November, the S&amp;P 500 3.1% and the Dow 1.8%, and all three were at one point more than 10% below their records.</p>
+ <div class="chart" id="dnC" style="min-height:260px;margin:20px 0 6px"></div><p class="small mute">S&amp;P 500 and Nasdaq, rebased to 100 on 30 October. ${MODELLED}</p>
+ <h3>Why it moved</h3><p>Two stories ran the month. The ouster and return of Nvidia's chief executive put a governance discount on the market's most important stock, and Anthropic's record-setting listing pulled money and attention across the AI complex. The Thanksgiving-week rebound was led by chips: the Philadelphia semiconductor index rose 4.7% on Friday alone.</p>
+ <h3>Rates and the Fed</h3><p>The Fed meets on 8–9 December and futures give a quarter-point increase roughly 85–89% odds. Short bills rose about 15 bp over the month as that hike was priced, yet the 10-year finished almost exactly where it began, near 4.94%, after touching 5.12% in mid-month. Core PCE inflation ran at 3.3% in October; weekly jobless claims fell to 189,000.</p>
+ <h3>Dollar, metals, crypto</h3><p>The dollar index rose 2.1% in November to 104.0, a 22-month high, and the euro slipped below 1.10. Gold fell about 6% as real yields rose, silver 10.6% and copper 14.6%. Bitcoin is near $59,400, down roughly 23% on the month after eight straight weekly losses; ether is near $1,656.</p>
+ <h3>What to watch</h3><p>Friday's November payrolls (consensus about +90,000, unemployment 4.1%), then the Fed on 9 December, the ECB and Bank of England on 17 December and the Bank of Japan on 18 December.</p>
+ <p class="small mute">Sources: ${srcLink("cnbc")}; ${srcLink("fox")}; ${srcLink("recap")}; ${srcLink("fed")}; ${srcLink("miyano")}; ${srcLink("pillows")}.</p></article>
+ <section class="part" id="dn-archive"><h2>Every note</h2><p class="mute">One note every trading day, after the New York close. This edition carries the 30 November note; earlier notes will build up here, one per trading day.</p><table><tbody><tr class="click" onclick="location.hash='daily-note';scrollTo(0,0)"><td style="white-space:nowrap"><b>30 Nov 2026</b></td><td>Stocks end a bruising November higher</td></tr></tbody></table></section></div></div>`,
+ init(){const r=s=>s.map(v=>v/s[0]*100);chart($("#dnC"),{x:TD,series:[{name:"S&P 500",data:r(SERIES.spx),color:"var(--ink)"},{name:"Nasdaq",data:r(SERIES.ccmp),color:"var(--acc)"}],ref:100,yf:v=>nf(v,1)})}});
+
+route("library",{title:"Research Library",top:"research",secs:LIBRARY.map(l=>"lib-"+l.sec.toLowerCase()),html:()=>head({t:"Research Library",hub:["Research","research"],d:"Short, dated pieces on what the month meant.",nav:LIBRARY.map(l=>[l.sec,"lib-"+l.sec.toLowerCase()])})+`<div class="band"><div class="wrap">${LIBRARY.map(l=>`<section class="part" id="lib-${l.sec.toLowerCase()}"><span class="tag">${l.sec}</span> <span class="small mute">${l.d}</span><h2 style="margin-top:8px">${esc(l.t)}</h2><article class="note-body">${l.b.map(p=>`<p>${esc(p)}</p>`).join("")}</article></section>`).join("")}</div></div>`});
+
+route("chart-of-the-day",{title:"Chart of the day",top:"research",secs:["cotd-every"],html:()=>head({t:"The front end priced the hike; the long end shrugged",hub:["Research","research"],d:"Chart of the day, 30 November 2026"})+`<div class="band"><div class="wrap">
+ <div class="chart" id="cotd" style="min-height:380px"></div><div class="legend"><span><i style="background:var(--acc)"></i>Change over November (bp)</span></div>
+ <p style="margin-top:16px">Bills out to one year rose about 15 bp as markets priced a December hike. The 2-year barely moved and the 10-year finished up half a basis point. A Fed that is tightening into sticky inflation is flattening the curve from the front, while long bonds are bought as insurance.</p><p class="note">Changes 30 Oct to 27 Nov. ${srcLink("miyano")}</p>
+ <section class="part" id="cotd-every"><h2>Every chart</h2><p class="mute">Earlier charts of the day will be kept here.</p></section></div></div>`,
+ init(){chart($("#cotd"),{kind:"bar",x:["3M","6M","1Y","2Y","5Y","7Y","10Y"],series:[{data:[16.4,16.7,14.5,1.2,null,null,0.5],color:"var(--acc)"}],yf:v=>nf(v,0)+" bp"})}});
+
+route("central-banks",{title:"Central banks",top:"research",secs:["cb-now","cb-rates","cb-world"],html:()=>head({t:"Central banks",hub:["Research","research"],d:"The world is tightening again, at different speeds.",nav:[["Policy rates now","cb-now"],["The four rates","cb-rates"],["Every central bank","cb-world"]]})+`<div class="band"><div class="wrap">
+ <section class="part" id="cb-now"><h2>Policy rates now</h2>${cbTable()}</section>
+ <section class="part" id="cb-rates"><h2>The four rates</h2><div class="bars" style="max-width:760px">${CENTRAL_BANKS.map(c=>`<div class="row"><span>${c.cb.replace("European Central Bank","ECB")}</span><span class="trk"><i style="width:${c.mid/5*100}%;background:var(--acc)"></i></span><span class="n" style="text-align:right">${nf(c.mid,2)}%</span></div>`).join("")}</div><p class="note">Fed shown at the midpoint of its range. Scale 0–5%.</p></section>
+ <section class="part" id="cb-world"><h2>Every central bank</h2><p class="mute">The four above set the price of money for the world's main currencies. This year the ECB hiked twice (June and September), the Bank of Japan in September, the Fed in September and the Bank of England in November. ${srcLink("cbcal")}; ${srcLink("kpmg")}.</p></section></div></div>`});
+
+route("recession-watch",{title:"Recession watch",top:"research",secs:["rw-curve","rw-sahm","rw-claims","rw-credit"],html:()=>head({t:"Recession watch",hub:["Research","research"],d:"Five signals that have warned before recessions, and where each stands.",nav:[["Treasury curve","rw-curve"],["Sahm rule","rw-sahm"],["Jobless claims","rw-claims"],["Credit and conditions","rw-credit"]]})+`<div class="band"><div class="wrap">
+ <div class="grid g4">${[["Curve 10Y−3M","+67 bp","Positive: no inversion","up"],["Sahm rule","~0.0–0.1 pp","Trigger is 0.5 pp","up"],["Initial claims","189k","Lowest since mid-Oct","up"],["Credit spreads","Not recorded","See below","mute"]].map(s=>`<div class="card"><small class="mute">${s[0]}</small><div style="font:600 26px var(--ser)">${s[1]}</div><small class="${s[3]}">${s[2]}</small></div>`).join("")}</div>
+ <section class="part" id="rw-curve"><h2>Treasury curve</h2><p>${esc(RW_TEXT.curve)} ${srcLink(RW_TEXT.curveSrc)}</p></section>
+ <section class="part" id="rw-sahm"><h2>Sahm rule</h2><p>${esc(RW_TEXT.sahm)} ${srcLink(RW_TEXT.sahmSrc)}</p><div class="bars" style="max-width:600px"><div class="row"><span>Now (approx.)</span><span class="trk"><i style="width:${Math.min(100,Math.max(0,RW_TEXT.sahmVal/0.5*100))}%;background:${RW_TEXT.sahmVal>=0.5?"var(--dn)":"var(--up)"}"></i></span><span class="n" style="text-align:right">${nf(RW_TEXT.sahmVal,2)}</span></div><div class="row"><span>Trigger</span><span class="trk"><i style="width:100%;background:var(--dn)"></i></span><span class="n" style="text-align:right">0.50</span></div></div></section>
+ <section class="part" id="rw-claims"><h2>Jobless claims</h2><p>${esc(RW_TEXT.claims)} ${srcLink(RW_TEXT.claimsSrc)}</p></section>
+ <section class="part" id="rw-credit"><h2>Credit spread and financial conditions</h2><p>${esc(RW_TEXT.credit)}</p></section></div></div>`});
+
+route("market-history",{title:"Market history",top:"research",secs:["mh-over","mh-tl"],html:()=>head({t:"Market history",hub:["Research","research"],d:"Every US bear market since 1929, and how November 2026 compares.",nav:[["Every bear market","mh-over"],["Every episode","mh-tl"]]})+`<div class="band"><div class="wrap">
+ <section class="part" id="mh-over"><h2>Peak to trough</h2><div class="chart" id="mhC" style="min-height:360px"></div><p class="note">Price declines in the S&amp;P 500 (and its predecessor index), rounded. November 2026's correction, at a little over 10%, would be a short bar on this scale.</p></section>
+ <section class="part" id="mh-tl"><h2>Every episode</h2><div class="scroll"><table class="stack"><thead><tr><th>Episode</th><th>Peak</th><th>Trough</th><th class="n">Decline</th><th class="n">Months</th><th>Cause</th></tr></thead><tbody>${BEARS.map(b=>`<tr><td><b>${b.n}</b></td><td>${b.peak}</td><td>${b.trough}</td><td class="n dn">${b.dd}%</td><td class="n">${b.months}</td><td class="mute">${esc(b.cause)}</td></tr>`).join("")}</tbody></table></div>
+ <h3 style="margin-top:28px">S&amp;P 500 total return by year</h3><div class="chart" id="mhY" style="min-height:260px"></div></section></div></div>`,
+ init(){chart($("#mhC"),{kind:"bar",x:BEARS.map(b=>b.peak.slice(-4)),series:[{data:BEARS.map(b=>b.dd),color:"var(--dn)"}],yf:v=>nf(v,0)+"%"});
+  const Y=Object.keys(SPX_TR);chart($("#mhY"),{kind:"bar",x:Y,series:[{data:Y.map(y=>SPX_TR[y]),colorFn:v=>v>=0?"var(--up)":"var(--dn)"}],yf:v=>nf(v,0)+"%"})}});
+
+/* ===== Hedge Fund Data ===== */
+const hfSeries=h=>{const r=rng(h.base*7+h.len),a=[];let v=1;for(let i=0;i<h.len;i++){v*=1+gauss(r)*h.vol;a.push(v)}const k=h.base/a[a.length-1];return a.map(x=>x*k)};
+route("hedge-fund-data",{title:"Hedge Fund Data",html:()=>head({t:"Hedge Fund Data",d:"What ships, jets, satellites, filings, bets and readers show, before it reaches the prices."})+`<div class="band"><div class="wrap">
+ <div class="hubs" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))">${HFD.map((h,i)=>`<a href="#hf-${h.id}" title="${esc(h.win)}"><span class="num">${i+1} · ${h.t}</span><div style="font:600 clamp(32px,4vw,44px) var(--ser);margin:6px 0 2px">${h.fig}</div><p class="mute" style="margin:0">${esc(h.unit)}</p><div style="color:var(--acc);margin-top:10px">${spark(hfSeries(h))}</div></a>`).join("")}</div>
+ <p class="note">Example readings that show what each screen tracks; the sparklines are illustrative. Each screen goes live when its data feed is connected.</p>
+ <section class="part"><h2>The chokepoints the Ships screen counts</h2>${earth(CHOKE.map(c=>({lat:c[1],lon:c[2],label:c[0],color:"var(--acc)",size:2.4})),{label:"Shipping chokepoints"})}</section></div></div>`});
+HFD.forEach(h=>route("hf-"+h.id,{title:h.t,top:"hedge-fund-data",html:()=>head({t:h.t,hub:["Hedge Fund Data","hedge-fund-data"],d:h.fig+" "+h.unit})+`<div class="band"><div class="wrap"><div class="grid g2" style="align-items:start">
+ <div><div class="big">${h.fig}</div><p class="mute">${esc(h.unit)} · ${esc(h.win)}</p><h3 style="margin-top:20px">Why a fund watches it</h3><p>${esc(h.why)}</p><h3>Where it comes from</h3><p>${esc(h.src)}.</p></div>
+ <div class="card"><h3>${esc(h.win)}</h3><div class="chart" id="hfC" style="min-height:280px"></div><p class="small mute">Example reading and illustrative history, to show the shape of the window.</p></div></div>
+ ${h.id==="ships"?`<section class="part"><h2>Chokepoints</h2>${earth(CHOKE.map(c=>({lat:c[1],lon:c[2],label:c[0],text:c[0].replace(/^(Strait of|Cape of|Cape) /,""),size:2.4})))}</section>`:""}
+ ${h.id==="jets"||h.id==="orbit"?`<section class="part"><h2>By region</h2>${earth([],{label:"World"})}<p class="note">Regional breakdowns are drawn from the source feed once it is connected.</p></section>`:""}
+ <p style="margin-top:28px"><a href="#hedge-fund-data">← All eight screens</a></p></div></div>`,
+ init(){const d=hfSeries(h);chart($("#hfC"),{x:d.map((_,i)=>i===d.length-1?"now":"−"+(d.length-1-i)),series:[{data:d,color:"var(--acc)"}],endLabel:1,yf:v=>Math.abs(v)>=100?nf(v,0):nf(v,1)})}}));
+
+/* ===== Crypto ===== */
+const CRYPTO_SECS=[["Where it trades","crypto-exchanges"],["Prices","crypto-prices"],["Bitcoin","crypto-bitcoin"],["Derivatives","crypto-derivatives"],["Network","crypto-network"],["Stablecoins & DeFi","crypto-stablecoins"]];
+route("crypto",{title:"Crypto",html:()=>head({t:"Crypto",d:"Where the coins trade, what they are worth and how their networks run."})+`<div class="band"><div class="wrap">
+ <div id="crE"></div><p class="small mute">Venues by home jurisdiction. On-chain venues have no address; they run wherever their validators do.</p>
+ <div class="hubs" style="margin-top:24px">${CRYPTO_SECS.map((s,i)=>`<a href="#${s[1]}"><span class="num">${i+1}</span><h3>${s[0]}</h3></a>`).join("")}</div>
+ <div class="grid g4" style="margin-top:28px">${["btc","eth","sol","xrp"].map(k=>kpiCard(instById(k))).join("")}</div></div></div>`,
+ init(){$("#crE").innerHTML=earth(VENUES.filter(v=>v.lat||v.lon).map((v,i)=>({lat:v.lat+(i%3)*.8,lon:v.lon,label:v.n+" · "+v.where,text:v.n,size:2.6,left:["Bybit","Deribit","Kraken"].includes(v.n)})),{label:"Crypto venues"})}});
+route("crypto-exchanges",{title:"Where it trades",top:"crypto",html:()=>head({t:"Where it trades",hub:["Crypto","crypto"],d:"Centralised exchanges, regulated futures and on-chain venues."})+`<div class="band"><div class="wrap">${earth(VENUES.filter(v=>v.lat||v.lon).map(v=>({lat:v.lat,lon:v.lon,label:v.n,size:2.6})))}<div class="scroll" style="margin-top:20px"><table class="stack"><thead><tr><th>Venue</th><th>Type</th><th>Home</th><th>What it is</th></tr></thead><tbody>${VENUES.map(v=>`<tr><td><b>${v.n}</b></td><td>${v.type}</td><td>${v.where}</td><td class="mute">${v.note}</td></tr>`).join("")}</tbody></table></div></div></div>`});
+route("crypto-prices",{title:"Crypto prices",top:"crypto",html:()=>head({t:"Prices",hub:["Crypto","crypto"],d:"Bitcoin, ether and the large coins, as they last traded."})+`<div class="band"><div class="wrap"><div id="cpT">${overviewTable(INST.filter(i=>i.cls==="Crypto"))}</div><p id="cgLive" class="note"></p><div class="grid g2" style="margin-top:20px"><div><h3>Bitcoin, November</h3><div class="chart" id="cp1" style="min-height:260px"></div></div><div><h3>Ether, November</h3><div class="chart" id="cp2" style="min-height:260px"></div></div></div>${asofLine(MODELLED)}</div></div>`,
+ init(){chart($("#cp1"),{x:CAL,series:[{data:SERIES.btc,color:"#e08a1e"}],marks:PATHS.btc.anch.map(a=>a[0]),yf:v=>"$"+nf(v/1000,0)+"k"});chart($("#cp2"),{x:CAL,series:[{data:SERIES.eth,color:"var(--acc)"}],marks:PATHS.eth.anch.map(a=>a[0]),yf:v=>"$"+nf(v,0)});
+  fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,ripple,binancecoin&vs_currencies=usd&include_24hr_change=true").then(r=>r.json()).then(j=>{const m={btc:"bitcoin",eth:"ethereum",sol:"solana",xrp:"ripple",bnb:"binancecoin"};let n=0;for(const k in m)if(j[m[k]]){const i=instById(k);i.last=j[m[k]].usd;i.day=j[m[k]].usd_24h_change;i.name=i.name.replace(/ \(.+\)/,"");n++}
+   if(n){$("#cpT").innerHTML=overviewTable(INST.filter(i=>i.cls==="Crypto"));$("#cgLive").textContent="Prices now live from CoinGecko."}}).catch(()=>{$("#cgLive").textContent="Recorded prices. Live prices from CoinGecko load when the site is on its own domain."})}});
+route("crypto-bitcoin",{title:"Bitcoin",top:"crypto",html:()=>head({t:"Bitcoin",hub:["Crypto","crypto"],d:"Eight straight weekly losses, one short of the 2022 record."})+`<div class="band"><div class="wrap"><div class="grid g2"><div><div class="big">${fmtInst(instById("btc"))}</div><p class="${cl(instById("btc").mon)}">${sg(instById("btc").mon)} ${MONTH_LABEL} to date</p><div class="stats"><div><small>Supply cap</small><b>21m BTC</b></div><div><small>Block reward</small><b>3.125 BTC</b></div><div><small>Target block time</small><b>10 min</b></div><div><small>Next halving</small><b>~2028</b></div></div><p class="mute">The reward halves every 210,000 blocks, roughly every four years; the last halving was in April 2024. ${srcLink("pillows")}</p></div><div class="chart" id="bt" style="min-height:340px"></div></div>
+ <h3 style="margin-top:24px">On the record</h3><table><tbody>${BTC_LOG.map(r=>`<tr><td style="white-space:nowrap"><b>${r[0]}</b></td><td class="n">${r[1]}</td><td class="mute">${r[2]}</td></tr>`).join("")}</tbody></table></div></div>`,
+ init(){chart($("#bt"),{x:CAL,series:[{data:SERIES.btc,color:"#e08a1e"}],hatch:"bt",marks:PATHS.btc.anch.map(a=>a[0]),yf:v=>"$"+nf(v/1000,0)+"k"})}});
+route("crypto-derivatives",{title:"Crypto derivatives",top:"crypto",html:()=>head({t:"Derivatives",hub:["Crypto","crypto"],d:"Perpetuals, futures and options: where most crypto volume really trades."})+`<div class="band"><div class="wrap"><div class="grid g3"><div class="card"><h3>Perpetual futures</h3><p class="mute">Futures with no expiry. A funding payment between longs and shorts every few hours keeps the price near spot: positive funding means longs pay.</p></div><div class="card"><h3>Dated futures and basis</h3><p class="mute">CME and exchange futures trade at a premium (basis) to spot. Annualised basis is the carry a cash-and-carry trader earns.</p></div><div class="card"><h3>Options</h3><p class="mute">Most open interest sits on Deribit and CME. Large monthly expiries, often several billion dollars, can pin prices near big strikes.</p></div></div>
+ <section class="part"><h2>Funding cost calculator</h2><div class="tool"><div class="inputs"><div class="field"><label for="fp">Position size ($)</label><input id="fp" type="number" value="10000"></div><div class="field"><label for="fr">Funding rate per 8 hours (%)</label><input id="fr" type="number" step="0.001" value="0.01"></div><div class="field"><label for="fd">Days held</label><input id="fd" type="number" value="30"></div></div><div class="result"><small class="mute">Funding paid by a long</small><div class="big" id="fo"></div><div class="stats" id="fs"></div></div></div></section></div></div>`,
+ init(){const r=()=>{const p=+$("#fp").value,f=+$("#fr").value/100,d=+$("#fd").value,c=p*f*3*d;$("#fo").textContent="$"+nf(c,2);$("#fs").innerHTML=`<div><small>Annualised</small><b>${nf(f*3*365*100,1)}%</b></div><div><small>Per day</small><b>$${nf(p*f*3,2)}</b></div>`};["fp","fr","fd"].forEach(i=>$("#"+i).oninput=r);r()}});
+route("crypto-network",{title:"Network",top:"crypto",html:()=>head({t:"Network",hub:["Crypto","crypto"],d:"How the chains run: miners, validators, fees and blocks."})+`<div class="band"><div class="wrap"><div class="grid g2"><div class="card"><h3>Bitcoin: proof of work</h3><p class="mute">Miners compete to find a block every ten minutes on average; difficulty adjusts every 2,016 blocks (about two weeks) to hold that pace. Miner revenue is the block reward plus fees, so a falling price squeezes the least efficient miners first.</p></div><div class="card"><h3>Ethereum: proof of stake</h3><p class="mute">Validators stake 32 ETH to propose and attest blocks every 12 seconds. Part of each fee is burned, so supply can shrink when activity is high.</p></div><div class="card"><h3>Solana</h3><p class="mute">A high-throughput proof-of-stake chain with sub-second slots, popular for trading and payments.</p></div><div class="card"><h3>What to watch</h3><p class="mute">Hash rate and difficulty (miner health), fees (demand for block space), active addresses, and exchange inflows ahead of selling.</p></div></div></div></div>`});
+route("crypto-stablecoins",{title:"Stablecoins & DeFi",top:"crypto",html:()=>head({t:"Stablecoins & DeFi",hub:["Crypto","crypto"],d:"Dollars on a blockchain, and the markets built on them."})+`<div class="band"><div class="wrap"><div class="grid g2"><div class="card"><h3>Stablecoins</h3><p class="mute">Tokens pegged to a currency, mostly the dollar, and backed largely by Treasury bills. Tether (USDT) and USD Coin (USDC) dominate. Their reserves make stablecoin issuers sizeable buyers of short-dated Treasuries.</p></div><div class="card"><h3>Lending</h3><p class="mute">Protocols such as Aave let users borrow against crypto collateral at rates set by supply and demand; positions are liquidated automatically when collateral falls.</p></div><div class="card"><h3>Exchanges</h3><p class="mute">Automated market makers such as Uniswap price trades from pooled liquidity rather than an order book; on-chain perpetual venues such as Hyperliquid run order books on their own chains.</p></div><div class="card"><h3>Risks</h3><p class="mute">Smart-contract bugs, bridge hacks, oracle failures and runs on pegs. November's halt of swaps on THORChain is a reminder.</p></div></div></div></div>`});
+
+/* ===== Contact and site pages ===== */
+route("contact",{title:"Contact us",html:()=>head({t:"Contact us",d:"Questions, corrections, data requests or partnerships."})+`<div class="band"><div class="wrap"><div class="grid g2"><form id="cf" class="card" novalidate><div class="field"><label for="cn">Name</label><input id="cn" required autocomplete="name"></div><div class="field"><label for="ce">Email</label><input id="ce" type="email" required autocomplete="email"></div><div class="field"><label for="ct">Topic</label><select id="ct"><option>General</option><option>Correction</option><option>Data and methodology</option><option>Careers</option><option>Partnerships</option></select></div><div class="field"><label for="cm">Message</label><textarea id="cm" required></textarea></div><button class="pri" type="submit">Prepare message</button><p id="cs" class="small" role="status" style="margin-top:12px"></p></form>
+ <div><h3>Write to us</h3><p class="mute">${esc(SITE.email)}</p><p class="mute">Corrections are logged with the note they correct. We reply within two working days.</p></div></div></div></div>`,
+ init(){$("#cf").onsubmit=e=>{e.preventDefault();const n=$("#cn").value.trim(),em=$("#ce").value.trim(),m=$("#cm").value.trim(),st=$("#cs");
+  if(!n||!/^\S+@\S+\.\S+$/.test(em)||!m){st.className="small dn";st.textContent="Please add your name, a valid email and a message.";return}
+  const href="mailto:"+SITE.email+"?subject="+encodeURIComponent("["+$("#ct").value+"] from "+n)+"&body="+encodeURIComponent(m+"\n\n"+n+" <"+em+">");
+  st.className="small";st.innerHTML=`Ready. <a href="${esc(href)}">Open it in your email app</a>, or copy it to ${esc(SITE.email)}. Nothing has been sent yet.`}}});
+const simplePage=(n,t,d,body)=>route(n,{title:t,html:()=>head({t,d})+`<div class="band"><div class="wrap"><article class="note-body">${body}</article></div></div>`});
+simplePage("methodology","Methodology","How a figure gets on the record.",`<h3>Recorded, then dated</h3><p>Every published figure carries the date of its close and a named source. Where a figure is from an earlier session (a Friday yield read on a Monday), the date is shown beside it.</p><h3>Modelled paths</h3><p>Charts mark recorded closes with circles. Between them, paths are drawn by a seeded random bridge so the shape is plausible; they are never presented as data.</p><h3>Derived figures</h3><p>Currency crosses, breakevens and spreads are computed from recorded inputs and labelled as derived.</p><h3>Tools</h3><p>The calculators use standard formulas (Black–Scholes, discounted cash flow, Macaulay and modified duration, mean–variance). Simulators use stated assumptions and random draws; results are illustrations, not forecasts.</p>`);
+simplePage("sources","Data sources","Where the numbers on this page come from.",`<ul>${Object.values(SOURCES).map(s=>`<li style="margin-bottom:8px"><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("")}</ul><p>Live panels: TradingView (charts), CoinGecko (crypto prices) and Frankfurter (ECB reference rates), when the site runs on its own domain.</p>`);
+simplePage("legal","Legal notice","For information only. Not investment advice.",`<p>${SITE.name} publishes research and tools for education and information. Nothing here is a recommendation to buy or sell any security or a personal recommendation. Past performance is not a guide to the future. Markets data may be delayed or contain errors; check prices with your broker before acting.</p><p>© 2026 ${SITE.name}. Third-party marks belong to their owners.</p>`);
+simplePage("privacy","Privacy and cookies","What we keep, and where.",`<p>This site sets no tracking cookies. Your map layouts, application tracker and drills are saved only in your own browser's local storage and never leave your device. Clear your browser data to remove them.</p><p>Third-party panels (TradingView, CoinGecko, Frankfurter) load from their providers when available and follow those providers' terms and privacy policies.</p>`);
+
+/* ===== Tools: 11 lab calculators + 9 simulators ===== */
+const TOOLS=[];
+const F=(id,label,val,a="")=>`<div class="field"><label for="${id}">${label}</label><input id="${id}" type="number" value="${val}" step="any" ${a}></div>`;
+const V=id=>{const v=parseFloat($("#"+id).value);return isFinite(v)?v:0};
+const ncdf=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
+const npdf=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
+function bind(ids,fn){ids.forEach(i=>{const e=$("#"+i);if(e)e.oninput=fn});fn()}
+function tool(slug,name,group,cat,desc,html,init){TOOLS.push({slug,name,group,cat,desc});
+ route("t-"+slug,{title:name,top:"tools",html:()=>head({t:name,hub:[group,group==="Lab"?"lab":"simulators"],d:desc})+`<div class="band"><div class="wrap">${html()}<p class="note" style="margin-top:28px">For information and learning only. Not investment advice. <a href="#tools">All tools</a></p></div></div>`,init})}
+const stat=(l,v)=>`<div><small>${l}</small><b>${v}</b></div>`;
+const money=(v,d=2)=>(v<0?"−$":"$")+nf(Math.abs(v),d);
+
+/* 1 Options payoff */
+const PRESETS={"Long call":[["call",1,100,5]],"Long put":[["put",1,100,4.5]],"Covered call":[["stock",1,100,0],["call",-1,110,2]],"Straddle":[["call",1,100,5],["put",1,100,4.5]],"Bull call spread":[["call",1,95,7.5],["call",-1,110,2]],"Iron condor":[["put",1,85,.8],["put",-1,90,1.8],["call",-1,110,2],["call",1,115,.9]],"Butterfly":[["call",1,90,11.5],["call",-2,100,5],["call",1,110,2]]};
+tool("options-payoff","Options payoff diagram","Lab","Options","Build a strategy leg by leg and see its profit or loss at expiry.",()=>`<div class="chips" id="opP">${Object.keys(PRESETS).map((k,i)=>`<button aria-pressed="${i===3}" data-k="${k}">${k}</button>`).join("")}</div>
+ <div class="tool"><div class="inputs"><div id="opL"></div><button class="sm" id="opAdd">+ Add leg</button><p class="small mute" style="margin-top:10px">Quantity: positive to buy, negative to sell. Premium per unit.</p></div><div class="result"><div class="chart" id="opC" style="min-height:340px"></div><div class="stats" id="opS"></div></div></div>`,
+ ()=>{let legs=PRESETS.Straddle.map(l=>[...l]);
+  const draw=()=>{$("#opL").innerHTML=legs.map((l,i)=>`<div class="grid" style="grid-template-columns:1.2fr .8fr 1fr 1fr auto;gap:6px;margin-bottom:8px;align-items:end"><div><label>Type</label><select data-i="${i}" data-f="0"><option ${l[0]==="call"?"selected":""}>call</option><option ${l[0]==="put"?"selected":""}>put</option><option ${l[0]==="stock"?"selected":""}>stock</option></select></div><div><label>Qty</label><input data-i="${i}" data-f="1" type="number" value="${l[1]}"></div><div><label>Strike</label><input data-i="${i}" data-f="2" type="number" value="${l[2]}"></div><div><label>Premium</label><input data-i="${i}" data-f="3" type="number" step="0.1" value="${l[3]}"></div><button class="sm" data-del="${i}" aria-label="Remove leg">✕</button></div>`).join("");
+   $$("#opL [data-f]").forEach(e=>e.oninput=e.onchange=()=>{const l=legs[e.dataset.i];l[e.dataset.f]=e.dataset.f==="0"?e.value:parseFloat(e.value)||0;calc()});
+   $$("#opL [data-del]").forEach(b=>b.onclick=()=>{legs.splice(b.dataset.del,1);draw()});calc()};
+  const pl=S=>legs.reduce((a,[t,q,K,p])=>a+q*((t==="call"?Math.max(S-K,0):t==="put"?Math.max(K-S,0):S-K)-p),0);
+  const calc=()=>{if(!legs.length){$("#opS").innerHTML="";$("#opC").innerHTML='<p class="mute">Add a leg to begin.</p>';return}const Ks=legs.map(l=>l[2]),lo=Math.max(0,Math.min(...Ks)*.6),hi=Math.max(...Ks)*1.4,N=121,xs=[],ys=[];
+   for(let i=0;i<N;i++){const S=lo+(hi-lo)*i/(N-1);xs.push(S);ys.push(pl(S))}
+   xy($("#opC"),{series:[{pts:xs.map((x,i)=>[x,ys[i]]),color:"var(--acc)",w:2.6}],zeroY:1,xl:"Price at expiry",yf:v=>nf(v,1),xf:v=>nf(v,0)});
+   const be=[];for(let i=1;i<N;i++)if(Math.sign(ys[i])!==Math.sign(ys[i-1])&&ys[i-1]!==0)be.push(xs[i-1]+(xs[i]-xs[i-1])*(-ys[i-1])/(ys[i]-ys[i-1]));
+   const slopeHi=pl(hi*10)-pl(hi*9),slopeLo=pl(0)-pl(lo);const mx=slopeHi>1e-9?"Unlimited":nf(Math.max(...ys,pl(0)),2),mn=slopeHi<-1e-9?"Unlimited":nf(Math.min(...ys,pl(0)),2);
+   const net=-legs.reduce((a,l)=>a+l[1]*l[3],0);
+   $("#opS").innerHTML=stat("Max profit",mx)+stat("Max loss",mn)+stat("Breakevens",be.length?be.map(b=>nf(b,2)).join(", "):"None")+stat(net>=0?"Net credit":"Net debit",nf(Math.abs(net),2))};
+  $$("#opP button").forEach(b=>b.onclick=()=>{$$("#opP button").forEach(x=>x.setAttribute("aria-pressed",x===b));legs=PRESETS[b.dataset.k].map(l=>[...l]);draw()});
+  $("#opAdd").onclick=()=>{legs.push(["call",1,100,5]);draw()};draw()});
+
+/* 2 Black-Scholes */
+function bs(S,K,T,r,s,q){const d1=(Math.log(S/K)+(r-q+s*s/2)*T)/(s*Math.sqrt(T)),d2=d1-s*Math.sqrt(T),dq=Math.exp(-q*T),dr=Math.exp(-r*T);
+ return{c:S*dq*ncdf(d1)-K*dr*ncdf(d2),p:K*dr*ncdf(-d2)-S*dq*ncdf(-d1),dc:dq*ncdf(d1),dp:dq*(ncdf(d1)-1),g:dq*npdf(d1)/(S*s*Math.sqrt(T)),v:S*dq*npdf(d1)*Math.sqrt(T)/100,
+  tc:(-S*dq*npdf(d1)*s/(2*Math.sqrt(T))-r*K*dr*ncdf(d2)+q*S*dq*ncdf(d1))/365,tp:(-S*dq*npdf(d1)*s/(2*Math.sqrt(T))+r*K*dr*ncdf(-d2)-q*S*dq*ncdf(-d1))/365,rc:K*T*dr*ncdf(d2)/100,rp:-K*T*dr*ncdf(-d2)/100}}
+tool("black-scholes","Black–Scholes pricer","Lab","Options","Price European calls and puts and read every Greek.",()=>`<div class="tool"><div class="inputs">${F("bS","Spot price",100)}${F("bK","Strike",100)}${F("bT","Time to expiry (years)",1)}${F("bR","Risk-free rate (%)",4.6)}${F("bV","Volatility (%)",24)}${F("bQ","Dividend yield (%)",0)}</div>
+ <div class="result"><div class="grid g2"><div><small class="mute">Call</small><div class="big" id="bC"></div></div><div><small class="mute">Put</small><div class="big" id="bP"></div></div></div><div class="scroll"><table style="margin-top:16px"><thead><tr><th>Greek</th><th class="n">Call</th><th class="n">Put</th><th>Means</th></tr></thead><tbody id="bG"></tbody></table></div><h3 style="margin-top:20px">Value against spot today</h3><div class="chart" id="bCh" style="min-height:260px"></div><div class="legend"><span><i style="background:var(--acc)"></i>Call</span><span><i style="background:var(--dn)"></i>Put</span></div></div></div>`,
+ ()=>bind(["bS","bK","bT","bR","bV","bQ"],()=>{const S=V("bS"),K=V("bK"),T=Math.max(V("bT"),1e-4),r=V("bR")/100,s=Math.max(V("bV"),.01)/100,q=V("bQ")/100,o=bs(S,K,T,r,s,q);
+  $("#bC").textContent=nf(o.c,2);$("#bP").textContent=nf(o.p,2);
+  $("#bG").innerHTML=[["Delta",o.dc,o.dp,"Change in value per 1 move in spot"],["Gamma",o.g,o.g,"Change in delta per 1 move in spot"],["Vega",o.v,o.v,"Per 1 point of volatility"],["Theta",o.tc,o.tp,"Per calendar day"],["Rho",o.rc,o.rp,"Per 1 point of rates"]].map(g=>`<tr><td>${g[0]}</td><td class="n">${nf(g[1],4)}</td><td class="n">${nf(g[2],4)}</td><td class="mute small">${g[3]}</td></tr>`).join("");
+  const xs=[],c=[],p=[];for(let i=0;i<=60;i++){const x=K*(.5+i/60);xs.push(x);const b=bs(x,K,T,r,s,q);c.push([x,b.c]);p.push([x,b.p])}
+  xy($("#bCh"),{series:[{pts:c,color:"var(--acc)"},{pts:p,color:"var(--dn)"}],points:[{x:S,y:o.c,label:"Call "+nf(o.c,2)}],xf:v=>nf(v,0),yf:v=>nf(v,0),xl:"Spot"})}));
+
+/* 3 Bond price and duration */
+function bond(F0,c,y,n,f){const N=Math.max(1,Math.round(n*f)),cp=F0*c/f,yy=y/f;let P=0,D=0,C=0;for(let k=1;k<=N;k++){const cf=cp+(k===N?F0:0),df=Math.pow(1+yy,-k);P+=cf*df;D+=k/f*cf*df;C+=cf*df*k*(k+1)/(f*f)}
+ const mac=D/P;return{P,mac,mod:mac/(1+yy),conv:C/(P*Math.pow(1+yy,2))}}
+tool("bond-calculator","Bond price and duration","Lab","Bonds","Price a bond from its yield and see how much it moves when rates do.",()=>`<div class="tool"><div class="inputs">${F("dF","Face value",100)}${F("dC","Coupon (% a year)",4.5)}${F("dY","Yield to maturity (%)",4.94)}${F("dN","Years to maturity",10)}<div class="field"><label for="dQ">Coupons a year</label><select id="dQ"><option value="2">2</option><option value="1">1</option><option value="4">4</option></select></div></div>
+ <div class="result"><small class="mute">Price</small><div class="big" id="dP"></div><div class="stats" id="dS"></div><h3>Price against yield</h3><div class="chart" id="dCh" style="min-height:260px"></div><p class="small mute">Dashed line: the duration estimate. The gap between the two is convexity.</p></div></div>`,
+ ()=>{$("#dQ").onchange=()=>calc();const calc=()=>{const Fv=V("dF"),c=V("dC")/100,y=V("dY")/100,n=V("dN"),f=+$("#dQ").value,b=bond(Fv,c,y,n,f);
+  $("#dP").textContent=nf(b.P,3);$("#dS").innerHTML=stat("Macaulay duration",nf(b.mac,2)+" yrs")+stat("Modified duration",nf(b.mod,2))+stat("Convexity",nf(b.conv,1))+stat("DV01",nf(b.P*b.mod/1e4,4))+stat("Price if +1%",nf(bond(Fv,c,y+.01,n,f).P,2));
+  const a=[],t=[];for(let i=0;i<=50;i++){const yy=Math.max(.0001,y-.04+i*.0016);a.push([yy*100,bond(Fv,c,yy,n,f).P]);t.push([yy*100,b.P*(1-b.mod*(yy-y))])}
+  xy($("#dCh"),{series:[{pts:a,color:"var(--acc)"},{pts:t,color:"var(--mute)",dash:1}],points:[{x:y*100,y:b.P,label:nf(b.P,2)}],xf:v=>nf(v,1)+"%",yf:v=>nf(v,0),xl:"Yield"})};bind(["dF","dC","dY","dN"],calc)});
+
+/* 4 Yield to maturity */
+tool("yield-to-maturity","Yield to maturity","Lab","Bonds","Find the yield implied by a bond's price.",()=>`<div class="tool"><div class="inputs">${F("yP","Price",96.5)}${F("yF","Face value",100)}${F("yC","Coupon (% a year)",4.25)}${F("yN","Years to maturity",7)}<div class="field"><label for="yQ">Coupons a year</label><select id="yQ"><option value="2">2</option><option value="1">1</option><option value="4">4</option></select></div></div>
+ <div class="result"><small class="mute">Yield to maturity</small><div class="big" id="yY"></div><div class="stats" id="yS"></div><div class="chart" id="yCh" style="min-height:260px"></div></div></div>`,
+ ()=>{const calc=()=>{const P=V("yP"),Fv=V("yF"),c=V("yC")/100,n=V("yN"),f=+$("#yQ").value;let lo=-.05,hi=1;for(let i=0;i<100;i++){const m=(lo+hi)/2;bond(Fv,c,m,n,f).P>P?lo=m:hi=m}const y=(lo+hi)/2;
+  $("#yY").textContent=nf(y*100,3)+"%";$("#yS").innerHTML=stat("Current yield",nf(c*Fv/P*100,3)+"%")+stat(P<Fv?"Discount":"Premium",nf(Math.abs(Fv-P),2))+stat("Modified duration",nf(bond(Fv,c,y,n,f).mod,2));
+  const a=[];for(let i=0;i<=50;i++){const yy=Math.max(.0001,y-.04+i*.0016);a.push([yy*100,bond(Fv,c,yy,n,f).P])}xy($("#yCh"),{series:[{pts:a,color:"var(--acc)"}],points:[{x:y*100,y:P,label:"Price "+nf(P,2)}],xf:v=>nf(v,1)+"%",yf:v=>nf(v,0),xl:"Yield"})};$("#yQ").onchange=calc;bind(["yP","yF","yC","yN"],calc)});
+
+/* 5 Portfolio analyser */
+const ASSETS=[["US equities",7,16],["International equities",7.5,18],["Government bonds",4.6,6.5],["Corporate bonds",5.5,8],["Gold",4,15],["Cash",4,.5]];
+const CORR=[[1,.85,-.1,.35,.05,0],[.85,1,-.05,.4,.15,0],[-.1,-.05,1,.75,.3,.1],[.35,.4,.75,1,.2,.05],[.05,.15,.3,.2,1,0],[0,0,.1,.05,0,1]];
+function pstats(w,mu,sd,C){let m=0,v=0;const n=w.length,mc=[];for(let i=0;i<n;i++){m+=w[i]*mu[i];let s=0;for(let j=0;j<n;j++)s+=C[i][j]*sd[i]*sd[j]*w[j];mc.push(s);v+=w[i]*s}return{m,v:Math.sqrt(v),rc:mc.map((s,i)=>v?w[i]*s/v:0)}}
+tool("portfolio-analyser","Portfolio analyser","Lab","Risk & portfolio","Set weights and see expected return, volatility, Sharpe ratio and where the risk really comes from.",()=>`<div class="tool"><div class="inputs">${ASSETS.map((a,i)=>`<div class="field"><label for="pw${i}">${a[0]} <span id="pl${i}"></span></label><input id="pw${i}" type="range" min="0" max="100" value="${[40,15,25,10,5,5][i]}" style="padding:0"></div>`).join("")}${F("pRf","Risk-free rate (%)",4)}<p class="small mute">Assumptions: long-run return and volatility of ${ASSETS.map(a=>a[0].toLowerCase()+" "+a[1]+"%/"+a[2]+"%").join(", ")}; stated correlations. Edit to your own view.</p></div>
+ <div class="result"><div class="stats" id="paS"></div><p id="paW" class="small dn"></p><h3>Share of weight against share of risk</h3><div class="bars" id="paB"></div></div></div>`,
+ ()=>bind(ASSETS.map((_,i)=>"pw"+i).concat("pRf"),()=>{const raw=ASSETS.map((_,i)=>V("pw"+i)),tot=raw.reduce((a,b)=>a+b,0)||1,w=raw.map(x=>x/tot);
+  ASSETS.forEach((_,i)=>$("#pl"+i).textContent=nf(w[i]*100,0)+"%");const s=pstats(w,ASSETS.map(a=>a[1]),ASSETS.map(a=>a[2]),CORR);
+  $("#paS").innerHTML=stat("Expected return",nf(s.m,2)+"%")+stat("Volatility",nf(s.v,2)+"%")+stat("Sharpe ratio",nf((s.m-V("pRf"))/s.v,2))+stat("Bad year (−2σ)",nf(s.m-2*s.v,1)+"%");
+  $("#paW").textContent=Math.abs(tot-100)>.5?`Sliders add to ${nf(tot,0)}; weights are scaled to 100%.`:"";
+  $("#paB").innerHTML=ASSETS.map((a,i)=>`<div class="row"><span>${a[0]}</span><span class="trk"><i style="width:${w[i]*100}%;background:var(--mute);opacity:.5;height:50%"></i><i style="top:50%;width:${Math.max(0,s.rc[i])*100}%;background:var(--acc)"></i></span><span style="text-align:right">${nf(s.rc[i]*100,0)}% risk</span></div>`).join("")+`<p class="small mute">Grey: weight. Blue: contribution to volatility.</p>`}));
+
+/* 6 Risk and correlation */
+function sampleTwo(){const r=rng(7),a=[100],b=[50];for(let i=0;i<250;i++){const z=gauss(r),e=gauss(r);a.push(a[i]*(1+.0004+.012*z));b.push(b[i]*(1+.0003+.016*(.6*z+.8*e)))}return a.map((x,i)=>nf(x,2).replace(/,/g,"")+","+nf(b[i],2).replace(/,/g,"")).join("\n")}
+tool("risk-correlation","Risk and correlation","Lab","Risk & portfolio","Paste two price series and measure volatility, correlation and beta.",()=>`<div class="tool"><div class="inputs"><div class="field"><label for="rcT">Prices: two columns (A, B), oldest first</label><textarea id="rcT" style="min-height:260px;font-family:ui-monospace,monospace;font-size:14px">${sampleTwo()}</textarea></div><div class="field"><label for="rcF">Observations per year</label><input id="rcF" type="number" value="252"></div><p class="small mute">Loaded with a sample pair; paste your own from a spreadsheet.</p></div>
+ <div class="result"><div class="stats" id="rcS"></div><h3>Daily returns, A against B</h3><div class="chart" id="rcC" style="min-height:320px"></div></div></div>`,
+ ()=>bind(["rcT","rcF"],()=>{const rows=$("#rcT").value.trim().split(/\n+/).map(l=>l.split(/[,\t; ]+/).map(Number)).filter(r=>r.length>=2&&r[0]>0&&r[1]>0);
+  if(rows.length<5){$("#rcS").innerHTML=stat("Need","5+ rows");return}const ra=[],rb=[];for(let i=1;i<rows.length;i++){ra.push(rows[i][0]/rows[i-1][0]-1);rb.push(rows[i][1]/rows[i-1][1]-1)}
+  const mean=x=>x.reduce((a,b)=>a+b,0)/x.length,ma=mean(ra),mb=mean(rb);let va=0,vb=0,cv=0;ra.forEach((x,i)=>{va+=(x-ma)**2;vb+=(rb[i]-mb)**2;cv+=(x-ma)*(rb[i]-mb)});const n=ra.length-1;va/=n;vb/=n;cv/=n;const f=V("rcF")||252,rho=cv/Math.sqrt(va*vb),beta=cv/vb;
+  $("#rcS").innerHTML=stat("Volatility A",nf(Math.sqrt(va*f)*100,1)+"%")+stat("Volatility B",nf(Math.sqrt(vb*f)*100,1)+"%")+stat("Correlation",nf(rho,2))+stat("Beta of A to B",nf(beta,2))+stat("Return A (ann.)",nf(ma*f*100,1)+"%")+stat("Observations",ra.length);
+  const xs=rb.map(x=>x*100),lo=Math.min(...xs),hi=Math.max(...xs),a0=(ma-beta*mb)*100;
+  xy($("#rcC"),{series:[{pts:rb.map((x,i)=>[x*100,ra[i]*100]),color:"var(--acc)",dots:1},{pts:[[lo,a0+beta*lo],[hi,a0+beta*hi]],color:"var(--ink)"}],xf:v=>nf(v,1)+"%",yf:v=>nf(v,1)+"%",xl:"Return of B"})}));
+
+/* 7 Efficient frontier */
+tool("efficient-frontier","Two-asset efficient frontier","Lab","Risk & portfolio","Mix two assets and find the minimum-risk and best risk-adjusted portfolios.",()=>`<div class="tool"><div class="inputs"><div class="grid g2" style="gap:8px">${F("eM1","A return (%)",7)}${F("eS1","A volatility (%)",16)}${F("eM2","B return (%)",4.6)}${F("eS2","B volatility (%)",6.5)}</div>${F("eR","Correlation",-.1,'min="-1" max="1" step="0.05"')}${F("eF","Risk-free rate (%)",4)}</div>
+ <div class="result"><div class="chart" id="eC" style="min-height:360px"></div><div class="stats" id="eS"></div></div></div>`,
+ ()=>bind(["eM1","eS1","eM2","eS2","eR","eF"],()=>{const m1=V("eM1"),s1=V("eS1"),m2=V("eM2"),s2=V("eS2"),r=Math.max(-1,Math.min(1,V("eR"))),rf=V("eF");
+  const P=w=>({m:w*m1+(1-w)*m2,s:Math.sqrt(w*w*s1*s1+(1-w)**2*s2*s2+2*w*(1-w)*r*s1*s2)}),pts=[];for(let i=0;i<=100;i++){const p=P(i/100);pts.push([p.s,p.m])}
+  const wmv=Math.min(1,Math.max(0,(s2*s2-r*s1*s2)/(s1*s1+s2*s2-2*r*s1*s2)));let best=0,bw=0;for(let i=0;i<=1000;i++){const p=P(i/1000),sh=(p.m-rf)/p.s;if(sh>best||i===0){best=sh;bw=i/1000}}
+  const mv=P(wmv),tg=P(bw);xy($("#eC"),{x0:0,series:[{pts,color:"var(--acc)",w:2.8},{pts:[[0,rf],[tg.s*1.6,rf+best*tg.s*1.6]],color:"var(--mute)",dash:1}],points:[{x:mv.s,y:mv.m,label:"Minimum risk",color:"var(--ink)"},{x:tg.s,y:tg.m,label:"Best Sharpe",color:"var(--up)"}],xf:v=>nf(v,0)+"%",yf:v=>nf(v,1)+"%",xl:"Volatility"});
+  $("#eS").innerHTML=stat("Min-risk weight in A",nf(wmv*100,0)+"%")+stat("Its volatility",nf(mv.s,2)+"%")+stat("Best-Sharpe weight in A",nf(bw*100,0)+"%")+stat("Its Sharpe",nf(best,2))}));
+
+/* 8 Position size and VaR */
+tool("position-sizing","Position size and value at risk","Lab","Risk & portfolio","Size a trade from your stop, then see what a bad day could cost.",()=>`<div class="tool"><div class="inputs"><h3>Size the trade</h3>${F("zA","Account ($)",25000)}${F("zR","Risk per trade (%)",1)}${F("zE","Entry price",100)}${F("zS","Stop price",94)}<h3 style="margin-top:18px">Value at risk</h3>${F("zV","Annual volatility (%)",28)}${F("zH","Horizon (days)",1)}<div class="field"><label for="zC">Confidence</label><select id="zC"><option value="1.645">95%</option><option value="2.326">99%</option></select></div></div>
+ <div class="result"><small class="mute">Buy</small><div class="big" id="zN"></div><div class="stats" id="zO"></div><div class="stats" id="zVo"></div><p class="small mute">Parametric VaR assumes normal returns; real markets have fatter tails, so treat it as a floor on bad days, not a ceiling.</p></div></div>`,
+ ()=>{const calc=()=>{const A=V("zA"),r=V("zR")/100,E=V("zE"),S=V("zS"),risk=Math.abs(E-S)||1e-9,n=Math.floor(A*r/risk),pv=n*E,z=+$("#zC").value,s=V("zV")/100*Math.sqrt(V("zH")/252);
+  $("#zN").textContent=nf(n,0)+" shares";$("#zO").innerHTML=stat("Position value",money(pv,0))+stat("Share of account",nf(pv/A*100,1)+"%")+stat("Loss at stop",money(n*risk,0))+stat("Stop distance",nf(risk/E*100,2)+"%");
+  const es=npdf(z)/(1-ncdf(z))*s*pv;$("#zVo").innerHTML=stat("Value at risk",money(z*s*pv,0))+stat("Expected shortfall",money(es,0))+stat("1σ move",money(s*pv,0))};$("#zC").onchange=calc;bind(["zA","zR","zE","zS","zV","zH"],calc)});
+
+/* 9 DCF */
+tool("dcf","Discounted cash flow","Lab","Valuation & growth","Value a company from its free cash flow, then test the assumptions that matter.",()=>`<div class="tool"><div class="inputs">${F("vF","Free cash flow this year ($m)",1000)}${F("vG1","Growth, years 1–5 (%)",10)}${F("vG2","Growth, years 6–10 (%)",5)}${F("vW","WACC (%)",9)}${F("vT","Terminal growth (%)",2.5)}${F("vD","Net debt ($m)",2000)}${F("vS","Shares (m)",500)}</div>
+ <div class="result"><small class="mute">Value per share</small><div class="big" id="vO"></div><div class="stats" id="vSt"></div><div class="chart" id="vC" style="min-height:220px"></div><h3 style="margin-top:16px">Per share, by WACC and terminal growth</h3><div class="scroll"><table id="vX"></table></div></div></div>`,
+ ()=>{const dcf=(F0,g1,g2,w,g)=>{let f=F0,pv=0;const cf=[];for(let y=1;y<=10;y++){f*=1+(y<=5?g1:g2);const d=f/Math.pow(1+w,y);pv+=d;cf.push([f,d])}const tv=f*(1+g)/(w-g),ptv=tv/Math.pow(1+w,10);return{ev:pv+ptv,pv,ptv,cf}};
+  bind(["vF","vG1","vG2","vW","vT","vD","vS"],()=>{const F0=V("vF"),g1=V("vG1")/100,g2=V("vG2")/100,w=V("vW")/100,g=V("vT")/100,D=V("vD"),S=V("vS")||1;
+   if(w<=g){$("#vO").textContent="WACC must exceed terminal growth";return}const o=dcf(F0,g1,g2,w,g),ps=(o.ev-D)/S;
+   $("#vO").textContent="$"+nf(ps,2);$("#vSt").innerHTML=stat("Enterprise value",money(o.ev,0)+"m")+stat("Equity value",money(o.ev-D,0)+"m")+stat("Terminal share of EV",nf(o.ptv/o.ev*100,0)+"%")+stat("Implied EV/FCF",nf(o.ev/F0,1)+"×");
+   chart($("#vC"),{kind:"bar",x:o.cf.map((_,i)=>"Y"+(i+1)),series:[{data:o.cf.map(c=>c[1]),color:"var(--acc)"}],yf:v=>nf(v,0)});
+   const W=[-1,-.5,0,.5,1].map(d=>w+d/100),G=[-.5,0,.5].map(d=>g+d/100);
+   $("#vX").innerHTML=`<thead><tr><th>WACC \\ g</th>${G.map(x=>`<th class="n">${nf(x*100,1)}%</th>`).join("")}</tr></thead><tbody>${W.map(ww=>`<tr><th>${nf(ww*100,1)}%</th>${G.map(gg=>{const v=ww>gg?(dcf(F0,g1,g2,ww,gg).ev-D)/S:null;return `<td class="n" style="${Math.abs(ww-w)<1e-9&&Math.abs(gg-g)<1e-9?"font-weight:700;background:var(--accbg)":""}">${v==null?"—":nf(v,2)}</td>`}).join("")}</tr>`).join("")}</tbody>`})});
+
+/* 10 Compound growth */
+tool("compound-growth","Compound growth","Lab","Valuation & growth","See what steady saving and compounding add up to.",()=>`<div class="tool"><div class="inputs">${F("gI","Starting amount ($)",5000)}${F("gM","Added each month ($)",300)}${F("gR","Return a year (%)",7)}${F("gY","Years",25)}${F("gF","Annual fee (%)",.2)}</div>
+ <div class="result"><small class="mute">After <span id="gYy"></span> years</small><div class="big" id="gO"></div><div class="stats" id="gS"></div><div class="chart" id="gC" style="min-height:280px"></div><div class="legend"><span><i style="background:var(--acc)"></i>Value</span><span><i style="background:var(--mute)"></i>Money put in</span></div></div></div>`,
+ ()=>bind(["gI","gM","gR","gY","gF"],()=>{const I=V("gI"),M=V("gM"),r=(V("gR")-V("gF"))/100/12,Y=Math.min(80,Math.max(1,Math.round(V("gY"))));let v=I,c=I;const val=[I],con=[I];
+  for(let m=1;m<=Y*12;m++){v=v*(1+r)+M;c+=M;if(m%12===0){val.push(v);con.push(c)}}
+  $("#gYy").textContent=Y;$("#gO").textContent=money(v,0);$("#gS").innerHTML=stat("Put in",money(c,0))+stat("Growth",money(v-c,0))+stat("Growth share",nf((v-c)/v*100,0)+"%");
+  chart($("#gC"),{x:val.map((_,i)=>"Yr "+i),series:[{data:val,color:"var(--acc)"},{data:con,color:"var(--mute)",dash:1}],hatch:"cg",yf:v=>"$"+(v>=1e6?nf(v/1e6,1)+"m":nf(v/1e3,0)+"k")})}));
+
+/* 11 Real return */
+tool("real-return","Real return after inflation","Lab","Valuation & growth","Strip out inflation and tax to see what a return is really worth.",()=>`<div class="tool"><div class="inputs">${F("xN","Nominal return (%)",4.94)}${F("xI","Inflation (%)",3.3)}${F("xT","Tax on returns (%)",20)}${F("xY","Years",10)}</div>
+ <div class="result"><small class="mute">Real return after tax, a year</small><div class="big" id="xO"></div><div class="stats" id="xS"></div><div class="chart" id="xC" style="min-height:260px"></div><p class="small mute">Defaults: the 10-year Treasury yield and US core PCE inflation on the record.</p></div></div>`,
+ ()=>bind(["xN","xI","xT","xY"],()=>{const n=V("xN")/100,i=V("xI")/100,t=V("xT")/100,Y=Math.max(1,Math.round(V("xY"))),at=n*(1-t),real=(1+at)/(1+i)-1;
+  $("#xO").textContent=nf(real*100,2)+"%";$("#xO").className="big "+cl(real);$("#xS").innerHTML=stat("Real, before tax",nf(((1+n)/(1+i)-1)*100,2)+"%")+stat("After tax, nominal",nf(at*100,2)+"%")+stat("$100 buys after "+Y+" yrs",money(100/Math.pow(1+i,Y),2))+stat("$100 grows to (real)",money(100*Math.pow(1+real,Y),2));
+  chart($("#xC"),{x:Array.from({length:Y+1},(_,k)=>"Yr "+k),series:[{data:Array.from({length:Y+1},(_,k)=>100*Math.pow(1+real,k)),color:"var(--acc)"}],ref:100,yf:v=>"$"+nf(v,0)})}));
+
+/* ===== Simulators ===== */
+/* 12 Trading simulator */
+tool("trading-simulator","Trading Simulator","Simulators","Market replays","Trade an unnamed market day by day. You see only the past; the future arrives one bar at a time.",()=>`<div class="game"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><button class="pri" id="tsPlay">Play</button><button id="tsStep">Next day</button><select id="tsSp" style="width:auto"><option value="400">Slow</option><option value="160" selected>Normal</option><option value="50">Fast</option></select><button id="tsNew">New market</button><span class="mute small" id="tsDay"></span></div>
+ <div class="chart" id="tsC" style="min-height:340px"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0"><button class="acc" id="tsB">Buy 100</button><button id="tsS" style="border-color:var(--dn);color:var(--dn)">Sell 100</button><button id="tsF">Flatten</button></div><div class="stats" id="tsO"></div><p class="small mute">Prices are simulated (random walk with changing volatility). Starting cash $100,000; trades fill at the close with a 0.05% cost.</p></div>`,
+ ()=>{let P,d,cash,pos,timer=null,eq;const N=250;
+  const nw=()=>{const r=rng(Date.now()%1e9),a=[100];let v=.012;for(let i=1;i<N;i++){v=Math.max(.004,Math.min(.05,v*(1+.15*gauss(r))));a.push(a[i-1]*Math.exp(.0002+v*gauss(r)))}P=a;d=40;cash=1e5;pos=0;eq=[];stop();draw()};
+  const val=()=>cash+pos*P[d];const trade=q=>{if(d>=N-1)return;cash-=q*P[d]+Math.abs(q*P[d])*.0005;pos+=q;draw()};
+  const draw=()=>{eq[d]=val();chart($("#tsC"),{x:P.slice(0,d+1).map((_,i)=>"Day "+i),series:[{data:P.slice(0,d+1),color:"var(--ink)"}],yf:v=>nf(v,2),endLabel:1});
+   $("#tsDay").textContent=`Day ${d} of ${N-1}`;const pl=val()-1e5;$("#tsO").innerHTML=stat("Price",nf(P[d],2))+stat("Position",pos+" units")+stat("Cash",money(cash,0))+`<div><small>Profit / loss</small><b class="${cl(pl)}">${money(pl,0)}</b></div>`+stat("Buy and hold",nf((P[d]/P[40]-1)*100,1)+"%");
+   if(d>=N-1){stop();$("#tsDay").textContent="Market closed. Final P/L "+money(pl,0)}};
+  const step=()=>{if(d<N-1){d++;draw()}};const stop=()=>{clearInterval(timer);timer=null;$("#tsPlay").textContent="Play"};
+  $("#tsPlay").onclick=()=>{if(timer)return stop();timer=setInterval(step,+$("#tsSp").value);$("#tsPlay").textContent="Pause"};
+  $("#tsSp").onchange=()=>{if(timer){stop();$("#tsPlay").click()}};$("#tsStep").onclick=step;$("#tsNew").onclick=nw;$("#tsB").onclick=()=>trade(100);$("#tsS").onclick=()=>trade(-100);$("#tsF").onclick=()=>trade(-pos);
+  window.__cleanup=()=>clearInterval(timer);nw()});
+
+/* 13 Panic test */
+const CRASHES={"2020: the Covid crash":{x:26,a:[[0,3386],[5,2237],[13,2971],[26,3386]],seed:3,unit:"week",note:"S&P 500 peak 19 Feb 2020, trough 23 Mar, back to the peak by mid-August."},
+ "2007–09: the financial crisis":{x:26,a:[[0,1565],[17,677],[26,1115]],seed:5,unit:"month",note:"S&P 500 peak 9 Oct 2007, trough 9 Mar 2009, 1,115 at the end of 2009."}};
+tool("panic-test","Panic Test","Simulators","Market replays","Live through a real crash one step at a time. Hold, or sell? Most people sell near the bottom.",()=>`<div class="game"><div class="chips" id="ptC">${Object.keys(CRASHES).map((k,i)=>`<button aria-pressed="${i===0}" data-k="${k}">${k.split(":")[0]}</button>`).join("")}</div><p class="mute" id="ptN">You have $10,000 in the market. The name of the episode stays hidden until the end.</p>
+ <div class="chart" id="ptCh" style="min-height:320px"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0"><button class="pri" id="ptH">Hold</button><button id="ptS" style="border-color:var(--dn);color:var(--dn)">Sell everything</button><button id="ptB">Buy back in</button></div><div class="stats" id="ptO"></div><p class="small mute">Recorded levels at peak, trough and end; the steps between are modelled.</p></div>`,
+ ()=>{let k=Object.keys(CRASHES)[0],P,i,inv,cash,units,sold;
+  const start=()=>{const c=CRASHES[k];P=bridge({x:Array(c.x+1),anch:c.a,vol:.035,seed:c.seed});i=1;cash=0;units=1e4/P[0];inv=true;sold=[];draw()};
+  const v=()=>cash+units*P[i];
+  const draw=()=>{const c=CRASHES[k];chart($("#ptCh"),{x:P.slice(0,i+1).map((_,j)=>c.unit+" "+j),series:[{data:P.slice(0,i+1).map((p,j)=>p),color:"var(--ink)"}],yf:x=>nf(x,0),endLabel:1});
+   const end=i>=c.x;$("#ptO").innerHTML=stat("Your money",money(v(),0))+stat("You are",inv?"Invested":"In cash")+stat("Market from peak",nf((P[i]/P[0]-1)*100,1)+"%")+(end?stat("Buy and hold",money(1e4*P[i]/P[0],0)):"");
+   $("#ptN").innerHTML=end?`<b>${esc(k)}.</b> ${esc(c.note)} ${sold.length?`You sold at ${c.unit} ${sold.join(", ")}.`:"You held throughout."}`:`${c.unit[0].toUpperCase()+c.unit.slice(1)} ${i} of ${c.x}. What do you do?`;
+   $$("#ptH,#ptS,#ptB").forEach(b=>b.disabled=end)};
+  const next=()=>{if(i<CRASHES[k].x){i++;draw()}};
+  $("#ptH").onclick=next;$("#ptS").onclick=()=>{if(inv){cash=units*P[i];units=0;inv=false;sold.push(i)}next()};$("#ptB").onclick=()=>{if(!inv){units=cash/P[i];cash=0;inv=true}next()};
+  $$("#ptC button").forEach(b=>b.onclick=()=>{$$("#ptC button").forEach(x=>x.setAttribute("aria-pressed",x===b));k=b.dataset.k;start()});start()});
+
+/* 14 Name the crash */
+tool("name-the-crash","Name the crash","Simulators","Market replays","A drawdown, a clue, four choices. How well do you know market history?",()=>`<div class="game"><div class="stats" id="ncS"></div><div class="chart" id="ncC" style="min-height:280px"></div><p id="ncQ" style="font:500 19px var(--ser);margin-top:12px"></p><div class="choices" id="ncA"></div><button id="ncN" class="pri" hidden>Next</button></div>`,
+ ()=>{let score=0,n=0,order=[...BEARS].sort(()=>Math.random()-.5),cur;
+  const ask=()=>{if(!order.length)order=[...BEARS].sort(()=>Math.random()-.5);cur=order.pop();const m=Math.max(4,cur.months+Math.round(cur.months*.6)),path=bridge({x:Array(m+1),anch:[[0,100],[cur.months,100+cur.dd],[m,100+cur.dd*.6]],vol:.03,seed:cur.months*13+7});
+   chart($("#ncC"),{x:path.map((_,i)=>"month "+i),series:[{data:path,color:"var(--dn)"}],hatch:"nc",ref:100,yf:v=>nf(v-100,0)+"%"});
+   $("#ncQ").textContent=`Down ${-cur.dd}% over ${cur.months} month${cur.months>1?"s":""}. Clue: ${cur.cause.split(";")[0].split(",")[0].toLowerCase()}…`;
+   const opts=[cur,...BEARS.filter(b=>b!==cur).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+   $("#ncA").innerHTML=opts.map(o=>`<button data-n="${esc(o.n)}">${esc(o.n)} (${o.peak.slice(-4)})</button>`).join("");$("#ncN").hidden=true;
+   $$("#ncA button").forEach(b=>b.onclick=()=>{n++;const ok=b.dataset.n===cur.n;if(ok)score++;$$("#ncA button").forEach(x=>{x.disabled=true;if(x.dataset.n===cur.n)x.classList.add("right");else if(x===b)x.classList.add("wrong")});
+    $("#ncQ").textContent=`${ok?"Right.":"Not this time."} ${cur.n}, ${cur.peak} to ${cur.trough}: ${cur.cause}.`;$("#ncN").hidden=false;sc()})};
+  const sc=()=>$("#ncS").innerHTML=stat("Score",score+" / "+n)+stat("Episodes",BEARS.length);$("#ncN").onclick=ask;sc();ask()});
+
+/* 15 Your fund */
+const STRATS=[["Equity long/short",8,10],["Global macro",7,9],["Credit",6,6],["Quant",9,12]];
+tool("your-fund","Your fund","Simulators","Strategy games","Run a hedge fund for five years. Allocate, charge 2 and 20, and keep your investors.",()=>`<div class="tool"><div class="inputs">${STRATS.map((s,i)=>`<div class="field"><label for="yf${i}">${s[0]} <span id="yfl${i}"></span></label><input id="yf${i}" type="range" min="0" max="100" value="25" style="padding:0"></div>`).join("")}${F("yfL","Leverage (×)",1.5,'min="1" max="5" step="0.5"')}<button class="pri" id="yfGo" style="width:100%">Run five years</button><p class="small mute" style="margin-top:10px">Assumed gross return/volatility before leverage: ${STRATS.map(s=>s[0]+" "+s[1]+"%/"+s[2]+"%").join("; ")}. Strategy correlations 0.3. Investors redeem 25% after a losing year and add 20% after a year above 10%.</p></div>
+ <div class="result"><div class="stats" id="yfS"></div><div class="chart" id="yfC" style="min-height:300px"></div><div id="yfY"></div></div></div>`,
+ ()=>{const lab=()=>{const w=STRATS.map((_,i)=>V("yf"+i)),t=w.reduce((a,b)=>a+b,0)||1;STRATS.forEach((_,i)=>$("#yfl"+i).textContent=nf(w[i]/t*100,0)+"%");return w.map(x=>x/t)};bind(STRATS.map((_,i)=>"yf"+i),lab);
+  const run=()=>{const w=lab(),L=Math.max(1,Math.min(5,V("yfL"))),r=rng(Date.now()%1e9);let aum=100,nav=100,hwm=100;const A=[100],rows=[];
+   for(let y=1;y<=5;y++){const common=gauss(r);let g=0;STRATS.forEach((s,i)=>{g+=w[i]*(s[1]/100+s[2]/100*(Math.sqrt(.3)*common+Math.sqrt(.7)*gauss(r)))});g=g*L-(L-1)*.045;
+    const gross=nav*(1+g),mgmt=nav*.02,perf=Math.max(0,gross-mgmt-hwm)*.2,newNav=gross-mgmt-perf,net=newNav/nav-1;hwm=Math.max(hwm,newNav);nav=newNav;
+    const fees=aum*(mgmt+perf)/(gross/(1+g));aum=aum*(1+net);const flow=net<0?-.25:net>.10?.2:0;aum*=1+flow;A.push(aum);rows.push([y,net,flow,fees])}
+   const nets=rows.map(r=>r[1]),m=nets.reduce((a,b)=>a+b,0)/5,sd=Math.sqrt(nets.reduce((a,b)=>a+(b-m)**2,0)/4);
+   $("#yfS").innerHTML=stat("Assets under management",money(aum,0)+"m")+stat("Investor return, a year",nf((Math.pow(nav/100,1/5)-1)*100,1)+"%")+stat("Sharpe (vs 4%)",nf((m-.04)/(sd||1),2))+stat("Verdict",aum>150?"Investors love you":aum>90?"Still in business":"Winding down");
+   chart($("#yfC"),{x:A.map((_,i)=>"Yr "+i),series:[{data:A,color:"var(--acc)"}],hatch:"yf",ref:100,yf:v=>"$"+nf(v,0)+"m"});
+   $("#yfY").innerHTML=`<table><thead><tr><th>Year</th><th class="n">Net return</th><th class="n">Flows</th><th class="n">Fees earned</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td class="n ${cl(r[1])}">${sg(r[1]*100,1)}</td><td class="n ${cl(r[2])}">${r[2]?sg(r[2]*100,0):"—"}</td><td class="n">${money(r[3],1)}m</td></tr>`).join("")}</tbody></table>`};
+  $("#yfGo").onclick=run;run()});
+
+/* 16 Guess the Fed */
+const FEDQ=[
+ {d:"December 2015",ctx:"Rates have been near zero for seven years. Unemployment is down to 5%; inflation is still under 2% but the committee says the recovery is durable.",a:"Hike 25",n:"Raised to 0.25–0.50%, the first increase since 2006."},
+ {d:"December 2018",ctx:"The Fed has hiked three times this year. Stocks are falling hard, the president is criticising the Fed, but unemployment is under 4%.",a:"Hike 25",n:"Raised to 2.25–2.50%. Markets fell further; the Fed paused in January."},
+ {d:"July 2019",ctx:"Trade-war worries, slowing global growth and below-target inflation. The economy is still growing and unemployment is near a 50-year low.",a:"Cut 25",n:"Cut to 2.00–2.25%, the first cut since 2008, called 'insurance'."},
+ {d:"15 March 2020 (Sunday)",ctx:"A pandemic is shutting down the economy. Markets are in free fall and funding markets are seizing up.",a:"Cut 50 or more",n:"Emergency cut of a full point to 0–0.25%, plus asset purchases."},
+ {d:"March 2022",ctx:"Inflation is near 8%, unemployment under 4%, war in Ukraine has just pushed up commodity prices. Rates are still at zero.",a:"Hike 25",n:"Raised to 0.25–0.50%, the start of the fastest hiking cycle in 40 years."},
+ {d:"June 2022",ctx:"May's inflation print came in at 8.6%, a 40-year high, days before the meeting. Markets expected a half-point.",a:"Hike 50 or more",n:"Raised 75 bp to 1.50–1.75%, the largest move since 1994."},
+ {d:"July 2023",ctx:"Inflation is falling from its peak but core inflation is sticky. The Fed paused in June after ten straight hikes.",a:"Hike 25",n:"Raised to 5.25–5.50%: the last hike of the cycle."},
+ {d:"September 2024",ctx:"Inflation is close to target and unemployment has risen to about 4.2%. The Fed has held at 5.25–5.50% for a year.",a:"Cut 50 or more",n:"Cut 50 bp to 4.75–5.00%, a bigger first step than many expected."},
+ {d:"September 2026",ctx:"Inflation has turned back up, driven by energy, and is well above target. Payroll growth is slowing.",a:"Hike 25",n:"Raised a quarter-point, followed by a hold in October with two dissents for another hike."}];
+tool("guess-the-fed","Guess the Fed","Simulators","Strategy games","Read the room as the committee did, then see what it actually decided.",()=>`<div class="game"><div class="stats" id="gfS"></div><span class="tag" id="gfD"></span><p id="gfQ" style="font:500 21px/1.4 var(--ser);margin:12px 0"></p><div class="choices" id="gfA"></div><p id="gfR"></p><button class="pri" id="gfN" hidden>Next meeting</button></div>`,
+ ()=>{let k=0,s=0,n=0;const ask=()=>{const q=FEDQ[k%FEDQ.length];$("#gfD").textContent=q.d;$("#gfQ").textContent=q.ctx;$("#gfR").textContent="";$("#gfN").hidden=true;
+  $("#gfA").innerHTML=["Cut 50 or more","Cut 25","Hold","Hike 25","Hike 50 or more"].map(o=>`<button data-o="${o}">${o}</button>`).join("");
+  $$("#gfA button").forEach(b=>b.onclick=()=>{n++;const ok=b.dataset.o===q.a;if(ok)s++;$$("#gfA button").forEach(x=>{x.disabled=true;if(x.dataset.o===q.a)x.classList.add("right");else if(x===b)x.classList.add("wrong")});$("#gfR").textContent=(ok?"Right. ":"The Fed chose: "+q.a+". ")+q.n;$("#gfN").hidden=false;$("#gfS").innerHTML=stat("Score",s+" / "+n)})};
+  $("#gfN").onclick=()=>{k++;ask()};$("#gfS").innerHTML=stat("Score","0 / 0")+stat("Meetings",FEDQ.length);ask()});
+
+/* 17 Portfolio Builder */
+const PB=[["Stocks",7,16],["Bonds",4.5,6.5],["Gold",4,15],["Cash",3.5,.5]];
+tool("portfolio-builder","Portfolio Builder","Simulators","Strategy games","Pick a mix and run a thousand futures. See the range, not just the average.",()=>`<div class="tool"><div class="inputs">${PB.map((a,i)=>`<div class="field"><label for="pb${i}">${a[0]} <span id="pbl${i}"></span></label><input id="pb${i}" type="range" min="0" max="100" value="${[60,30,5,5][i]}" style="padding:0"></div>`).join("")}${F("pbA","Starting amount ($)",10000)}${F("pbY","Years",20)}<button class="pri" id="pbGo" style="width:100%">Run 1,000 futures</button><p class="small mute" style="margin-top:10px">Assumptions: ${PB.map(a=>a[0].toLowerCase()+" "+a[1]+"%/"+a[2]+"%").join(", ")}; stock–bond correlation 0. Illustrative, not a forecast.</p></div>
+ <div class="result"><div class="stats" id="pbS"></div><div class="chart" id="pbC" style="min-height:320px"></div><div class="legend"><span><i style="background:var(--acc)"></i>Median</span><span><i style="background:var(--mute)"></i>10th and 90th percentile</span></div></div></div>`,
+ ()=>{const w=()=>{const x=PB.map((_,i)=>V("pb"+i)),t=x.reduce((a,b)=>a+b,0)||1;PB.forEach((_,i)=>$("#pbl"+i).textContent=nf(x[i]/t*100,0)+"%");return x.map(v=>v/t)};bind(PB.map((_,i)=>"pb"+i),w);
+  const run=()=>{const W=w(),A=V("pbA"),Y=Math.max(1,Math.min(50,Math.round(V("pbY")))),r=rng(42),paths=[],worst=[],dds=[];
+   for(let s=0;s<1000;s++){let v=A,pk=A,dd=0,wy=1;const p=[A];for(let y=0;y<Y;y++){let g=0;PB.forEach((a,i)=>g+=W[i]*(a[1]/100+a[2]/100*gauss(r)));v*=1+g;wy=Math.min(wy,g);pk=Math.max(pk,v);dd=Math.min(dd,v/pk-1);p.push(v)}paths.push(p);worst.push(wy);dds.push(dd)}
+   const pc=(arr,q)=>{const a=[...arr].sort((x,y)=>x-y);return a[Math.floor(q*(a.length-1))]};const P=q=>Array.from({length:Y+1},(_,y)=>pc(paths.map(p=>p[y]),q));
+   const fin=paths.map(p=>p[Y]);$("#pbS").innerHTML=stat("Median outcome",money(pc(fin,.5),0))+stat("Bad case (10th pct)",money(pc(fin,.1),0))+stat("Good case (90th pct)",money(pc(fin,.9),0))+stat("Chance of ending below start",nf(fin.filter(v=>v<A).length/10,0)+"%")+stat("Typical worst drawdown",nf(pc(dds,.5)*100,0)+"%")+stat("Typical worst year",nf(pc(worst,.5)*100,0)+"%");
+   chart($("#pbC"),{x:Array.from({length:Y+1},(_,i)=>"Yr "+i),series:[{data:P(.5),color:"var(--acc)"},{data:P(.1),color:"var(--mute)",dash:1},{data:P(.9),color:"var(--mute)",dash:1}],yf:v=>"$"+(v>=1e6?nf(v/1e6,1)+"m":nf(v/1e3,0)+"k")})};$("#pbGo").onclick=run;run()});
+
+/* 18 Recession call */
+const RECQ=[
+ {d:"Late 2000",ctx:"The yield curve inverted earlier in the year. The dot-com bubble is deflating and the Fed has hiked to 6.5%. Unemployment is about 4%.",a:true,n:"Yes. A recession began in March 2001."},
+ {d:"Autumn 1998",ctx:"Russia has defaulted, LTCM has collapsed and the curve briefly inverted. Unemployment is about 4.5%.",a:false,n:"No. The Fed cut three times and the expansion ran on to 2001."},
+ {d:"Late 2006",ctx:"The curve has been inverted for months. House prices have stopped rising. Unemployment is about 4.5% and stocks are near records.",a:true,n:"Yes. A recession began in December 2007."},
+ {d:"Summer 2019",ctx:"The 3-month to 10-year spread has inverted. Trade war, slowing manufacturing, unemployment 3.7%.",a:true,n:"Yes, in February 2020, though the trigger was a pandemic no indicator predicted."},
+ {d:"Autumn 2022",ctx:"The curve is the most inverted since the early 1980s, inflation near 8%, the Fed hiking 75 bp at a time. Unemployment 3.7%.",a:false,n:"No. The most widely predicted recession that never came."},
+ {d:"Summer 2011",ctx:"US credit rating downgraded, euro-area debt crisis, stocks down nearly 20%. The curve is steep, not inverted.",a:false,n:"No. Growth stayed slow but positive."}];
+tool("recession-call","Recession call","Simulators","Strategy games","Given what forecasters saw, would a recession start within about a year?",()=>`<div class="game"><div class="stats" id="rcS2"></div><span class="tag" id="rcD"></span><p id="rcQ" style="font:500 21px/1.4 var(--ser);margin:12px 0"></p><div class="choices" id="rcA"><button data-v="1">Recession within a year</button><button data-v="0">No recession</button></div><p id="rcR"></p><button class="pri" id="rcN" hidden>Next</button>
+ <div class="card" style="margin-top:20px"><h3>And now, ${ASOF_SHORT}?</h3><p class="mute" style="margin:0">${RW.map(r=>esc(r[0])+": "+esc(r[1])).join(" · ")}. The record will tell. See <a href="#recession-watch">Recession watch</a>.</p></div></div>`,
+ ()=>{let k=0,s=0,n=0;const ask=()=>{const q=RECQ[k%RECQ.length];$("#rcD").textContent=q.d;$("#rcQ").textContent=q.ctx;$("#rcR").textContent="";$("#rcN").hidden=true;$$("#rcA button").forEach(b=>{b.disabled=false;b.className=""})};
+  $$("#rcA button").forEach(b=>b.onclick=()=>{const q=RECQ[k%RECQ.length],ok=(b.dataset.v==="1")===q.a;n++;if(ok)s++;$$("#rcA button").forEach(x=>{x.disabled=true;if((x.dataset.v==="1")===q.a)x.classList.add("right");else x.classList.add("wrong")});$("#rcR").textContent=(ok?"Right. ":"Not this time. ")+q.n;$("#rcN").hidden=false;$("#rcS2").innerHTML=stat("Score",s+" / "+n)});
+  $("#rcN").onclick=()=>{k++;ask()};$("#rcS2").innerHTML=stat("Score","0 / 0");ask()});
+
+/* 19 Higher or lower */
+tool("higher-or-lower","Higher or lower","Simulators","Strategy games","Was the S&P 500's next year better or worse? Keep the streak alive.",()=>`<div class="game" style="text-align:center"><div class="stats" id="hlS" style="text-align:left"></div><p class="mute" id="hlY"></p><div class="big" id="hlV"></div><p style="font:500 20px var(--ser);margin:16px 0" id="hlQ"></p><div style="display:flex;gap:12px;justify-content:center"><button class="acc" id="hlH">Higher</button><button id="hlL" style="border-color:var(--dn);color:var(--dn)">Lower</button></div><p id="hlR" style="margin-top:14px"></p><p class="small mute">S&amp;P 500 total returns, 2008–2024.</p></div>`,
+ ()=>{const Y=Object.keys(SPX_TR).map(Number);let i,streak=0,best=store.get("hl",0);const nw=()=>{i=Math.floor(Math.random()*(Y.length-1));show()};
+  const show=()=>{$("#hlY").textContent=Y[i];$("#hlV").textContent=sg(SPX_TR[Y[i]],1);$("#hlV").className="big "+cl(SPX_TR[Y[i]]);$("#hlQ").textContent=`Was ${Y[i]+1} higher or lower?`;$("#hlS").innerHTML=stat("Streak",streak)+stat("Best",best)};
+  const g=up=>{const a=SPX_TR[Y[i]],b=SPX_TR[Y[i]+1],ok=up?b>a:b<a;$("#hlR").innerHTML=`${Y[i]+1}: <b class="${cl(b)}">${sg(b,1)}</b>. ${ok?"Right.":"Streak over."}`;
+   if(ok){streak++;best=Math.max(best,streak);store.set("hl",best);if(i+1<Y.length-1)i++;else i=0;show()}else{streak=0;nw()}};
+  $("#hlH").onclick=()=>g(true);$("#hlL").onclick=()=>g(false);nw()});
+
+/* 20 Lump sum or drip */
+tool("lump-sum-or-drip","Lump sum or drip","Simulators","Strategy games","Invest it all now, or a slice each month? Run it a thousand times.",()=>`<div class="tool"><div class="inputs">${F("lsA","Amount ($)",12000)}${F("lsM","Months to drip in",12)}${F("lsR","Expected return a year (%)",7)}${F("lsV","Volatility a year (%)",16)}${F("lsC","Cash rate while waiting (%)",4)}<button class="pri" id="lsGo" style="width:100%">Run 1,000 times</button></div>
+ <div class="result"><small class="mute">Lump sum wins</small><div class="big" id="lsO"></div><div class="stats" id="lsS"></div><h3>Lump sum minus drip, after the drip period</h3><div class="chart" id="lsC2" style="min-height:260px"></div></div></div>`,
+ ()=>{const run=()=>{const A=V("lsA"),M=Math.max(1,Math.round(V("lsM"))),mu=V("lsR")/100/12,s=V("lsV")/100/Math.sqrt(12),c=V("lsC")/100/12,r=rng(9),d=[];
+  for(let k=0;k<1000;k++){let L=A,D=0,cash=A;for(let m=0;m<M;m++){const g=Math.exp(mu-s*s/2+s*gauss(r))-1;const add=A/M;cash-=add;D=(D+add)*(1+g);cash*=1+c;L*=1+g}d.push(L-(D+cash))}
+  const win=d.filter(x=>x>0).length/10,srt=[...d].sort((a,b)=>a-b);$("#lsO").textContent=nf(win,0)+"% of the time";
+  $("#lsS").innerHTML=stat("Median gain from lump sum",money(srt[500],0))+stat("Worst 10% of cases",money(srt[100],0))+stat("Best 10% of cases",money(srt[900],0));
+  const lo=srt[20],hi=srt[980],B=16,bins=Array(B).fill(0),lab=[];for(const x of d){const b=Math.min(B-1,Math.max(0,Math.floor((x-lo)/(hi-lo)*B)));bins[b]++}for(let b=0;b<B;b++)lab.push("$"+nf((lo+(b+.5)*(hi-lo)/B)/1000,1)+"k");
+  chart($("#lsC2"),{kind:"bar",x:lab,series:[{data:bins,colorFn:(v,i)=>lo+(i+.5)*(hi-lo)/B>=0?"var(--up)":"var(--dn)"}],yf:v=>nf(v,0)})};$("#lsGo").onclick=run;run()});
+
+/* ===== Tools hub, Lab, Simulators ===== */
+const toolCard=t=>`<a href="#t-${t.slug}"><div class="card"><span class="tag">${t.cat}</span><h3>${esc(t.name)}</h3><p class="small mute" style="margin:0">${esc(t.desc)}</p></div></a>`;
+route("tools",{title:"Tools",html:()=>head({t:"Tools",d:"Twenty tools that run in your browser: eleven calculators and nine simulators."})+`<div class="band"><div class="wrap" id="hm"></div><div class="wrap" style="margin-top:28px"><h2 id="lab-list">Lab</h2><div class="toolgrid">${TOOLS.filter(t=>t.group==="Lab").map(toolCard).join("")}</div><h2 style="margin-top:36px">Simulators</h2><div class="toolgrid">${TOOLS.filter(t=>t.group==="Simulators").map(toolCard).join("")}</div></div></div>`,
+ init(){const cats=[...new Set(TOOLS.map(t=>t.cat))];hubMap($("#hm"),"tools",{t:"Tools",href:"tools",d:"Lab: options, bonds, risk, valuation. Simulators: replays and strategy games."},cats.map(c=>({t:c,href:TOOLS.find(t=>t.cat===c).group==="Lab"?"lab":"simulators",links:TOOLS.filter(t=>t.cat===c).map(t=>[t.name,"t-"+t.slug])})))}});
+route("lab",{title:"Lab",top:"tools",html:()=>head({t:"Lab",hub:["Tools","tools"],d:"Eleven calculators for options, bonds, risk and portfolio, and valuation and growth."})+`<div class="band"><div class="wrap"><div class="toolgrid">${TOOLS.filter(t=>t.group==="Lab").map(toolCard).join("")}</div></div></div>`});
+route("simulators",{title:"Simulators",top:"tools",html:()=>head({t:"Simulators",hub:["Tools","tools"],d:"Nine market replays and strategy games."})+`<div class="band"><div class="wrap"><div class="toolgrid">${TOOLS.filter(t=>t.group==="Simulators").map(toolCard).join("")}</div></div></div>`});
+
+/* ===== Careers ===== */
+route("careers",{title:"Careers",html:()=>head({t:"Careers",d:"For students breaking into markets."})+`<div class="band"><div class="wrap" id="hm"></div></div>`,
+ init(){hubMap($("#hm"),"careers",{t:"Careers",href:"break-into-wall-street",d:"Prep, practise, plan, apply, track. Built for students."},[
+  {t:"Interview prep",href:"interview-prep",links:[["This week","ip-week"],["Question bank","ip-bank"],["Speed arithmetic","ip-drill"]]},
+  {t:"Interview simulator",href:"interview-simulator",links:[["Mock interview","isim"],["What each track covers","isim-cov"]]},
+  {t:"Break into Wall Street",href:"break-into-wall-street",links:[["The roles","pw-roles"],["A one-page CV","pw-cv"],["Networking","pw-net"],["Technical preparation","pw-tech"],["Visas","pw-visa"]]},
+  {t:"Recruiting calendar",href:"recruiting-calendar",links:RECRUIT.map(r=>[r.k,r.id])},
+  {t:"Firms",href:"firms",links:Object.keys(FIRMS).map(k=>[k,"firms-"+k.toLowerCase().replace(/ /g,"-")])},
+  {t:"Application tracker",href:"application-tracker",links:[["To apply","application-tracker"],["Applied","application-tracker"],["Interview","application-tracker"],["Offer","application-tracker"]]}])}});
+
+/* Interview prep */
+const weekNo=()=>{const d=new Date(),j=new Date(d.getFullYear(),0,1);return Math.ceil(((d-j)/864e5+j.getDay()+1)/7)};
+const qCard=(q,i)=>`<details class="card" style="margin-bottom:10px"><summary style="cursor:pointer;list-style:none"><span class="tag">${esc(q.c)}</span><div style="font:500 18px/1.4 var(--ser);margin-top:6px">${esc(q.q)}</div><span class="small" style="color:var(--acc)">Show answer</span></summary><p style="margin:10px 0 0">${esc(q.a)}</p></details>`;
+route("interview-prep",{title:"Interview prep",top:"careers",secs:["ip-week","ip-bank","ip-drill"],html:()=>head({t:"Interview prep",hub:["Careers","careers"],d:"Five questions a week, the full bank, and a speed-arithmetic drill for trading interviews.",nav:[["This week","ip-week"],["Question bank","ip-bank"],["Speed arithmetic","ip-drill"]]})+`<div class="band"><div class="wrap">
+ <section class="part" id="ip-week"><h2>This week's five</h2><p class="mute">A fresh mix every Monday: answer out loud before you reveal.</p><div id="ipW"></div></section>
+ <section class="part" id="ip-bank"><h2>Question bank</h2><div class="grid g2" style="max-width:720px"><div class="field"><label for="ipQ">Search</label><input id="ipQ" placeholder="e.g. dice, WACC, yield"></div><div class="field"><label for="ipC">Topic</label><select id="ipC"><option value="">All topics</option>${[...new Set(QBANK.map(q=>q.c))].map(c=>`<option>${c}</option>`).join("")}</select></div></div><p class="small mute" id="ipN"></p><div id="ipB"></div></section>
+ <section class="part" id="ip-drill"><h2>Speed arithmetic</h2><p class="mute">Two minutes. Addition, subtraction, multiplication and division, the way trading firms test it. Type the answer; it moves on when it's right.</p>
+ <div class="game" style="text-align:center"><div class="stats" id="drS" style="text-align:left"></div><div class="big" id="drQ" style="margin:14px 0">Ready?</div><input id="drA" inputmode="numeric" autocomplete="off" style="max-width:220px;text-align:center;font-size:24px" disabled aria-label="Your answer"><p style="margin-top:14px"><button class="pri" id="drGo">Start</button></p></div></section></div></div>`,
+ init(){const w=weekNo(),pick=[...QBANK].map((q,i)=>[(i*7919+w*104729)%1009,q]).sort((a,b)=>a[0]-b[0]).slice(0,5).map(x=>x[1]);$("#ipW").innerHTML=pick.map(qCard).join("");
+  const f=()=>{const s=$("#ipQ").value.toLowerCase(),c=$("#ipC").value,L=QBANK.filter(q=>(!c||q.c===c)&&(!s||(q.q+q.a).toLowerCase().includes(s)));$("#ipN").textContent=L.length+" question"+(L.length===1?"":"s");$("#ipB").innerHTML=L.map(qCard).join("")||'<p class="mute">No question matches.</p>'};$("#ipQ").oninput=f;$("#ipC").onchange=f;f();
+  let best=store.get("drill",0),score=0,ans=0,t=0,iv=null;const sc=()=>$("#drS").innerHTML=`<div><small>Score</small><b>${score}</b></div><div><small>Time</small><b>${t}s</b></div><div><small>Best</small><b>${best}</b></div>`;
+  const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const nq=()=>{const k=R(0,3);let a,b,s;if(k===0){a=R(2,100);b=R(2,100);ans=a+b;s=`${a} + ${b}`}else if(k===1){a=R(2,100);b=R(2,100);ans=a+b;s=`${ans} − ${a}`;ans=b}else if(k===2){a=R(2,12);b=R(2,100);ans=a*b;s=`${a} × ${b}`}else{a=R(2,12);b=R(2,100);s=`${a*b} ÷ ${a}`;ans=b}$("#drQ").textContent=s;$("#drA").value=""};
+  $("#drA").oninput=e=>{if(+e.target.value===ans&&e.target.value!==""){score++;sc();nq()}};
+  $("#drGo").onclick=()=>{score=0;t=120;$("#drA").disabled=false;$("#drA").focus();nq();sc();clearInterval(iv);iv=setInterval(()=>{t--;sc();if(t<=0){clearInterval(iv);$("#drA").disabled=true;best=Math.max(best,score);store.set("drill",best);sc();$("#drQ").textContent=`Time. ${score} right.`}},1000)};
+  sc();window.__cleanup=()=>clearInterval(iv)}});
+
+/* Interview simulator */
+route("interview-simulator",{title:"Interview simulator",top:"careers",secs:["isim","isim-cov"],html:()=>head({t:"Interview simulator",hub:["Careers","careers"],d:"A mock first-round interview. Answer as you would on the day; get scored feedback at the end.",nav:[["Mock interview","isim"],["What each track covers","isim-cov"]]})+`<div class="band"><div class="wrap">
+ <section class="part" id="isim"><div class="grid g2" style="max-width:720px"><div class="field"><label for="siT">Track</label><select id="siT">${Object.keys(TRACKS).map(t=>`<option>${t}</option>`).join("")}</select></div><div class="field"><label for="siL">Level</label><select id="siL"><option>Spring week / insight</option><option selected>Summer internship</option><option>Graduate</option></select></div></div>
+ <p style="display:flex;gap:10px;flex-wrap:wrap"><button class="pri" id="siGo">Start interview</button><button id="siEnd" disabled>End and get feedback</button><span class="small mute" id="siMode" style="align-self:center"></span></p>
+ <div class="card"><div class="chat" id="siChat" aria-live="polite"><div class="msg ai">Choose a track and start. The interviewer asks one question at a time.</div></div>
+ <form id="siF" style="display:flex;gap:8px;margin-top:12px"><textarea id="siIn" placeholder="Your answer" style="min-height:64px" disabled></textarea><button class="acc" id="siSend" disabled>Send</button></form></div></section>
+ <section class="part" id="isim-cov"><h2>What each track covers</h2><div class="grid g2">${Object.entries(TRACKS).map(([k,v])=>`<div class="card"><h3>${k}</h3><p class="mute" style="margin:0">${esc(v)}.</p></div>`).join("")}</div></section></div></div>`,
+ init(){let msgs=[],sample=null,ctrl=null,scripted=null;const chat=$("#siChat");
+  const add=(who,t)=>{const d=document.createElement("div");d.className="msg "+who;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d};
+  const brief=()=>`You are a friendly but rigorous first-round interviewer at a top firm, interviewing a university student for a ${$("#siL").value} role in ${$("#siT").value}. Cover: ${TRACKS[$("#siT").value]}. Ask exactly one question per turn, short, as spoken aloud. After each answer give one line of honest reaction, then the next question. Use British English. Plain text, no markdown. After six questions, say the interview is over and invite them to press End for feedback.`;
+  const ask=async(extra)=>{const el=add("ai","…");ctrl=new AbortController();try{const r=await sample(extra||msgs,{signal:ctrl.signal,cache:false,onText:({text})=>{el.textContent=text;chat.scrollTop=chat.scrollHeight}});el.textContent=r.text;return r.text}catch(e){if(e&&e.code==="not_granted"){el.textContent="The AI interviewer isn't available here, switching to the question bank.";sample=null;return null}el.textContent=e&&e.code==="rate_limited"?"Too many requests just now. Wait a moment and send again.":"Something went wrong. Try sending again.";return null}};
+  const setBusy=b=>{$("#siIn").disabled=b;$("#siSend").disabled=b;if(!b)$("#siIn").focus()};
+  const trackCats={"Sales & trading":["Markets","Mental maths","Options","Behavioural"],"Quant trading":["Probability","Mental maths","Brainteasers","Coding"],"Investment banking":["Technicals (IB)","Behavioural","Markets"],"Asset management":["Markets","Technicals (IB)","Behavioural"]};
+  const nextScripted=()=>{const q=scripted.list[scripted.i];if(!q){add("ai",`That's the interview. You rated yourself ${scripted.self.reduce((a,b)=>a+b,0)} out of ${scripted.self.length*3}. Review the model answers above, then try again.`);setBusy(true);$("#siEnd").disabled=true;return}add("ai",`Question ${scripted.i+1}: ${q.q}`);setBusy(false)};
+  $("#siGo").onclick=async()=>{chat.innerHTML="";msgs=[];if(ctrl)ctrl.abort();
+   if(!sample&&window.claude&&window.claude.use){try{sample=await window.claude.use("sample")}catch(e){sample=null}}
+   if(sample){$("#siMode").textContent="AI interviewer";msgs=[{role:"user",content:brief()+"\n\nStart now: greet me in one line and ask the first question."}];setBusy(true);const t=await ask();if(t){msgs.push({role:"assistant",content:t});setBusy(false);$("#siEnd").disabled=false;return}}
+   $("#siMode").textContent="Question-bank interviewer (AI unavailable here)";const cats=trackCats[$("#siT").value];scripted={list:QBANK.filter(q=>cats.includes(q.c)).sort(()=>Math.random()-.5).slice(0,6),i:0,self:[]};$("#siEnd").disabled=false;nextScripted()};
+  $("#siF").onsubmit=async e=>{e.preventDefault();const v=$("#siIn").value.trim();if(!v)return;add("me",v);$("#siIn").value="";
+   if(scripted&&!sample){const q=scripted.list[scripted.i];const d=add("ai",`A strong answer: ${q.a}\n\nHow did you do?`);const bx=document.createElement("div");bx.style.cssText="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap";["Missed it","Partly","Nailed it"].forEach((l,k)=>{const b=document.createElement("button");b.className="sm";b.textContent=l;b.type="button";b.onclick=()=>{scripted.self.push(k+1);bx.remove();scripted.i++;nextScripted()};bx.appendChild(b)});d.appendChild(bx);setBusy(true);return}
+   msgs.push({role:"user",content:v});setBusy(true);const t=await ask();if(t)msgs.push({role:"assistant",content:t});else msgs.pop();setBusy(false)};
+  $("#siEnd").onclick=async()=>{if(sample&&msgs.length>1){setBusy(true);$("#siEnd").disabled=true;await ask([...msgs,{role:"user",content:"End the interview now. Give feedback: a score out of 5 each for technical accuracy, structure, communication and commercial awareness, with one sentence of evidence each from my answers; then the three changes that would most improve my next interview; then a hire / no hire recommendation for this round. Plain text."}])}
+   else if(scripted){scripted.i=scripted.list.length;nextScripted()}};
+  window.__cleanup=()=>{if(ctrl)ctrl.abort()}}});
+
+/* Break into Wall Street */
+const PW=[["pw-roles","The roles",`<div class="grid g2">${[["Investment banking","Advise companies on mergers and raising capital. Long hours, strong exit options. Interviews test accounting and valuation."],["Sales and trading","Make markets and serve clients in equities, rates, FX, credit and commodities. Interviews test market views and quick thinking."],["Quant trading","Trading firms (Jane Street, Optiver, IMC and others) hire for probability, mental arithmetic and decision-making under uncertainty. Degree subject matters less than reasoning."],["Quant research","Build models and signals at hedge funds and trading firms. Strong maths, statistics and coding (Python, C++)."],["Asset management","Research and invest for long-term funds. Interviews centre on a stock pitch."],["Research and strategy","Write the views that clients read. Writing and a sharp argument count as much as models."]].map(r=>`<div class="card"><h3>${r[0]}</h3><p class="mute" style="margin:0">${r[1]}</p></div>`).join("")}</div>`],
+ ["pw-cv","A one-page CV",`<ol><li><b>One page, reverse order.</b> Education first while you are a student: university, degree, expected grade, relevant modules.</li><li><b>Every bullet shows a result.</b> "Built a Python backtest of a momentum strategy across 20 years of data; Sharpe 0.8 after costs" beats "Interested in markets".</li><li><b>Skills that can be checked.</b> Python, Excel, SQL; competitions (coding challenges, trading games) with placings.</li><li><b>Interests that start a conversation.</b> A market you follow, a competition, a sport at a real level.</li><li><b>No photo, no objective statement</b> for UK and US applications. Export to PDF, file named Firstname-Lastname-CV.pdf.</li></ol>`],
+ ["pw-net","Networking",`<p>Most offers go to people who were already known to someone at the firm. Aim for twenty short conversations before applications open.</p><ol><li>Start with alumni from your university on LinkedIn; mention the shared link in the first line.</li><li>Ask for fifteen minutes and one specific thing: what the desk actually does, or what they wish they'd known.</li><li>Prepare three questions; never ask for a job.</li><li>Thank them the same day and send one update when you have news.</li><li>Go to campus presentations and society events; ask a question that shows you read something.</li></ol>`],
+ ["pw-tech","Technical preparation",`<ul><li><b>Trading:</b> mental arithmetic daily (see <a href="#ip-drill">the drill</a>), probability and expected value, simple market-making games.</li><li><b>Banking:</b> the three statements, how they link, enterprise versus equity value, DCF and WACC, comparables.</li><li><b>Markets:</b> follow one asset class closely. Know the level of the S&amp;P 500, the 10-year yield and the Fed rate (all on the <a href="#daily-note">daily note</a>).</li><li><b>Coding:</b> Python with pandas and NumPy; for quant roles, data structures and algorithms.</li></ul><p>Use the <a href="#tools">Tools</a> to make the formulas concrete: price an option, value a bond, run a DCF.</p>`],
+ ["pw-visa","Visas",`<p><b>UK.</b> International students can usually work after graduating on the Graduate route (two years for bachelor's and master's graduates at the time of writing), then move to a Skilled Worker visa sponsored by the employer. Large banks and trading firms are licensed sponsors.</p><p><b>United States.</b> F-1 students can use Optional Practical Training (OPT) after graduating, with a STEM extension for qualifying degrees; longer-term work usually needs an H-1B, which is capped and allocated by lottery.</p><p class="note">Rules change. Check the UK Home Office and US Citizenship and Immigration Services sites, and ask each firm whether it sponsors before applying.</p>`]];
+route("break-into-wall-street",{title:"Break into Wall Street",top:"careers",secs:PW.map(p=>p[0]),html:()=>head({t:"Break into Wall Street",hub:["Careers","careers"],d:"The roles, the CV, the people, the preparation and the paperwork.",nav:PW.map(p=>[p[1],p[0]])})+`<div class="band"><div class="wrap">${PW.map(p=>`<section class="part" id="${p[0]}"><h2>${p[1]}</h2><div style="max-width:760px">${p[2]}</div></section>`).join("")}</div></div>`});
+
+/* Recruiting calendar */
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+route("recruiting-calendar",{title:"Recruiting calendar",top:"careers",secs:RECRUIT.map(r=>r.id),html:()=>{const now=new Date().getMonth();
+ return head({t:"Recruiting calendar",hub:["Careers","careers"],d:"When applications typically open, by programme. Apply early: most windows fill on a rolling basis."})+`<div class="band"><div class="wrap">
+ <div class="scroll"><div style="min-width:640px"><div style="display:grid;grid-template-columns:12em repeat(12,1fr);font-size:13px;color:var(--mute);border-bottom:1px solid var(--ink);padding-bottom:6px"><span></span>${MON.map((m,i)=>`<span style="text-align:center;${i===now?"color:var(--acc);font-weight:700":""}">${m}</span>`).join("")}</div>
+ ${RECRUIT.map(r=>{const[a,b]=r.open,cells=MON.map((_,i)=>{const on=a<=b?i>=a&&i<=b:i>=a||i<=b;return `<span style="height:22px;margin:0 1px;border-radius:4px;background:${on?"var(--acc)":"var(--soft)"};opacity:${on?.85:1}"></span>`}).join("");
+  return `<div style="display:grid;grid-template-columns:12em repeat(12,1fr);align-items:center;padding:12px 0;border-bottom:1px solid var(--line)"><a href="#${r.id}" style="font-weight:600;text-decoration:none">${r.k}</a>${cells}</div>`}).join("")}</div></div>
+ <p class="note">Blue: the usual window for applications. ${MON[now]} is highlighted. Typical for UK and US banks and trading firms; individual firms differ.</p>
+ ${RECRUIT.map(r=>`<section class="part" id="${r.id}"><h2>${r.k}</h2><p><b>${r.who}.</b> ${r.note}</p></section>`).join("")}</div></div>`}});
+
+/* Firms */
+route("firms",{title:"Firms",top:"careers",secs:Object.keys(FIRMS).map(k=>"firms-"+k.toLowerCase().replace(/ /g,"-")),html:()=>head({t:"Firms",hub:["Careers","careers"],d:"Who hires students into markets, by kind of firm."})+`<div class="band"><div class="wrap"><div class="field" style="max-width:420px"><label for="fq">Find a firm</label><input id="fq" placeholder="e.g. Optiver"></div>
+ ${Object.entries(FIRMS).map(([k,L])=>`<section class="part" id="firms-${k.toLowerCase().replace(/ /g,"-")}"><h2>${k}</h2><div class="chips">${L.map(f=>`<button class="firm" data-f="${esc(f)}" data-k="${esc(k)}" title="Add to tracker">${esc(f)} <span aria-hidden="true">+</span></button>`).join("")}</div></section>`).join("")}<p class="note">Select a firm to add it to your <a href="#application-tracker">application tracker</a>.</p><p id="fMsg" class="small up" role="status"></p></div></div>`,
+ init(){$("#fq").oninput=e=>{const q=e.target.value.toLowerCase();$$(".firm").forEach(b=>b.style.display=b.dataset.f.toLowerCase().includes(q)?"":"none")};
+  $$(".firm").forEach(b=>b.onclick=()=>{const L=store.get("apps",DEFAULT_APPS());L.push({id:Date.now()+"",firm:b.dataset.f,role:b.dataset.k==="Trading and quant"?"Trading internship":b.dataset.k==="Banks"?"Summer analyst":"Internship",col:0,date:"",notes:""});store.set("apps",L);$("#fMsg").textContent=b.dataset.f+" added to To apply."})}});
+
+/* Application tracker */
+const COLS=["To apply","Applied","Interview","Offer"];
+const DEFAULT_APPS=()=>[{id:"s1",firm:"GSA Capital",role:"Quant internship",col:1,date:"",notes:"Example card: edit or delete"},{id:"s2",firm:"Optiver",role:"Trading internship",col:0,date:"",notes:"Example card"}];
+route("application-tracker",{title:"Application tracker",top:"careers",html:()=>head({t:"Application tracker",hub:["Careers","careers"],d:"Every application in one place. Drag cards between columns; everything stays in your browser."})+`<div class="band"><div class="wrap">
+ <form id="atF" class="grid g4" style="align-items:end;margin-bottom:18px"><div class="field" style="margin:0"><label for="atFirm">Firm</label><input id="atFirm" required></div><div class="field" style="margin:0"><label for="atRole">Role</label><input id="atRole" placeholder="e.g. Summer analyst"></div><div class="field" style="margin:0"><label for="atDate">Deadline</label><input id="atDate" type="date"></div><button class="pri" type="submit">Add application</button></form>
+ <div class="kan" id="kan"></div><p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button id="atCopy">Copy as CSV</button><button id="atUndo" disabled>Undo</button><span class="small mute" id="atMsg" role="status" style="align-self:center"></span></p>
+ <div class="modal" id="atM"><form class="card" id="atE"><h3>Edit application</h3><div class="field"><label for="eF">Firm</label><input id="eF"></div><div class="field"><label for="eR">Role</label><input id="eR"></div><div class="field"><label for="eD">Deadline</label><input id="eD" type="date"></div><div class="field"><label for="eN">Notes</label><textarea id="eN"></textarea></div><p style="display:flex;gap:8px"><button class="pri" type="submit">Save</button><button type="button" id="eX">Cancel</button></p></form></div></div></div>`,
+ init(){let L=store.get("apps",null)||DEFAULT_APPS(),hist=[],edit=null;const save=()=>{store.set("apps",L);$("#atUndo").disabled=!hist.length};const snap=()=>{hist.push(JSON.stringify(L));if(hist.length>30)hist.shift()};
+  const draw=()=>{$("#kan").innerHTML=COLS.map((c,ci)=>{const cards=L.filter(a=>a.col===ci);return `<div class="col" data-c="${ci}"><h3>${c}<span class="mute">${cards.length}</span></h3>${cards.map(a=>{const days=a.date?Math.ceil((Date.parse(a.date)-Date.now())/864e5):null;
+   return `<div class="kc" draggable="true" data-id="${esc(a.id)}"><b>${esc(a.firm)}</b><small>${esc(a.role||"")}</small>${a.date?`<br><small class="${days!=null&&days<=7&&days>=0?"dn":""}">Due ${esc(a.date)}${days!=null&&days>=0?` · ${days} day${days===1?"":"s"}`:days!=null?" · passed":""}</small>`:""}${a.notes?`<br><small>${esc(a.notes)}</small>`:""}
+   <div class="acts">${ci>0?`<button class="sm" data-mv="-1" aria-label="Move left">←</button>`:""}${ci<3?`<button class="sm" data-mv="1" aria-label="Move right">→</button>`:""}<button class="sm" data-ed>Edit</button><button class="sm" data-del aria-label="Delete">✕</button></div></div>`}).join("")||'<p class="small mute" style="margin:4px">Nothing here yet.</p>'}</div>`}).join("");
+   $$(".kc").forEach(k=>{const a=L.find(x=>x.id===k.dataset.id);k.ondragstart=e=>e.dataTransfer.setData("text/plain",a.id);
+    k.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{snap();a.col+= +b.dataset.mv;save();draw()});
+    k.querySelector("[data-del]").onclick=()=>{snap();L=L.filter(x=>x!==a);save();draw();$("#atMsg").textContent="Deleted "+a.firm+". Undo is available."};
+    k.querySelector("[data-ed]").onclick=()=>{edit=a;$("#eF").value=a.firm;$("#eR").value=a.role||"";$("#eD").value=a.date||"";$("#eN").value=a.notes||"";$("#atM").classList.add("open");$("#eF").focus()}});
+   $$(".col").forEach(c=>{c.ondragover=e=>{e.preventDefault();c.classList.add("over")};c.ondragleave=()=>c.classList.remove("over");c.ondrop=e=>{e.preventDefault();c.classList.remove("over");const a=L.find(x=>x.id===e.dataTransfer.getData("text/plain"));if(a){snap();a.col=+c.dataset.c;save();draw()}}})};
+  $("#atF").onsubmit=e=>{e.preventDefault();const f=$("#atFirm").value.trim();if(!f)return;snap();L.push({id:Date.now()+"",firm:f,role:$("#atRole").value.trim(),date:$("#atDate").value,col:0,notes:""});save();draw();e.target.reset();$("#atFirm").focus()};
+  $("#atE").onsubmit=e=>{e.preventDefault();snap();Object.assign(edit,{firm:$("#eF").value.trim()||edit.firm,role:$("#eR").value.trim(),date:$("#eD").value,notes:$("#eN").value.trim()});save();draw();$("#atM").classList.remove("open")};
+  $("#eX").onclick=()=>$("#atM").classList.remove("open");$("#atM").onclick=e=>{if(e.target.id==="atM")$("#atM").classList.remove("open")};
+  $("#atUndo").onclick=()=>{if(hist.length){L=JSON.parse(hist.pop());save();draw();$("#atMsg").textContent="Undone."}};
+  $("#atCopy").onclick=async()=>{const q=s=>'"'+String(s||"").replace(/"/g,'""')+'"',csv=["Firm,Role,Stage,Deadline,Notes",...L.map(a=>[a.firm,a.role,COLS[a.col],a.date,a.notes].map(q).join(","))].join("\n");try{await navigator.clipboard.writeText(csv);$("#atMsg").textContent="Copied "+L.length+" rows. Paste into a spreadsheet."}catch(e){$("#atMsg").textContent="Copy was blocked by the browser."}};
+  save();draw()}});
+
+/* ===== Data-driven routes (everything a daily refresh touches lives in data.js) ===== */
+const lastNote=()=>NOTES[0];
+const recMarks=k=>PATHS[k].anch.map(a=>a[0]);
+route("home",{title:SITE.name,html:()=>{const k=["spx","us10y","dxy","btc"].map(instById),N=lastNote(),sp=instById("spx");
+ return `<div class="band"><div class="wrap hero"><div><h1>${esc(SITE.tagline)}</h1><p class="lede">What moved, and why. Every trading day, after the New York close.</p>
+ <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn pri" href="#live-markets">Live Markets</a><a class="btn" href="#daily-note">Read today's note</a></p>
+ <p class="small mute" style="margin-top:18px">${esc(ASOF)}</p></div>
+ <figure style="margin:0"><div class="fig" id="heroC"></div><figcaption class="small mute">S&amp;P 500 since ${esc(PATHS.spx.x[0])}: last close ${fmtInst(sp)} (${sg(sp.day)} on the day). ${MODELLED}</figcaption></figure></div></div>
+ <div class="band" style="padding-top:0"><div class="wrap"><div class="kpis">${k.map(i=>`<div><small>${esc(i.name)}</small><b>${fmtInst(i)}</b><small class="${cl(i.day??i.mon)}">${i.day!=null?sg(i.day)+" today":""}${i.mon!=null?(i.day!=null?" · ":"")+(i.bp?sg(i.mon*100,1," bp"):sg(i.mon))+" in "+MONTH_LABEL:""}</small></div>`).join("")}</div>
+ <div class="grid g3" style="margin-top:28px">${N.points.map(p=>`<div><h3>${esc(p[0])}</h3><p class="mute">${esc(p[1])}</p></div>`).join("")}</div>
+ <p><a href="#daily-note">The full note →</a></p></div></div>
+ <div class="band" style="background:var(--soft)"><div class="wrap"><h2>Six desks, one record</h2><div class="hubs">${HUBS.map((h,i)=>`<a href="#${h[1]}"><span class="num">${i+1}</span><h3>${h[0]}</h3><p class="mute" style="margin:0">${h[2]}</p><p class="small mute" style="margin:6px 0 0">${h[3]}</p></a>`).join("")}</div></div></div>
+ <div class="band"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap"><h2 style="margin:0">On the record, every trading day.</h2><a class="btn pri" href="#contact">Contact us</a></div></div>`},
+ init(){chart($("#heroC"),{x:PATHS.spx.x,series:[{name:"S&P 500",data:SERIES.spx,color:"var(--ink)"}],hatch:"h",marks:recMarks("spx"),yf:v=>nf(v,0),label:"S&P 500"})}});
+
+let noteIx=0;
+route("daily-note",{title:"Daily note",top:"research",secs:["dn-archive"],html:()=>{const N=NOTES[noteIx]||NOTES[0];
+ return head({t:N.title,hub:["Research","research"]})+`<div class="band"><div class="wrap"><article class="note-body">
+ <div class="dateline">Daily note · ${esc(N.asof)}, after the New York close</div>
+ ${N.body.map((b,i)=>`${i?`<h3>${esc(b[0])}</h3><p>`:`<p><b>${esc(b[0])}.</b> `}${esc(b[1])}</p>${i===0&&noteIx===0?`<div class="chart" id="dnC" style="min-height:260px;margin:20px 0 6px"></div><p class="small mute">S&amp;P 500 and Nasdaq, rebased to 100 on ${esc(PATHS.spx.x[0])}. ${MODELLED}</p>`:""}`).join("")}
+ <p class="small mute">Sources: ${(N.sources||[]).map(srcLink).join("; ")}.</p></article>
+ <section class="part" id="dn-archive"><h2>Every note</h2><p class="mute">One note every trading day, after the New York close.</p><table><tbody>${NOTES.map((n,i)=>`<tr class="click" data-i="${i}"><td style="white-space:nowrap"><b>${esc(n.date)}</b></td><td>${esc(n.title)}${i===noteIx?' <span class="tag">Reading</span>':""}</td></tr>`).join("")}</tbody></table></section></div></div>`},
+ init(){if($("#dnC")){const r=s=>s.map(v=>v/s[0]*100);chart($("#dnC"),{x:PATHS.spx.x,series:[{name:"S&P 500",data:r(SERIES.spx),color:"var(--ink)"},{name:"Nasdaq",data:r(SERIES.ccmp),color:"var(--acc)"}],ref:100,yf:v=>nf(v,1)})}
+  $$("tr[data-i]").forEach(t=>t.onclick=()=>{noteIx=+t.dataset.i;CUR="";go();scrollTo(0,0)})}});
+
+route("chart-of-the-day",{title:"Chart of the day",top:"research",secs:["cotd-every"],html:()=>head({t:COTD.title,hub:["Research","research"],d:"Chart of the day, "+COTD.date})+`<div class="band"><div class="wrap">
+ <div class="chart" id="cotd" style="min-height:380px"></div><div class="legend"><span><i style="background:var(--acc)"></i>${esc(COTD.legend)}</span></div>
+ <p style="margin-top:16px">${esc(COTD.text)}</p><p class="note">${esc(COTD.note)} ${srcLink(COTD.src)}</p>
+ <section class="part" id="cotd-every"><h2>Every chart</h2><p class="mute">Earlier charts of the day will be kept here.</p></section></div></div>`,
+ init(){chart($("#cotd"),{kind:COTD.kind,x:COTD.x,series:[{data:COTD.data,color:"var(--acc)"}],yf:v=>nf(v,COTD.dp??0)+COTD.unit})}});
+
+route("fed-rates",{title:"Fed & Rates",top:"markets",secs:["fr-policy","fr-pricing","fr-curve","fr-real"],
+ html:()=>{const t10=instById("us10y"),tr=instById("tips10");return head({t:"Fed & Rates",hub:["Markets","markets"],d:"The policy rate, what markets price for the next meeting, the curve and real yields.",nav:[["Policy rate","fr-policy"],["What markets price","fr-pricing"],["Yield curve","fr-curve"],["Real rates","fr-real"]]})+`<div class="band"><div class="wrap">
+ <section class="part" id="fr-policy"><div class="grid g2" style="align-items:center"><div><h2>Policy rate</h2><div class="big">${esc(FED.range)}</div><p class="mute" style="margin-top:10px">${esc(FED.text)}</p></div>
+ <div class="card"><h3>Next decision</h3><p style="font:600 24px var(--ser);margin:0">${esc(FED.next)}</p><p class="mute">${esc(FED.nextNote)}</p><div id="cd" class="stats"></div></div></div></section>
+ <section class="part" id="fr-pricing"><h2>What markets price</h2><div class="bars" style="max-width:720px">${FED.odds.map(r=>`<div class="row"><span>${esc(r[0])}</span><span class="trk"><i style="width:${r[1]}%;background:var(--acc)"></i></span><span class="n" style="text-align:right">${r[1]}%</span></div>`).join("")}</div><p class="note">${esc(FED.oddsNote)} ${srcLink(FED.src)}</p></section>
+ <section class="part" id="fr-curve"><h2>Yield curve</h2><div class="grid g2"><div class="chart" id="frC" style="min-height:320px"></div><div><table><thead><tr><th>Maturity</th><th class="n">Yield</th></tr></thead><tbody>${CURVE.filter(c=>c[1]!=null).map(c=>`<tr><td>${c[0]}</td><td class="n">${nf(c[1])}%</td></tr>`).join("")}</tbody></table><p class="note">${srcLink("street")}</p></div></div></section>
+ <section class="part" id="fr-real"><h2>Real rates</h2><div class="grid g3"><div class="card"><small class="mute">10-year nominal</small><div class="big" style="font-size:34px">${fmtInst(t10)}</div></div><div class="card"><small class="mute">10-year real (TIPS)</small><div class="big" style="font-size:34px">${fmtInst(tr)}</div></div><div class="card"><small class="mute">Implied 10-year inflation</small><div class="big" style="font-size:34px">${nf(t10.last-tr.last)}%</div></div></div><p class="note">Implied inflation is the nominal yield minus the real yield.</p></section></div></div>`},
+ init(){const C=CURVE.filter(c=>c[1]!=null);chart($("#frC"),{x:C.map(c=>c[0]),series:[{data:C.map(c=>c[1]),color:"var(--acc)"}],marks:C.map((_,i)=>i),yf:v=>nf(v,2)+"%"});
+  const t=Date.parse(FED.nextISO);const tick=()=>{const ms=t-Date.now(),el=$("#cd");if(!el)return;if(!(ms>0)){el.innerHTML="<div><small>Status</small><b>Decided</b></div>";return}
+   const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);el.innerHTML=`<div><small>Days</small><b>${d}</b></div><div><small>Hours</small><b>${h}</b></div><div><small>Minutes</small><b>${m}</b></div>`};tick();const iv=setInterval(tick,30000);window.__cleanup=()=>clearInterval(iv)}});
+
+{const old=ROUTES["recession-watch"],h=old.html;old.html=()=>h().replace(/<div class="grid g4">[\s\S]*?<\/div>\s*<section class="part" id="rw-curve"/,()=>`<div class="grid g4">${RW.map(s=>`<div class="card"><small class="mute">${esc(s[0])}</small><div style="font:600 26px var(--ser)">${esc(s[1])}</div><small class="${s[3]}">${esc(s[2])}</small></div>`).join("")}</div>\n <section class="part" id="rw-curve"`)}
+
+shell();addEventListener("hashchange",go);go();
+
+</script></body></html>
