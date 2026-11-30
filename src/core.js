@@ -90,46 +90,17 @@ function earth(markers=[],opts={}){const H=(LAND.rows*2+2);
  <path d="${landPath()}" stroke="var(--mute)" stroke-opacity=".45" stroke-width="1.15" stroke-linecap="round"/>
  ${markers.map(m=>`<g ${m.id?`data-id="${esc(m.id)}" style="cursor:pointer"`:""}><circle cx="${geoX(m.lon)}" cy="${geoY(m.lat)}" r="${m.size||2.6}" fill="${m.color||"var(--acc)"}" stroke="var(--bg)" stroke-width=".7"><title>${esc(m.label)}</title></circle>${m.text?`<text x="${geoX(m.lon)+(m.left?-4:4)}" y="${geoY(m.lat)+1.6}" text-anchor="${m.left?"end":"start"}" style="font:600 4.4px var(--sans);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:1.2">${esc(m.text)}</text>`:""}</g>`).join("")}</svg>`}
 
-/* ===== the draggable, zoomable map used by hubs ===== */
-function hubMap(el,key,root,nodes){
- const def=(i,n)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[800+Math.cos(a)*470-125,560+Math.sin(a)*330-90]};
- let pos=store.get("map:"+key,null)||{};nodes.forEach((nd,i)=>{if(!pos[nd.href])pos[nd.href]=def(i,nodes.length)});
- el.innerHTML=`<div class="mapbar"><button class="sm" data-z="1.2" aria-label="Zoom in">＋ Zoom in</button><button class="sm" data-z="0.83" aria-label="Zoom out">− Zoom out</button><button class="sm" data-fit>Fit</button><button class="sm" data-reset>Reset layout</button><span class="mute small">Drag a section where you like. Pinch, or Ctrl + scroll, to zoom.</span></div>
- <div class="map" tabindex="0" aria-label="${esc(root.t)} map"><div class="world"><svg class="links" width="1600" height="1120"></svg>
- <div class="node root" style="left:${800-140}px;top:${560-70}px"><div class="hd"><a href="#${root.href}">${esc(root.t)}</a></div><p>${esc(root.d)}</p></div>
- ${nodes.map((nd,i)=>`<div class="node" data-h="${nd.href}" style="left:${pos[nd.href][0]}px;top:${pos[nd.href][1]}px"><div class="hd"><b>${i+1}</b><a href="#${nd.href}">${esc(nd.t)}</a></div><ul>${nd.links.map(l=>`<li><a href="#${l[1]}">${esc(l[0])}</a></li>`).join("")}</ul></div>`).join("")}</div></div>
- <details class="maplist"><summary class="small mute" style="cursor:pointer;padding:8px 0">Prefer a list?</summary><ol>${nodes.map(nd=>`<li><a href="#${nd.href}"><b>${esc(nd.t)}</b></a><br>${nd.links.map(l=>`<a class="small mute" href="#${l[1]}">${esc(l[0])}</a>`).join(" · ")}</li>`).join("")}</ol></details>`;
- const map=$(".map",el),world=$(".world",el),svg=$("svg.links",el);let tx=0,ty=0,sc=1;
- const apply=()=>world.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;
- const links=()=>{const r=$(".node.root",el),cx=r.offsetLeft+r.offsetWidth/2,cy=r.offsetTop+r.offsetHeight/2;
-  svg.innerHTML=$$(".node[data-h]",el).map(n=>{const nx=n.offsetLeft+n.offsetWidth/2,ny=n.offsetTop+n.offsetHeight/2;return `<path d="M${cx} ${cy}C${(cx+nx)/2} ${cy} ${(cx+nx)/2} ${ny} ${nx} ${ny}" fill="none" stroke="var(--mute)" stroke-opacity=".5" stroke-width="1.4" stroke-dasharray="4 5"/>`}).join("")};
- const fit=()=>{const ns=$$(".node",el);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const n of ns){x0=Math.min(x0,n.offsetLeft);y0=Math.min(y0,n.offsetTop);x1=Math.max(x1,n.offsetLeft+n.offsetWidth);y1=Math.max(y1,n.offsetTop+n.offsetHeight)}
-  const W=map.clientWidth,H=map.clientHeight;sc=Math.min(1.15,Math.min((W-40)/(x1-x0),(H-40)/(y1-y0)));tx=(W-(x1-x0)*sc)/2-x0*sc;ty=(H-(y1-y0)*sc)/2-y0*sc;apply()};
- const zoom=(f,cx=map.clientWidth/2,cy=map.clientHeight/2)=>{const n=Math.min(2.5,Math.max(.3,sc*f));tx=cx-(cx-tx)*n/sc;ty=cy-(cy-ty)*n/sc;sc=n;apply()};
- $$("[data-z]",el).forEach(b=>b.onclick=()=>zoom(+b.dataset.z));$("[data-fit]",el).onclick=fit;
- $("[data-reset]",el).onclick=()=>{pos={};$$(".node[data-h]",el).forEach((n,i)=>{const p=def(i,nodes.length);pos[n.dataset.h]=p;n.style.left=p[0]+"px";n.style.top=p[1]+"px"});store.set("map:"+key,null);links();fit()};
- map.addEventListener("wheel",e=>{e.preventDefault();const r=map.getBoundingClientRect();if(e.ctrlKey||e.metaKey)zoom(Math.exp(-e.deltaY*.01),e.clientX-r.left,e.clientY-r.top);else{tx-=e.deltaX;ty-=e.deltaY;apply()}},{passive:false});
- const pts=new Map();let drag=null,pinch=null;
- map.addEventListener("pointerdown",e=>{if(e.target.closest("a"))return;pts.set(e.pointerId,[e.clientX,e.clientY]);map.setPointerCapture(e.pointerId);
-  if(pts.size===2){const[a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),sc};drag=null;return}
-  const nd=e.target.closest(".node[data-h]");drag=nd&&e.target.closest(".hd")?{nd,x:e.clientX,y:e.clientY,l:nd.offsetLeft,t:nd.offsetTop}:{pan:1,x:e.clientX,y:e.clientY,tx,ty};map.classList.add("grabbing")});
- map.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
-  if(pinch&&pts.size===2){const[a,b]=[...pts.values()],r=map.getBoundingClientRect();zoom(pinch.sc*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d/sc,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);return}
-  if(!drag)return;if(drag.pan){tx=drag.tx+e.clientX-drag.x;ty=drag.ty+e.clientY-drag.y;apply()}else{const l=drag.l+(e.clientX-drag.x)/sc,t=drag.t+(e.clientY-drag.y)/sc;drag.nd.style.left=l+"px";drag.nd.style.top=t+"px";pos[drag.nd.dataset.h]=[l,t];links()}});
- const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(drag&&!drag.pan)store.set("map:"+key,pos);drag=null;map.classList.remove("grabbing")};
- map.addEventListener("pointerup",up);map.addEventListener("pointercancel",up);
- map.addEventListener("keydown",e=>{const k={ArrowLeft:[40,0],ArrowRight:[-40,0],ArrowUp:[0,40],ArrowDown:[0,-40]}[e.key];if(k){tx+=k[0];ty+=k[1];apply();e.preventDefault()}if(e.key==="+"||e.key==="=")zoom(1.2);if(e.key==="-")zoom(.83)});
- requestAnimationFrame(()=>{links();fit()});observe(map,()=>{});
-}
+/* ===== hub index: each section as a card with its contents ===== */
+function hubMap(el,key,root,nodes){el.innerHTML=`<div class="desk">${nodes.map((nd,i)=>`<div class="card deskc"><span class="num">${String(i+1).padStart(2,"0")}</span><h3><a href="#${nd.href}">${esc(nd.t)}</a></h3>${nd.d?`<p class="small mute">${esc(nd.d)}</p>`:""}<ul>${nd.links.map(l=>`<li><a href="#${l[1]}">${esc(l[0])}</a></li>`).join("")}</ul></div>`).join("")}</div>`}
 
 /* ===== page scaffolding ===== */
 const ROUTES={},SECMAP={};
 function route(name,o){ROUTES[name]=o;(o.secs||[]).forEach(s=>SECMAP[s]=name)}
 function head(o){return `<div class="band phead"><div class="wrap"><div class="crumbs"><a href="#home">${SITE.name}</a>${o.hub?` / <a href="#${o.hub[1]}">${esc(o.hub[0])}</a>`:""}</div><h1>${esc(o.t)}</h1>${o.d?`<p class="lede">${esc(o.d)}</p>`:""}${o.nav?`<nav class="secnav" aria-label="On this page">${o.nav.map(n=>`<a href="#${n[1]}">${esc(n[0])}</a>`).join("")}</nav>`:""}</div></div>`}
-const asofLine=(extra="")=>`<p class="note">On the record: ${ASOF}.${extra?" "+extra:""}</p>`;
+const asofLine=(extra="")=>`<p class="note">Last recorded close: ${ASOF}.${extra?" "+extra:""}</p>`;
 const MODELLED="Circles are recorded closes; the path between them is modelled.";
 
-const NAV=[["Markets","markets"],["Research","research"],["Hedge Fund Data","hedge-fund-data"],["Tools","tools"],["Crypto","crypto"],["Careers","careers"]];
+const NAV=[["Markets","markets"],["Research","research"],["Signals","signals"],["Tools","tools"],["Crypto","crypto"],["Careers","careers"]];
 const LOGO=`<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--ink)"/><path d="M7 24 L13 9 L16 16 L19 12 L25 24" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 27.5h18" stroke="var(--bg)" stroke-width="1.2" opacity=".6"/></svg>`;
 function shell(){
  const tape=INST.filter(i=>i.last!=null).map(i=>`<span><b>${esc(i.name.replace(/ \(.+\)/,""))}</b><span data-q="${i.id}" data-f="last">${fmtInst(i)}</span><em class="${cl(i.day??i.mon)}" style="font-style:normal">${i.day!=null?sg(i.day):i.mon!=null?sg(i.mon)+" "+MONTH_LABEL:""}</em></span>`).join("");
@@ -139,9 +110,9 @@ function shell(){
  <nav class="main" id="mainnav" aria-label="Main">${NAV.map(n=>`<a href="#${n[1]}">${n[0]}</a>`).join("")}<a class="cta" href="#contact">Contact us</a></nav></div>
  <div class="tape" aria-label="Closing levels"><div class="run">${tape}${tape}</div></div></header><main id="main" tabindex="-1"></main>
  <footer class="foot band"><div class="wrap"><div class="fcols">
- <div><a class="logo" href="#home">${LOGO}${SITE.name}</a><p class="mute small" style="margin-top:10px">Research on US and global markets. What moved, and why, every trading day after the New York close.</p><a class="btn" href="#contact">Contact us</a></div>
+ <div><a class="logo" href="#home">${LOGO}${SITE.name}</a><p class="mute small" style="margin-top:10px">Live markets, real hedge-fund signals and plain-English research, built for people who want to understand the market.</p><a class="btn" href="#contact">Contact us</a></div>
  <div><h4>Markets</h4><a href="#markets">All markets</a><a href="#live-markets">Live Markets</a><a href="#fed-rates">Fed &amp; Rates</a><a href="#calendar">Calendar</a><h4 style="margin-top:14px">Research</h4><a href="#research">All research</a><a href="#daily-note">Daily note</a></div>
- <div><h4>Hedge Fund Data</h4><a href="#hedge-fund-data">All eight screens</a><h4 style="margin-top:14px">Tools</h4><a href="#tools">All tools</a><a href="#lab">Lab</a><a href="#simulators">Simulators</a></div>
+ <div><h4>Signals</h4><a href="#signals">All nine signals</a><a href="#sig-positioning">Positioning</a><a href="#sig-predictions">Prediction markets</a><h4 style="margin-top:14px">Tools</h4><a href="#tools">All tools</a><a href="#lab">Lab</a><a href="#simulators">Simulators</a></div>
  <div><h4>Crypto</h4><a href="#crypto-exchanges">Where it trades</a><a href="#crypto-prices">Prices</a><a href="#crypto-bitcoin">Bitcoin</a><a href="#crypto-derivatives">Derivatives</a><a href="#crypto-network">Network</a><a href="#crypto-stablecoins">Stablecoins &amp; DeFi</a></div>
  <div><h4>Careers</h4><a href="#careers">All of Careers</a><a href="#application-tracker">Application tracker</a><h4 style="margin-top:14px">${SITE.name}</h4><a href="#methodology">Methodology</a><a href="#sources">Data sources</a><a href="#legal">Legal notice</a><a href="#privacy">Privacy and cookies</a></div></div>
  <div class="legalline"><span>© 2026 ${SITE.name}</span><span><a href="#legal">For information only. Not investment advice.</a></span></div></div></footer>`);

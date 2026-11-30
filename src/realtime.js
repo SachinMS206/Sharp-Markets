@@ -1,11 +1,11 @@
 /* ===== Real-time layer: streams prices in the visitor's browser. Nothing here runs on a server. =====
-   - Crypto: Binance public WebSocket (tick by tick), falling back to CoinGecko every 60 s.
+   - Crypto: Coinbase public WebSocket (tick by tick), plus CoinGecko every 60 s.
    - Indices, yields, FX, commodities, heatmaps, news, calendar: TradingView's free embeddable widgets.
    Where a feed cannot load (blocked network, preview frames), the page keeps the dated record from data.js. */
 const TV_SYM={spx:"FOREXCOM:SPXUSD",ccmp:"NASDAQ:IXIC",indu:"FOREXCOM:DJI",ndx:"FOREXCOM:NSXUSD",sox:"NASDAQ:SOX",vix:"TVC:VIX",sensex:"BSE:SENSEX",nifty:"NSE:NIFTY",
  us2y:"TVC:US02Y",us10y:"TVC:US10Y",us30y:"TVC:US30Y",dxy:"TVC:DXY",eurusd:"FX:EURUSD",usdjpy:"FX:USDJPY",usdinr:"FX_IDC:USDINR",gold:"OANDA:XAUUSD",silver:"OANDA:XAGUSD",
  brent:"TVC:UKOIL",wti:"TVC:USOIL",btc:"BITSTAMP:BTCUSD",eth:"BITSTAMP:ETHUSD",sol:"BINANCE:SOLUSDT",xrp:"BITSTAMP:XRPUSD",bnb:"BINANCE:BNBUSDT"};
-const LIVE={on:false,src:"",t:null,crypto:{btc:"BTCUSDT",eth:"ETHUSDT",sol:"SOLUSDT",xrp:"XRPUSDT",bnb:"BNBUSDT"},hist:{}};
+const LIVE={on:false,src:"",t:null,hist:{}};
 const tvTheme=()=>{const t=document.documentElement.dataset.theme;return t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")};
 
 /* Mount a TradingView widget; if it has not drawn within 8 s, run the fallback instead. */
@@ -31,14 +31,15 @@ function liveRender(){if(renderQueued)return;renderQueued=true;requestAnimationF
 function applyQuote(id,last,day,src){const i=instById(id);if(!i||!isFinite(last))return;i.last=last;if(isFinite(day))i.day=day;i.name=i.name.replace(/ \(.+\)/,"");i.live=src;
  (LIVE.hist[id]=LIVE.hist[id]||[]).push(last);if(LIVE.hist[id].length>240)LIVE.hist[id].shift();setLive(src);liveRender()}
 
-/* Crypto: Binance WebSocket, CoinGecko fallback */
-function cryptoFeed(){let ws,alive=false,poll=null;
+/* Crypto: Coinbase WebSocket (tick by tick), CoinGecko every 60 s for the rest and as a fallback */
+function cryptoFeed(){const P={btc:"BTC-USD",eth:"ETH-USD",sol:"SOL-USD",xrp:"XRP-USD"};let alive=false;
  const gecko=()=>fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,ripple,binancecoin&vs_currencies=usd&include_24hr_change=true").then(r=>r.json()).then(j=>{
-  const m={btc:"bitcoin",eth:"ethereum",sol:"solana",xrp:"ripple",bnb:"binancecoin"};for(const k in m)if(j[m[k]])applyQuote(k,j[m[k]].usd,j[m[k]].usd_24h_change,"CoinGecko")}).catch(()=>{});
- const startPoll=()=>{if(!poll){gecko();poll=setInterval(gecko,60000)}};
- try{const st=Object.values(LIVE.crypto).map(s=>s.toLowerCase()+"@miniTicker").join("/");ws=new WebSocket("wss://stream.binance.com:9443/stream?streams="+st);
-  ws.onmessage=e=>{alive=true;try{const d=JSON.parse(e.data).data,id=Object.keys(LIVE.crypto).find(k=>LIVE.crypto[k]===d.s);if(id)applyQuote(id,+d.c,(+d.c/+d.o-1)*100,"Binance")}catch(x){}};
-  ws.onerror=ws.onclose=()=>{startPoll()};setTimeout(()=>{if(!alive)startPoll()},6000)}catch(e){startPoll()}}
+  const m={btc:"bitcoin",eth:"ethereum",sol:"solana",xrp:"ripple",bnb:"binancecoin"};for(const k in m)if(j[m[k]]&&(k==="bnb"||!alive))applyQuote(k,j[m[k]].usd,j[m[k]].usd_24h_change,"CoinGecko")}).catch(()=>{});
+ gecko();setInterval(gecko,60000);
+ const open=()=>{try{const ws=new WebSocket("wss://ws-feed.exchange.coinbase.com");
+  ws.onopen=()=>ws.send(JSON.stringify({type:"subscribe",product_ids:Object.values(P),channels:["ticker"]}));
+  ws.onmessage=e=>{try{const d=JSON.parse(e.data);if(d.type!=="ticker")return;alive=true;const id=Object.keys(P).find(k=>P[k]===d.product_id);if(id)applyQuote(id,+d.price,(+d.price/+d.open_24h-1)*100,"Coinbase")}catch(x){}};
+  ws.onclose=()=>{alive=false;setTimeout(open,15000)}}catch(e){}};open()}
 
 /* Detail panel for any market */
 function openQuote(id){const i=instById(id);if(!i)return;let m=$("#qm");if(!m){document.body.insertAdjacentHTML("beforeend",`<div class="modal" id="qm" role="dialog" aria-modal="true" aria-labelledby="qmT"><div class="card" style="max-width:860px"><div id="qmB"></div><p style="margin-top:14px"><button id="qmX">Close</button></p></div></div>`);m=$("#qm");
@@ -47,7 +48,7 @@ function openQuote(id){const i=instById(id);if(!i)return;let m=$("#qm");if(!m){d
  $("#qmB").innerHTML=`<span class="tag">${esc(i.cls)}</span><h2 id="qmT" style="margin:8px 0 4px">${esc(i.name)}</h2>
  <div style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap"><span class="big" data-q="${id}" data-f="last">${fmtInst(i)}</span><b data-q="${id}" data-f="day" class="${cl(i.day)}">${sg(i.day)}</b>${i.live?`<span class="pill on"><i></i>Live via ${esc(i.live)}</span>`:""}</div>
  <div class="stats">${stat("Day",sg(i.day))}${stat(MONTH_LABEL+" to date",i.bp?sg(i.mon*100,1," bp"):sg(i.mon))}${stat("Asset class",esc(i.cls))}${stat("Recorded close",esc(ASOF_SHORT))}</div>
- ${i.note?`<p>${esc(i.note)}</p>`:""}<div id="qmTV" style="height:340px"></div>${PATHS[id]?`<div class="chart" id="qmC" style="min-height:240px"></div>`:""}
+ ${i.note?`<p>${esc(i.note)}</p>`:""}${typeof INFO!=="undefined"&&INFO[id]?explainHTML(INFO[id]):""}<div id="qmTV" style="height:340px"></div>${PATHS[id]?`<div class="chart" id="qmC" style="min-height:240px"></div>`:""}
  <p class="small mute">Record: ${srcLink(i.src)}${sym?` · <a href="https://www.tradingview.com/symbols/${encodeURIComponent(sym.replace(":","-"))}/" target="_blank" rel="noopener">Full chart on TradingView</a>`:""}</p>`;
  m.classList.add("open");$("#qmX").focus();
  if(sym)tv($("#qmTV"),"symbol-overview",{symbols:[[i.name.replace(/ \(.+\)/,""),sym+"|1D"]],chartOnly:false,autosize:true,showVolume:false,chartType:"area",lineWidth:2,dateRanges:["1d|1","1m|30","3m|60","12m|1D","60m|1W","all|1M"]},PATHS[id]?null:{html:()=>""});else $("#qmTV").remove();
@@ -60,7 +61,7 @@ function board(ids){return `<table class="board"><tbody>${ids.map(id=>{const i=i
 /* ===== The front page ===== */
 route("home",{title:SITE.name,html:()=>{const N=NOTES[0];return `
  <div class="band fp"><div class="wrap">
-  <div class="fp-top"><div><h1>${esc(SITE.tagline)}</h1><p class="lede">What moved, and why: prices that stream all day, research after every New York close.</p></div>
+  <div class="fp-top"><div><h1>${esc(SITE.tagline)}</h1><p class="lede">Live prices, real hedge-fund signals and plain-English research, all in one place.</p></div>
   <div class="fp-meta"><span id="livePill2" class="small mute">${esc(ASOF)}</span><a class="btn pri" href="#live-markets">Live Markets</a></div></div>
   <div class="fp-grid">
    <article class="fp-lead"><span class="tag">Daily note · ${esc(N.date)}</span><h2><a href="#daily-note" style="text-decoration:none">${esc(N.title)}</a></h2>
@@ -68,6 +69,7 @@ route("home",{title:SITE.name,html:()=>{const N=NOTES[0];return `
    <div class="fp-chart"><div class="fp-h"><b>S&amp;P 500</b><span data-q="spx" data-f="last">${fmtInst(instById("spx"))}</span><span data-q="spx" data-f="day" class="${cl(instById("spx").day)}">${sg(instById("spx").day)}</span></div><div id="fpTV" style="height:420px"></div></div>
    <aside class="fp-board"><div class="fp-h"><b>Markets now</b><a class="small" href="#lm-overview">All</a></div>${board(["spx","ccmp","indu","vix","us10y","dxy","eurusd","gold","brent","btc","eth"])}<p class="small mute" style="margin:8px 0 0">Select a market for detail. Crypto streams live; the rest shows the last close until the live panels load.</p></aside>
   </div></div></div>
+ <div class="band" style="padding-top:0"><div class="wrap"><div class="fp-h"><h2 style="margin:0">Signals, live</h2><a class="small" href="#signals">All nine</a></div><div class="sigs" id="fpSig">${["predictions","positioning","leverage","options"].map(k=>sigTile(SIGNALS.find(s=>s.id===k))).join("")}</div></div></div>
  <div class="band" style="padding-top:0"><div class="wrap"><div class="fp-h"><h2 style="margin:0">Every market, live</h2></div><div id="fpOV" style="height:520px"></div></div></div>
  <div class="band" style="background:var(--soft)"><div class="wrap"><div class="fp-h"><h2 style="margin:0">S&amp;P 500 heatmap</h2><span class="small mute">Size by market value, colour by today's move</span></div><div id="fpHM" style="height:560px"></div></div></div>
  <div class="band"><div class="wrap grid g2" style="align-items:start">
@@ -78,8 +80,9 @@ route("home",{title:SITE.name,html:()=>{const N=NOTES[0];return `
   <div class="card"><div class="fp-h"><h3 style="margin:0">The Fed, next</h3><a class="small" href="#fed-rates">Fed &amp; Rates</a></div><div class="big" style="font-size:34px">${esc(FED.range)}</div><p class="mute small">${esc(FED.next)}</p>
    <div class="bars">${FED.odds.map(r=>`<div class="row"><span>${esc(r[0])}</span><span class="trk"><i style="width:${r[1]}%;background:var(--acc)"></i></span><span style="text-align:right">${r[1]}%</span></div>`).join("")}</div><div id="fpCD" class="stats"></div></div></div></div>
  <div class="band" style="padding-top:0"><div class="wrap"><div class="fp-h"><h2 style="margin:0">Which markets are open</h2><a class="small" href="#world">World</a></div><div id="fpW"></div></div></div>
- <div class="band" style="background:var(--soft)"><div class="wrap"><h2>Six desks, one record</h2><div class="hubs">${HUBS.map((h,i)=>`<a href="#${h[1]}"><span class="num">${i+1}</span><h3>${h[0]}</h3><p class="mute" style="margin:0">${h[2]}</p><p class="small mute" style="margin:6px 0 0">${h[3]}</p></a>`).join("")}</div></div></div>`},
+ <div class="band" style="background:var(--soft)"><div class="wrap"><h2>Six desks</h2><div class="hubs">${HUBS.map((h,i)=>`<a href="#${h[1]}"><span class="num">${i+1}</span><h3>${h[0]}</h3><p class="mute" style="margin:0">${h[2]}</p><p class="small mute" style="margin:6px 0 0">${h[3]}</p></a>`).join("")}</div></div></div>`},
  init(){
+  ["predictions","positioning","leverage","options"].forEach(k=>fillTile(SIGNALS.find(s=>s.id===k)));
   tv($("#fpTV"),"advanced-chart",{autosize:true,symbol:TV_SYM.spx,interval:"5",timezone:"America/New_York",style:"3",hide_top_toolbar:false,hide_legend:false,allow_symbol_change:true,save_image:false,calendar:false,support_host:"https://www.tradingview.com"},
    {html:()=>`<div class="chart" id="fpFb" style="height:100%"></div>`,init:()=>chart($("#fpFb"),{x:PATHS.spx.x,series:[{data:SERIES.spx,color:"var(--ink)"}],hatch:"fp",marks:PATHS.spx.anch.map(a=>a[0]),yf:v=>nf(v,0)})});
   tv($("#fpOV"),"market-overview",{dateRange:"1D",showChart:true,showSymbolLogo:true,showFloatingTooltip:true,tabs:[
