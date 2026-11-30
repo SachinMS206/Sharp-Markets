@@ -183,61 +183,7 @@ const LIBRARY = [
      "Watch new-issue concessions and leveraged-loan prices for the first signs of strain."]}
 ];
 
-/* Careers: question bank */
-const QBANK = [
- {c:"Mental maths",q:"What is 17 × 24?",a:"408. (17 × 24 = 17 × 25 − 17 = 425 − 17.)"},
- {c:"Mental maths",q:"What is 7/8 as a percentage, and 1/7 to three decimal places?",a:"87.5%; 0.143 (1/7 = 0.142857…)."},
- {c:"Mental maths",q:"A stock goes up 20% then down 20%. Net change?",a:"−4%. 1.2 × 0.8 = 0.96."},
- {c:"Mental maths",q:"Roughly how long does money take to double at 6% a year?",a:"About 12 years (rule of 72: 72 / 6). Exactly ln2/ln1.06 ≈ 11.9."},
- {c:"Probability",q:"Expected number of rolls of a fair die to see a six?",a:"6. The number of trials to a first success with p = 1/6 is geometric with mean 1/p."},
- {c:"Probability",q:"Two cards are drawn from a deck. Probability both are aces?",a:"(4/52)(3/51) = 1/221 ≈ 0.45%."},
- {c:"Probability",q:"You flip a fair coin until two heads in a row. Expected flips?",a:"6. Set E = expected from start, solve E = 1 + ½(1 + ½·0 + ½E) + ½E → E = 6."},
- {c:"Probability",q:"A test is 99% accurate; the disease affects 1 in 1,000. You test positive. Chance you have it?",a:"About 9%. Of 100,000 people: 100 sick (99 positive), 99,900 well (999 positive). 99 / 1,098 ≈ 9%."},
- {c:"Probability",q:"Expected value of the maximum of two fair dice?",a:"161/36 ≈ 4.47. P(max ≤ k) = (k/6)², so E = Σ k[(k/6)² − ((k−1)/6)²]."},
- {c:"Probability",q:"Three points are chosen at random on a circle. Probability the triangle contains the centre?",a:"1/4."},
- {c:"Brainteasers",q:"How many times a day do a clock's hands overlap?",a:"22. They meet every 12/11 hours."},
- {c:"Brainteasers",q:"Estimate the number of piano tuners in London.",a:"Structure matters more than the number: population ~9m → households ~3.5m → maybe 1 in 30 with a piano → ~120k pianos, tuned once a year, ~4 tunings a day × 230 days ≈ 900 per tuner → roughly 130 tuners."},
- {c:"Brainteasers",q:"You have 8 balls, one heavier. Fewest weighings on a balance to find it?",a:"2. Weigh 3 vs 3; if equal, weigh the remaining 2; if not, take the heavy three and weigh 1 vs 1."},
- {c:"Markets",q:"What happens to bond prices when yields rise, and why?",a:"They fall. A bond's fixed cash flows are discounted at the higher yield. Longer-duration bonds fall more."},
- {c:"Markets",q:"What is the yield curve and what does an inversion signal?",a:"Yields across maturities. Short rates above long rates (inversion) has preceded most US recessions, because markets expect the central bank to cut later."},
- {c:"Markets",q:"The Fed is expected to hike next week. Walk me through the effect on the dollar, the 2-year and gold.",a:"Mostly priced already, so the surprise is what matters. A hike plus hawkish guidance: 2-year up, dollar up, gold down (higher real yields). A 'dovish hike' can do the reverse."},
- {c:"Markets",q:"Pitch me a trade.",a:"Give a thesis, why it isn't priced, the instrument, the catalyst, the risk and where you're wrong. E.g. curve steepener into a hiking cycle that markets see ending soon."},
- {c:"Markets",q:"What is the VIX?",a:"A 30-day implied volatility index derived from S&P 500 option prices. Around 24 means options price daily moves of roughly 24/√252 ≈ 1.5%."},
- {c:"Options",q:"What is put–call parity?",a:"C − P = S − K·e^(−rT) for European options on a non-dividend stock. Otherwise there is an arbitrage."},
- {c:"Options",q:"Rough price of a one-year at-the-money call?",a:"About 0.4 × σ × S × √T. With σ = 20%, S = 100: about 8."},
- {c:"Options",q:"What is gamma and why do market makers care?",a:"The rate of change of delta. Short gamma means hedging forces you to buy high and sell low as the price moves."},
- {c:"Technicals (IB)",q:"Walk me through the three statements.",a:"Income statement (revenue to net income) feeds the balance sheet via retained earnings and the cash flow statement starts from net income, adjusts for non-cash items and working capital, and ends with cash, which ties to the balance sheet."},
- {c:"Technicals (IB)",q:"Depreciation goes up by £10. Walk it through the statements (25% tax).",a:"Operating income −10, net income −7.5. Cash flow: net income −7.5, add back 10 → cash +2.5. Balance sheet: PP&E −10, cash +2.5, assets −7.5; retained earnings −7.5."},
- {c:"Technicals (IB)",q:"How do you value a company?",a:"Intrinsic (DCF), relative (trading comparables, precedent transactions) and, for buyouts, an LBO. Triangulate into a football-field range."},
- {c:"Technicals (IB)",q:"What is WACC?",a:"Weighted average cost of capital: E/V × cost of equity + D/V × cost of debt × (1 − tax). The discount rate for unlevered free cash flow."},
- {c:"Coding",q:"Find the two numbers in an array that sum to a target in linear time.",a:"One pass with a hash map from value to index: for each x, check whether target − x was seen."},
- {c:"Coding",q:"How would you compute a rolling 20-day volatility efficiently?",a:"Keep running sums of returns and squared returns, add the new and drop the old each step: O(1) per update. Annualise with √252."},
- {c:"Behavioural",q:"Why markets, and why this firm?",a:"Specific beats general: a market you follow and what you learned, then what this firm does differently (product, culture, people you spoke to)."},
- {c:"Behavioural",q:"Tell me about a time you were wrong.",a:"Situation, what you believed, the evidence that changed your mind, what you did, what you do differently now. Markets interviewers want to see you update."}
-];
 
-const TRACKS = {
- "Sales & trading":"markets knowledge, a market view, trade pitch, quick maths, why S&T",
- "Quant trading":"probability, expected value, mental arithmetic, market-making games, betting under uncertainty",
- "Investment banking":"accounting, valuation, DCF and WACC, M&A logic, deal discussion, fit",
- "Asset management":"stock pitch, valuation, portfolio construction, risk, macro view"
-};
-
-const FIRMS = {
- "Banks":["Goldman Sachs","JPMorgan","Morgan Stanley","Bank of America","Citi","Barclays","Deutsche Bank","UBS","BNP Paribas","HSBC","Société Générale","Nomura"],
- "Boutiques":["Evercore","Lazard","PJT Partners","Centerview","Moelis","Rothschild & Co","Perella Weinberg","Guggenheim","Houlihan Lokey"],
- "Asset managers":["BlackRock","Vanguard","Fidelity","PIMCO","Schroders","M&G","Legal & General","Capital Group","Baillie Gifford","Ruffer"],
- "Hedge funds":["Citadel","Millennium","Bridgewater","Man Group","D. E. Shaw","Two Sigma","Point72","Balyasny","Marshall Wace","Brevan Howard","Elliott"],
- "Trading and quant":["Jane Street","Optiver","IMC","Susquehanna (SIG)","Citadel Securities","Jump Trading","Hudson River Trading","DRW","Flow Traders","XTX Markets","G-Research","GSA Capital","Squarepoint","Qube Research"]
-};
-
-/* Recruiting calendar: typical UK/US windows (month index 0 = Jan); check each firm */
-const RECRUIT = [
- {k:"Summer internships",who:"Penultimate-year students",open:[7,11],note:"Most banks and trading firms open July–September and fill on a rolling basis; apply in the first weeks.",id:"summer-internship"},
- {k:"Early insight / spring weeks",who:"First-year students (UK)",open:[9,1],note:"Open roughly October to January for programmes the following spring. Strong route to an internship offer.",id:"early-insight"},
- {k:"Full-time graduate",who:"Final-year students",open:[7,10],note:"Mostly filled from summer interns; remaining places open in the autumn.",id:"full-time"},
- {k:"Off-cycle internships",who:"Any year, often gap or master's students",open:[0,11],note:"Rolling all year, for 3–6 month placements.",id:"off-cycle"}
-];
 
 /* ===== Site settings ===== */
 const SITE = {name:"Sharp Markets", email:"sachinmisrasharp727@gmail.com", tagline:"Every market, explained as it moves."};
@@ -289,3 +235,125 @@ const BTC_LOG = [["10 Nov","$74,600","Ahead of US consumer prices"],["14 Nov","$
 
 const EARNINGS_TEXT = "The third-quarter season has finished. The fourth-quarter season opens with the big US banks in mid-January. Dates are confirmed by companies about a month ahead; check each investor-relations page.";
 const FX_DEK = "The dollar index rose 2.1% in November to a 22-month high.";
+
+/* ===== Trade ideas: what I think is mispriced, and why. Each idea is dated at its entry level and tracked against the latest recorded level.
+   level(): how to read the current level from the recorded data, in the idea's units. ===== */
+const IDEAS = [
+ {id:"breakevens",title:"Inflation is underpriced: long US 10-year breakevens",short:"Long 10Y breakeven",dir:"Long",asset:"Rates / inflation",conv:"High",horizon:"3–6 months",date:"30 Nov 2026",
+  entry:2.16,target:2.50,stop:1.95,unit:"%",dp:2,pnlUnit:"bp",pnlMult:100,levelKey:"breakeven",
+  instrument:"Long 10-year TIPS against short 10-year nominal Treasuries, duration-matched (or long a breakeven ETF pair). Profit if the gap between nominal and real yields widens.",
+  oneLine:"The bond market prices 2.16% average inflation for ten years while every recent print runs at 3.3–3.8%.",
+  mispriced:"Ten-year breakeven inflation (nominal 4.94% minus real 2.78%) is 2.16%. Headline PCE inflation is 3.8% and core 3.3%, the highest in almost three years, and core has been at or above 3% since March. The market is pricing a fast, clean return to target that the data are not showing.",
+  why:["The Fed is hiking because inflation is re-accelerating, not because the economy is overheating. That keeps realised inflation above the breakeven for the next several prints, and TIPS accrue that inflation in their principal.",
+       "Energy is pushing headline inflation up across the G10: euro-area inflation is 3.8% and the Bank of England expects UK inflation near 5% by mid-2027. Inflation abroad is not falling either.",
+       "Breakevens are cheap insurance: if inflation surprises up, they reprice fast. If it falls, the move is slow because the Fed is already restrictive."],
+  catalysts:["November jobs report, 4 December","Fed decision and projections, 9 December","November CPI and PCE prints"],
+  risks:["A recession or oil collapse pulls inflation expectations down quickly.","A very hawkish Fed boosts credibility and compresses breakevens even as inflation stays high.","TIPS are less liquid than nominal Treasuries; spreads widen in a sell-off."],
+  wrong:"Two consecutive core PCE prints below 0.2% month on month, or the 10-year breakeven closing below 1.95%.",
+  sizing:"Size to 1% of capital at risk to the stop: about 21 bp of breakeven move.",
+  live:"DGS10",src:["street","miyano","mitrade"]},
+ {id:"steepener",title:"Supply isn't priced: 5s30s Treasury curve steepener",short:"5s30s steepener",dir:"Steepener",asset:"Rates / curve",conv:"Medium",horizon:"3–9 months",date:"30 Nov 2026",
+  entry:58,target:85,stop:45,unit:" bp",dp:0,pnlUnit:"bp",pnlMult:1,levelKey:"s5s30",
+  instrument:"Receive 5-year, pay 30-year in DV01-neutral size (long 5-year notes, short 30-year bonds). Profit if 30-year yields rise relative to 5-year.",
+  oneLine:"US debt grew about $2.4tn in a year to $40.8tn, yet the 30-year pays only 58 bp more than the 5-year.",
+  mispriced:"The extra yield for lending for 30 years instead of 5 (the 5s30s spread) is 58 bp. With public debt at $40.82tn and rising roughly $2.4tn a year, and the average interest bill climbing, investors are being paid little for absorbing ever more long-dated supply.",
+  why:["Hiking cycles flatten the front of the curve (2s10s is only +22 bp), but the 5s30s segment is driven more by term premium, which rises with deficits and inflation uncertainty.",
+       "The Treasury's growing interest bill and cash needs mean more coupon issuance; the long end has to clear that supply.",
+       "Real yields rose 12 bp in November while nominal 10-year yields round-tripped: investors are already demanding more compensation for duration risk."],
+  catalysts:["Quarterly refunding announcement (early February)","Fed projections on 9 December: a higher long-run rate dot","Any fiscal package or debt-ceiling news"],
+  risks:["Recession fears: a growth scare rallies the long end and flattens the curve.","A dovish Fed pivot steepens via the 5-year instead, which still helps but changes the risk profile.","Pension and insurer demand for long bonds at year-end."],
+  wrong:"5s30s closes below 45 bp, or the Fed signals rate cuts within six months.",
+  sizing:"DV01-neutral; risk 13 bp of spread to the stop. Target is 2:1 reward to risk.",
+  live:"DGS30",src:["street","treasury"]},
+ {id:"gold",title:"Positioning is washed out: long gold",short:"Long gold",dir:"Long",asset:"Commodities",conv:"Medium",horizon:"1–3 months",date:"30 Nov 2026",
+  entry:3635.40,target:3950,stop:3420,unit:"",dp:0,pnlUnit:"%",levelKey:"gold",
+  instrument:"Long spot gold (or a gold ETF / micro futures). Stop below the 15-month low.",
+  oneLine:"Gold fell about 6% in November and speculators' futures positioning is near the bottom of its one-year range.",
+  mispriced:"The move down was driven by higher real yields and a stronger dollar, both of which are now well known and largely priced: the December hike is 85–95% priced. Meanwhile speculative futures positioning in gold sits near the 6th percentile of the past year, so the selling has largely happened.",
+  why:["When the most-anticipated hike of the year is delivered, the 'sell the rumour, buy the fact' pattern often favours gold, especially if the Fed signals the end of the cycle.",
+       "Washed-out positioning means fewer forced sellers and more potential buyers if the trend turns.",
+       "Inflation re-accelerating (headline PCE 3.8%) is the classic environment for gold once real-yield pressure peaks."],
+  catalysts:["Fed decision, 9 December","Weekly CFTC positioning (every Friday)","A turn lower in the dollar index from its 22-month high"],
+  risks:["The Fed signals more hikes into 2027 and real yields push higher.","The dollar keeps rising.","Central-bank buying slows."],
+  wrong:"A close below $3,420 (below the 15-month low near $3,426).",
+  sizing:"Risk is about 5.9% to the stop, so position at roughly one sixth of normal notional for a 1% capital risk.",
+  live:"OANDA:XAUUSD",src:["kitco","miyano","mitrade"]},
+ {id:"usdjpy",title:"Two hikes, same gap: USD/JPY call spread",short:"USD/JPY 160/163 call spread",dir:"Long (capped)",asset:"FX",conv:"Medium",horizon:"1 month",date:"30 Nov 2026",
+  entry:159.51,target:163,stop:null,unit:"",dp:2,pnlUnit:"%",levelKey:"usdjpy",option:{K1:160,K2:163,T:1/12,vol:10,rd:1.25,rf:3.9},
+  instrument:"Buy a one-month USD/JPY 160 call and sell a 163 call. Maximum loss is the premium; maximum gain is the 3-yen width less the premium.",
+  oneLine:"Markets expect the BoJ hike on 18 December to rescue the yen, but the Fed hikes nine days earlier and the rate gap stays the same.",
+  mispriced:"Overnight swaps price about an 86% chance the Bank of Japan hikes to 1.50% on 18 December, and many expect that to support the yen. But the Fed is about 95% priced to hike on 9 December: if both move 25 bp, the interest-rate gap that drives the carry trade is unchanged. Speculators are already heavily long the yen in futures, so the crowded side is the yen.",
+  why:["Carry still pays: holding dollars against yen earns roughly 2.5 percentage points a year in rate difference.",
+       "A 'dovish hike' from the BoJ (hike, but signal a long pause) is the more likely shape given Japan's Q3 GDP contraction, and that would weaken the yen.",
+       "Japan's intervention line near 160 caps the upside, which is exactly why a call spread, not an outright long, is the right structure: it sells the part of the move intervention would take away."],
+  catalysts:["Fed decision, 9 December","BoJ decision and guidance, 18 December","Japan Ministry of Finance comments on intervention"],
+  risks:["Actual intervention: Tokyo sells dollars and USD/JPY drops several yen in minutes.","A hawkish BoJ that signals more hikes.","A US growth scare that pulls US yields down sharply."],
+  wrong:"The BoJ signals consecutive hikes into early 2027, or Japan intervenes and USD/JPY closes below 155.",
+  sizing:"Premium at risk only; size so the full premium is about 0.5% of capital.",
+  live:"FX:USDJPY",src:["miyano","cbcal"]},
+ {id:"basis",title:"Fear without capitulation: bitcoin cash-and-carry",short:"BTC basis carry",dir:"Market-neutral",asset:"Crypto",conv:"Medium",horizon:"Ongoing, reviewed weekly",date:"30 Nov 2026",
+  entry:11.0,target:null,stop:4,unit:"% a year",dp:1,pnlUnit:"",levelKey:"funding",
+  instrument:"Buy spot bitcoin and short the same amount of the bitcoin perpetual future. Collect the funding that leveraged longs pay, with no net exposure to the price.",
+  oneLine:"Sentiment is at 'Extreme Fear' (19/100) after a 23% fall, yet leveraged longs still pay about 11% a year to stay in.",
+  mispriced:"Funding on bitcoin perpetuals is about +11% annualised while one-month Treasury bills yield around 4%. In a market at 'Extreme Fear' after its worst month of the year, leveraged traders are still paying a large premium to be long. That premium is the mispricing: a hedged position earns it without taking a view on price.",
+  why:["The trade is delta-neutral: if bitcoin falls, the short perpetual gains what the spot loses.",
+       "Persistent positive funding in a falling market means leverage has not been flushed out, a sign the premium may last until there is a proper capitulation.",
+       "At 11% against about 4% for cash, the excess return is around 7 percentage points a year before costs."],
+  catalysts:["Funding rate (live on this page)","Open interest falling sharply (a leverage flush)","ETF flows"],
+  risks:["Funding turns negative and the trade starts to cost money.","Exchange or counterparty failure on the derivatives leg.","A sharp rally forces margin calls on the short leg; keep it well collateralised."],
+  wrong:"Seven-day average funding below 4% a year, at which point cash pays the same with less risk.",
+  sizing:"Capital-intensive but low-volatility; keep the short leg at no more than 2x leverage.",
+  live:"funding",src:["pillows","fortune"]}
+];
+
+/* ===== Deep dives: long-form research. Each section is [heading, paragraph]. ===== */
+const DEEP = [
+ {id:"inflation",t:"Inflation is re-accelerating, and the bond market is not pricing it",d:"30 Nov 2026",read:"7 min",tag:"Macro",idea:"breakevens",
+  key:[["Headline PCE","3.8%"],["Core PCE","3.3%"],["10Y breakeven","2.16%"],["Fed hike priced","85–95%"]],
+  s:[["The data","The Fed's preferred inflation gauge, the personal consumption expenditures price index, rose 3.8% in the year to October. Core PCE, which strips out food and energy, rose 3.3%, up from 3.1% in September, above the 3.2% forecast and the highest in almost three years. Both rose 0.3% on the month. Core PCE has been at or above 3% every month since March."],
+     ["A strange divergence","Normally the consumer price index runs above PCE. In 2026 it has not: core CPI was 2.6% in September while core PCE was 3.1%. The gap comes from what each measure covers and weights, including health care and financial services that PCE counts and CPI largely does not. October CPI could not publish a year-on-year rate because the 2025 government shutdown left October 2025 prices missing, so PCE is the cleaner read right now."],
+     ["What the market prices","The ten-year breakeven, the inflation rate at which nominal and inflation-protected Treasuries return the same, is about 2.16% (4.94% nominal minus 2.78% real). That implies inflation averaging just over 2% for a decade, starting from a 3.3–3.8% run rate. Either the market expects a sharp disinflation, or it trusts the Fed to deliver one."],
+     ["Why the Fed is hiking","The FOMC raised rates in September, held in October with two dissents for another hike, and is 85–95% priced to hike again on 9 December. It is not hiking into a boom: payrolls are slowing and unemployment is steady at 4.1%. It is hiking because inflation is moving the wrong way."],
+     ["The international picture","This is not just American. Euro-area inflation is 3.8%, driven by energy, and the Bank of England raised rates in November and expects UK inflation near 5% by mid-2027. The Bank of Japan, with Japanese inflation at 3.5%, is set to hike for the third time this year."],
+     ["What to watch","The November jobs report on 4 December, the Fed's new projections on 9 December, and whether core PCE monthly prints stay at 0.3%. Three more prints like October's would make a 2.16% breakeven very hard to defend."]]},
+ {id:"yen",t:"Fed versus BoJ: why two hikes will not rescue the yen",d:"30 Nov 2026",read:"6 min",tag:"FX",idea:"usdjpy",
+  key:[["USD/JPY","159.5–159.7"],["BoJ hike odds","~86%"],["Fed hike odds","85–95%"],["Japan CPI (Oct)","3.5%"]],
+  s:[["The setup","USD/JPY is pressing against 160, the level where Tokyo has intervened before. Japanese inflation hit 3.5% in October, the highest in about three years, and Governor Ueda's comments pushed overnight-swap odds of a 25 bp hike on 18 December to about 86%. A Reuters poll found 61 of 71 economists expecting the policy rate to reach 1.50%."],
+     ["The problem","The Fed decides nine days earlier and is also expected to hike 25 bp. If both move, the gap between US and Japanese rates, which is what makes borrowing yen to buy dollars profitable, does not narrow. Analysts at Commerzbank argue that expected Fed tightening has neutralised the currency effect of BoJ hikes."],
+     ["Growth limits the BoJ","Japan's economy contracted in the third quarter. That makes a 'dovish hike' likely: the BoJ raises rates but signals a long pause. For the yen, guidance matters more than the hike itself."],
+     ["The intervention ceiling","Japan has spent heavily defending the yen this year, and intervention risk near 160 is why many strategists say chasing USD/JPY higher is unattractive. That is the case for a capped structure: a call spread profits from a grind higher but does not pay for the part of the move intervention would take back."],
+     ["What would change the view","A hawkish BoJ that signals consecutive hikes into 2027, or a US growth scare that pulls Treasury yields sharply lower, would narrow the rate gap and support the yen."]]},
+ {id:"nvidia",t:"The Nvidia shock: eleven days that moved the whole market",d:"30 Nov 2026",read:"5 min",tag:"Equities",idea:null,
+  key:[["Fall before return","about 33%"],["Day of return","+31%"],["Nasdaq that day","+6.5%"],["Nasdaq, November","−3.8%"]],
+  s:[["What happened","Nvidia's chief executive, Jensen Huang, resigned on 13 November amid investigations into his personal conduct. Over the following days the stock fell about 33% from its level before the news broke. On 23 November the board unanimously reinstated him as president, chief executive and director, saying it had received input from senior levels of the US government. Investigations are continuing."],
+     ["The market reaction","Nvidia closed up about 31% on the day of his return, its third-best day on record, adding close to $1 trillion of market value. The Nasdaq rose about 6.5% and the Dow more than 1,400 points. One company's governance had moved the entire index."],
+     ["Why one stock can do this","Nvidia is one of the largest companies in the S&P 500 and the Nasdaq, and the AI build-out it supplies underpins the earnings outlook for much of big tech. When the market priced a key-person discount into Nvidia, it repriced the whole AI complex with it. That concentration is the main structural risk in US equities."],
+     ["What it means now","The return removed the immediate leadership risk but not the investigations, so some discount may linger. The broader lesson for risk management: index exposure is now heavily single-name exposure, and diversification by holding 'the market' is weaker than it looks."]]},
+ {id:"ipo",t:"Record supply: what Anthropic's IPO tells us about AI valuations",d:"30 Nov 2026",read:"5 min",tag:"Equities",idea:null,
+  key:[["Raised","$81.3bn"],["IPO price","$83"],["First-day close","$97.17"],["Opening trade","$111.50"]],
+  s:[["The deal","Anthropic priced its IPO at $83 a share on 18 November, selling 980 million shares and raising $81.3bn, the largest IPO on record, ahead of SpaceX's $75bn earlier this year. Bloomberg reported the book was about six times oversubscribed."],
+     ["The first week","The shares opened at $111.50, valuing the company at roughly $2 trillion, then faded to close the first day at $97.17, up 17%. Within three trading days the stock had slipped below its IPO price as a wider tech sell-off hit AI valuations, before rebounding on 30 November on revenue forecasts and index inclusion."],
+     ["Why supply matters","A record $81bn of new stock, alongside SpaceX's listing, has to be bought by someone. Large issuance soaks up money that would otherwise go into existing shares, which is one reason AI-related stocks struggled during November even before the Nvidia news."],
+     ["Index inclusion","Inclusion in major indices such as MSCI's forces passive funds to buy, which can support the shares around the inclusion date. Watch for the opposite effect afterwards, when that forced demand is gone."],
+     ["The takeaway","Investor appetite for AI is still strong enough to absorb record deals, but the fade from the opening price shows that valuations, not access, are now the constraint."]]},
+ {id:"crypto",t:"Crypto: fear without capitulation",d:"30 Nov 2026",read:"5 min",tag:"Crypto",idea:"basis",
+  key:[["Bitcoin, November","about −23.5%"],["Weekly losses","8 in a row"],["Fear & greed","19"],["BTC funding","about +11%/yr"]],
+  s:[["The fall","Bitcoin fell from about $77,600 at the start of November to around $59,400, its worst month of 2026, after eight consecutive weekly losses, one short of the 2022 record. Ether fell about 25% to roughly $1,656. The low came on 21 November near $55,100."],
+     ["The mood","The crypto fear and greed index is at 19, 'Extreme Fear'. In past cycles, readings this low have often come near local lows, but they are a description of mood, not a timing signal."],
+     ["The tell","What has not happened is a leverage flush. Funding on bitcoin perpetual futures is still about +11% a year: traders are paying to stay long. In a true capitulation, funding usually turns negative as leveraged longs are liquidated. That leaves room for one more washout, and it also creates a carry opportunity (see the trade idea)."],
+     ["Macro links","A stronger dollar and higher real yields have weighed on every asset that pays no income, crypto included. A turn in either would matter more for bitcoin than any crypto-specific news."],
+     ["What to watch","Funding and open interest (live on the Signals desk), ETF flows, and whether bitcoin can hold the $55,000 area on any retest."]]}
+];
+
+Object.assign(SOURCES,{
+ treasury:["US Treasury Fiscal Data, debt to the penny","https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/"],
+ pce:["CNBC, PCE inflation report, October 2026","https://www.cnbc.com/2026/11/25/pce-inflation-report-october-2026.html"],
+ pce2:["Advisor Perspectives, core PCE 3.3% in October","https://www.advisorperspectives.com/dshort/updates/2026/11/25/inflation-pce-price-index-october-2026"],
+ boj:["Admiral Markets, BoJ decision preview, 18 Dec 2026","https://admiralmarkets.com/analytics/traders-blog/boj-rate-decision-december-2026-preview"],
+ yen:["FXStreet, why the yen is still weakening","https://www.fxstreet.com/news/bank-of-japan-set-to-hike-in-december-why-the-japanese-yen-is-still-weakening-anyway-202611131247"],
+ nvda:["Nvidia 8-K: board reinstates Jensen Huang","https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"],
+ nvda2:["CNBC, Nvidia stock after Huang's reinstatement","https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html"],
+ ant:["CNN, Anthropic's first day of trading","https://www.cnn.com/2026/11/19/business/live-news/anthropic-ipo"],
+ ant2:["Yahoo Finance, Anthropic IPO explainer","https://finance.yahoo.com/markets/stocks/articles/everything-know-anthropic-ipo-135233230.html"]});
+DEEP.forEach(d=>d.src={inflation:["pce","pce2","street","boe"],yen:["boj","yen","miyano"],nvidia:["nvda","nvda2","cnbc"],ipo:["ant","ant2"],crypto:["pillows","fortune","toobit"]}[d.id]);
+IDEAS.find(x=>x.id==="steepener").src=["street","treasury"];IDEAS.find(x=>x.id==="breakevens").src=["street","pce","boe"];IDEAS.find(x=>x.id==="usdjpy").src=["miyano","boj","yen"];
