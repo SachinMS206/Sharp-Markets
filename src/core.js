@@ -132,7 +132,7 @@ const MODELLED="Circles are recorded closes; the path between them is modelled."
 const NAV=[["Markets","markets"],["Research","research"],["Hedge Fund Data","hedge-fund-data"],["Tools","tools"],["Crypto","crypto"],["Careers","careers"]];
 const LOGO=`<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--ink)"/><path d="M7 24 L13 9 L16 16 L19 12 L25 24" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 27.5h18" stroke="var(--bg)" stroke-width="1.2" opacity=".6"/></svg>`;
 function shell(){
- const tape=INST.filter(i=>i.last!=null).map(i=>`<span><b>${esc(i.name.replace(/ \(.+\)/,""))}</b>${fmtInst(i)}<em class="${cl(i.day??i.mon)}" style="font-style:normal">${i.day!=null?sg(i.day):i.mon!=null?sg(i.mon)+" "+MONTH_LABEL:""}</em></span>`).join("");
+ const tape=INST.filter(i=>i.last!=null).map(i=>`<span><b>${esc(i.name.replace(/ \(.+\)/,""))}</b><span data-q="${i.id}" data-f="last">${fmtInst(i)}</span><em class="${cl(i.day??i.mon)}" style="font-style:normal">${i.day!=null?sg(i.day):i.mon!=null?sg(i.mon)+" "+MONTH_LABEL:""}</em></span>`).join("");
  document.body.insertAdjacentHTML("afterbegin",`<a class="skip" href="#main" id="skiplink">Skip to content</a>
  <header class="top"><div class="mast" style="position:relative"><a class="logo" href="#home">${LOGO}${SITE.name}</a>
  <button class="menu sm" aria-expanded="false" aria-controls="mainnav">Menu</button>
