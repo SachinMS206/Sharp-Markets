@@ -193,3 +193,13 @@ table.board .chg{display:inline-block;min-width:64px;text-align:right;padding:2p
 @media(max-width:700px){.fp-grid{grid-template-columns:minmax(0,1fr)}}
 .mast .pill{margin-left:4px}
 @media(max-width:520px){.mast .pill{display:none}}
+
+/* desks and signals */
+.desk{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.deskc .num,.sigt .num{font:600 13px var(--sans);color:var(--acc)}.deskc h3{margin:6px 0 8px}.deskc h3 a{text-decoration:none}.deskc h3 a:hover{text-decoration:underline}
+.deskc ul{list-style:none;padding:0;margin:0}.deskc li a{display:block;padding:6px 0;border-top:1px solid var(--line);text-decoration:none;font-size:15px}.deskc li a:hover{color:var(--acc)}
+.sigs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.sigt{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:border-color .15s}
+.sigt:hover{border-color:var(--ink)}.sigt h3{margin:4px 0 2px;font-size:20px}
+.sigfig{font:600 clamp(30px,3.4vw,40px)/1.1 var(--ser);margin:6px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sigsub{margin:0 0 8px;min-height:2.6em}

@@ -2,7 +2,7 @@
 const lastNote=()=>NOTES[0];
 const recMarks=k=>PATHS[k].anch.map(a=>a[0]);
 route("home",{title:SITE.name,html:()=>{const k=["spx","us10y","dxy","btc"].map(instById),N=lastNote(),sp=instById("spx");
- return `<div class="band"><div class="wrap hero"><div><h1>${esc(SITE.tagline)}</h1><p class="lede">What moved, and why. Every trading day, after the New York close.</p>
+ return `<div class="band"><div class="wrap hero"><div><h1>${esc(SITE.tagline)}</h1><p class="lede">Live prices, real hedge-fund signals and plain-English research.</p>
  <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn pri" href="#live-markets">Live Markets</a><a class="btn" href="#daily-note">Read today's note</a></p>
  <p class="small mute" style="margin-top:18px">${esc(ASOF)}</p></div>
  <figure style="margin:0"><div class="fig" id="heroC"></div><figcaption class="small mute">S&amp;P 500 since ${esc(PATHS.spx.x[0])}: last close ${fmtInst(sp)} (${sg(sp.day)} on the day). ${MODELLED}</figcaption></figure></div></div>
@@ -10,7 +10,7 @@ route("home",{title:SITE.name,html:()=>{const k=["spx","us10y","dxy","btc"].map(
  <div class="grid g3" style="margin-top:28px">${N.points.map(p=>`<div><h3>${esc(p[0])}</h3><p class="mute">${esc(p[1])}</p></div>`).join("")}</div>
  <p><a href="#daily-note">The full note →</a></p></div></div>
  <div class="band" style="background:var(--soft)"><div class="wrap"><h2>Six desks, one record</h2><div class="hubs">${HUBS.map((h,i)=>`<a href="#${h[1]}"><span class="num">${i+1}</span><h3>${h[0]}</h3><p class="mute" style="margin:0">${h[2]}</p><p class="small mute" style="margin:6px 0 0">${h[3]}</p></a>`).join("")}</div></div></div>
- <div class="band"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap"><h2 style="margin:0">On the record, every trading day.</h2><a class="btn pri" href="#contact">Contact us</a></div></div>`},
+ <div class="band"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap"><h2 style="margin:0">Questions, corrections or ideas?</h2><a class="btn pri" href="#contact">Contact us</a></div></div>`},
  init(){chart($("#heroC"),{x:PATHS.spx.x,series:[{name:"S&P 500",data:SERIES.spx,color:"var(--ink)"}],hatch:"h",marks:recMarks("spx"),yf:v=>nf(v,0),label:"S&P 500"})}});
 
 let noteIx=0;

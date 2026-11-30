@@ -126,20 +126,6 @@ const COMPANIES = {
  "Energy":[["XOM","ExxonMobil","Integrated oil and gas"],["CVX","Chevron","Integrated oil and gas"],["SHEL","Shell","Integrated oil, gas and trading"],["BP","BP","Integrated oil and gas"],["COP","ConocoPhillips","Exploration and production"],["SLB","SLB","Oilfield services"]]
 };
 
-/* Hedge fund data: example readings for each screen (replace with live feeds) */
-const HFD = [
- {id:"ships",t:"Ships",fig:"15,103",unit:"vessels at sea",win:"Transits a day through 28 chokepoints, 60 days",src:"AIS transponder broadcasts",why:"Tanker and container transits lead trade data by weeks: a slowdown at Hormuz or Panama reaches freight rates, oil spreads and import prices before official statistics do.",base:15103,vol:.02,len:60},
- {id:"orbit",t:"From orbit",fig:"44,165",unit:"heat detections, 24 h",win:"Detections by region, 24 hours",src:"Satellite thermal anomalies (NASA FIRMS-style VIIRS/MODIS)",why:"Flares at refineries and smelters, and fires near crops and mines, show activity and disruption where on-the-ground data is slow or absent.",base:44165,vol:.12,len:30},
- {id:"jets",t:"Jets",fig:"1,009",unit:"business jets heard now",win:"Aircraft by region, now",src:"ADS-B receivers",why:"Corporate-jet trips to a rival's headquarters or a banker's city have preceded takeover announcements; the count also tracks executive confidence.",base:1009,vol:.08,len:48},
- {id:"attention",t:"Attention",fig:"4×",unit:"Binance readers against normal",win:"Binance readers a day, 60 days",src:"Encyclopedia page views",why:"Spikes in reading about an exchange, company or crisis mark retail attention, often near turning points in crowded trades.",base:4,vol:.15,len:60},
- {id:"predictions",t:"Predictions",fig:"96%",unit:"25 bp increase",win:"\"Fed decision in December?\"",src:"Prediction markets",why:"Money-backed odds on the Fed, elections and data releases move faster than surveys; compare them with futures pricing for the same event.",base:96,vol:.03,len:30},
- {id:"positioning",t:"Positioning",fig:"100th",unit:"percentile, Swiss franc",win:"Swiss franc speculators' net position, 52 weeks",src:"CFTC Commitments of Traders",why:"Positioning at an extreme of its one-year range means the trade is crowded: the bigger risk is an unwind, not more of the same.",base:100,vol:.05,len:52},
- {id:"insiders",t:"Insiders",fig:"$4.3bn",unit:"sold net, 45 days",win:"Insiders' net flow a day, 30 days",src:"SEC Form 4 filings",why:"Executives sell for many reasons but buy for one. Clusters of open-market buying are the stronger signal.",base:-143,vol:.6,len:30},
- {id:"power",t:"Power",fig:"458.0 GW",unit:"lower-48 demand, now",win:"Lower-48 demand a day, 60 days",src:"US grid operators (EIA hourly)",why:"Electricity demand is a real-time read on industry, weather and, now, data-centre build-out for AI.",base:458,vol:.04,len:60}
-];
-
-const CHOKE = [["Strait of Hormuz",26.6,56.3],["Strait of Malacca",2.5,101.5],["Suez Canal",30.6,32.3],["Bab el-Mandeb",12.6,43.3],["Panama Canal",9.1,-79.7],["Bosporus",41.1,29.1],["Strait of Gibraltar",36,-5.6],["Cape of Good Hope",-34.4,18.5],["English Channel",50.5,0.5],["Danish Straits",55.6,11],["Taiwan Strait",24,119.5],["Lombok Strait",-8.5,115.7],["Strait of Dover",51,1.5],["Cape Horn",-56,-67.3]];
-
 /* Crypto venues */
 const VENUES = [
  {n:"Binance",type:"Centralised exchange",note:"Largest spot and perpetuals venue by volume",lat:25.2,lon:55.3,where:"Dubai-registered entities"},
@@ -254,7 +240,7 @@ const RECRUIT = [
 ];
 
 /* ===== Site settings ===== */
-const SITE = {name:"Sharp Markets", email:"sachinmisrasharp727@gmail.com", tagline:"Markets, on the record."};
+const SITE = {name:"Sharp Markets", email:"sachinmisrasharp727@gmail.com", tagline:"Every market, explained as it moves."};
 const MONTH_LABEL = "Nov";   /* the month the 'mon' changes cover */
 
 /* ===== Daily notes, newest first. A scheduled task adds one after each New York close. ===== */
@@ -292,7 +278,7 @@ const RW_TEXT = {
  curve:"An inverted curve (3-month above 10-year) has come before most US recessions, typically by 6 to 18 months. On 27 November the 10Y−3M spread was +67 bp and 10Y−2Y +22 bp: upward sloping.", curveSrc:"street",
  sahm:"The rule triggers when the three-month average unemployment rate rises 0.5 points above its low of the previous year. Unemployment has stayed in a narrow 4.1–4.2% band (4.1% in October), so the indicator sits near zero.", sahmVal:0.07, sahmSrc:"bls",
  claims:"Initial claims fell to 189,000 in the week to 21 November, below the 200,000 expected and the lowest since mid-October; continuing claims fell to 1.697 million. Sustained readings above about 300,000 have accompanied past recessions.", claimsSrc:"claims",
- credit:"The Baa corporate spread and the Chicago Fed's financial conditions index are not on the record for this snapshot. With real yields near 2.8% and the dollar at a 22-month high, conditions have tightened through rates and currency rather than through credit so far."};
+ credit:"The Baa corporate spread and the Chicago Fed's financial conditions index are not yet tracked here. With real yields near 2.8% and the dollar at a 22-month high, conditions have tightened through rates and currency rather than through credit so far."};
 
 /* ===== World economy table: [economy, policy rate, inflation, unemployment] ===== */
 const WORLD_ECON = [["United States","3.75–4.00%","Core PCE 3.3% (Oct)","4.1% (Oct)"],["United Kingdom","4.00%","CPI 3.6% (Oct)","—"],["Euro area","2.50%","HICP 3.8% (Sep)","—"],["Japan","1.25%","Underlying at 2% target","—"],["India","—","—","—"]];
