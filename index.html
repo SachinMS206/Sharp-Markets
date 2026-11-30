@@ -353,6 +353,41 @@ function go(){const h=(location.hash||"#home").slice(1)||"home";let name=ROUTES[
   try{r.init&&r.init(m)}catch(e){console.error(e)}CUR=name}
  if(h!==name){const t=document.getElementById(h);if(t)setTimeout(()=>t.scrollIntoView({behavior:"smooth",block:"start"}),30)}else window.scrollTo(0,0)}
 
+/* ===== Quant library: pure functions behind the Lab tools. No DOM; unit-tested in tests/quant.test.js. ===== */
+
+/* Standard normal CDF to double precision (Hart 1968, as given by West 2005) and density */
+const ncdf=x=>{const z=Math.abs(x);let c=0;if(z<=37){const e=Math.exp(-z*z/2);if(z<7.07106781186547){let n=3.52624965998911e-02*z+0.700383064443688;n=n*z+6.37396220353165;n=n*z+33.912866078383;n=n*z+112.079291497871;n=n*z+221.213596169931;n=n*z+220.206867912376;
+ let d=8.83883476483184e-02*z+1.75566716318264;d=d*z+16.064177579207;d=d*z+86.7807322029461;d=d*z+296.564248779674;d=d*z+637.333633378831;d=d*z+793.826512519948;d=d*z+440.413735824752;c=e*n/d}
+ else{let b=z+0.65;b=z+4/b;b=z+3/b;b=z+2/b;b=z+1/b;c=e/b/2.506628274631}}return x>0?1-c:c};
+const npdf=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
+
+/* Black–Scholes–Merton with continuous dividend yield q. Returns call/put prices and Greeks.
+   Vega and rho are per 1 percentage point; theta is per calendar day. */
+function bs(S,K,T,r,s,q){const d1=(Math.log(S/K)+(r-q+s*s/2)*T)/(s*Math.sqrt(T)),d2=d1-s*Math.sqrt(T),dq=Math.exp(-q*T),dr=Math.exp(-r*T);
+ return{c:S*dq*ncdf(d1)-K*dr*ncdf(d2),p:K*dr*ncdf(-d2)-S*dq*ncdf(-d1),dc:dq*ncdf(d1),dp:dq*(ncdf(d1)-1),g:dq*npdf(d1)/(S*s*Math.sqrt(T)),v:S*dq*npdf(d1)*Math.sqrt(T)/100,
+  tc:(-S*dq*npdf(d1)*s/(2*Math.sqrt(T))-r*K*dr*ncdf(d2)+q*S*dq*ncdf(d1))/365,tp:(-S*dq*npdf(d1)*s/(2*Math.sqrt(T))+r*K*dr*ncdf(-d2)-q*S*dq*ncdf(-d1))/365,rc:K*T*dr*ncdf(d2)/100,rp:-K*T*dr*ncdf(-d2)/100}}
+
+/* Fixed-coupon bond: price, Macaulay and modified duration, convexity. c and y are annual decimals, n years, f coupons a year. */
+function bond(F0,c,y,n,f){const N=Math.max(1,Math.round(n*f)),cp=F0*c/f,yy=y/f;let P=0,D=0,C=0;for(let k=1;k<=N;k++){const cf=cp+(k===N?F0:0),df=Math.pow(1+yy,-k);P+=cf*df;D+=k/f*cf*df;C+=cf*df*k*(k+1)/(f*f)}
+ const mac=D/P;return{P,mac,mod:mac/(1+yy),conv:C/(P*Math.pow(1+yy,2))}}
+
+/* Yield to maturity by bisection on the price function (monotonic in yield). */
+function ytm(P,F0,c,n,f){let lo=-.05,hi=1;for(let i=0;i<200;i++){const m=(lo+hi)/2;bond(F0,c,m,n,f).P>P?lo=m:hi=m}return (lo+hi)/2}
+
+/* Two-stage discounted cash flow with Gordon-growth terminal value. Returns enterprise value, PV of explicit flows, PV of terminal value, and the yearly [FCF, PV] pairs. */
+function dcf(F0,g1,g2,w,g){let f=F0,pv=0;const cf=[];for(let y=1;y<=10;y++){f*=1+(y<=5?g1:g2);const d=f/Math.pow(1+w,y);pv+=d;cf.push([f,d])}const tv=f*(1+g)/(w-g),ptv=tv/Math.pow(1+w,10);return{ev:pv+ptv,pv,ptv,cf}}
+
+/* Mean–variance portfolio statistics: expected return, volatility and each asset's share of total variance (risk contribution). */
+function pstats(w,mu,sd,C){let m=0,v=0;const n=w.length,mc=[];for(let i=0;i<n;i++){m+=w[i]*mu[i];let s=0;for(let j=0;j<n;j++)s+=C[i][j]*sd[i]*sd[j]*w[j];mc.push(s);v+=w[i]*s}return{m,v:Math.sqrt(v),rc:mc.map((s,i)=>v?w[i]*s/v:0)}}
+
+/* Weight in asset A of the two-asset minimum-variance portfolio. */
+const minVarWeight=(s1,s2,r)=>Math.min(1,Math.max(0,(s2*s2-r*s1*s2)/(s1*s1+s2*s2-2*r*s1*s2)));
+
+/* Parametric (normal) value at risk and expected shortfall for a position of value pv, with horizon volatility s and z-score z. */
+const varES=(pv,s,z)=>({VaR:z*s*pv,ES:npdf(z)/(1-ncdf(z))*s*pv});
+
+if(typeof module!=="undefined")module.exports={ncdf,npdf,bs,bond,ytm,dcf,pstats,minVarWeight,varES};
+
 /* ===== Home ===== */
 const HUBS=[
  ["Markets","markets","Prices, rates and what is coming.","Live markets, dashboards, the Fed, the calendar, the world's exchanges, currencies and companies."],
@@ -587,8 +622,6 @@ simplePage("privacy","Privacy and cookies","What we keep, and where.",`<p>This s
 const TOOLS=[];
 const F=(id,label,val,a="")=>`<div class="field"><label for="${id}">${label}</label><input id="${id}" type="number" value="${val}" step="any" ${a}></div>`;
 const V=id=>{const v=parseFloat($("#"+id).value);return isFinite(v)?v:0};
-const ncdf=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
-const npdf=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
 function bind(ids,fn){ids.forEach(i=>{const e=$("#"+i);if(e)e.oninput=fn});fn()}
 function tool(slug,name,group,cat,desc,html,init){TOOLS.push({slug,name,group,cat,desc});
  route("t-"+slug,{title:name,top:"tools",html:()=>head({t:name,hub:[group,group==="Lab"?"lab":"simulators"],d:desc})+`<div class="band"><div class="wrap">${html()}<p class="note" style="margin-top:28px">For information and learning only. Not investment advice. <a href="#tools">All tools</a></p></div></div>`,init})}
@@ -615,9 +648,6 @@ tool("options-payoff","Options payoff diagram","Lab","Options","Build a strategy
   $("#opAdd").onclick=()=>{legs.push(["call",1,100,5]);draw()};draw()});
 
 /* 2 Black-Scholes */
-function bs(S,K,T,r,s,q){const d1=(Math.log(S/K)+(r-q+s*s/2)*T)/(s*Math.sqrt(T)),d2=d1-s*Math.sqrt(T),dq=Math.exp(-q*T),dr=Math.exp(-r*T);
- return{c:S*dq*ncdf(d1)-K*dr*ncdf(d2),p:K*dr*ncdf(-d2)-S*dq*ncdf(-d1),dc:dq*ncdf(d1),dp:dq*(ncdf(d1)-1),g:dq*npdf(d1)/(S*s*Math.sqrt(T)),v:S*dq*npdf(d1)*Math.sqrt(T)/100,
-  tc:(-S*dq*npdf(d1)*s/(2*Math.sqrt(T))-r*K*dr*ncdf(d2)+q*S*dq*ncdf(d1))/365,tp:(-S*dq*npdf(d1)*s/(2*Math.sqrt(T))+r*K*dr*ncdf(-d2)-q*S*dq*ncdf(-d1))/365,rc:K*T*dr*ncdf(d2)/100,rp:-K*T*dr*ncdf(-d2)/100}}
 tool("black-scholes","Black–Scholes pricer","Lab","Options","Price European calls and puts and read every Greek.",()=>`<div class="tool"><div class="inputs">${F("bS","Spot price",100)}${F("bK","Strike",100)}${F("bT","Time to expiry (years)",1)}${F("bR","Risk-free rate (%)",4.6)}${F("bV","Volatility (%)",24)}${F("bQ","Dividend yield (%)",0)}</div>
  <div class="result"><div class="grid g2"><div><small class="mute">Call</small><div class="big" id="bC"></div></div><div><small class="mute">Put</small><div class="big" id="bP"></div></div></div><div class="scroll"><table style="margin-top:16px"><thead><tr><th>Greek</th><th class="n">Call</th><th class="n">Put</th><th>Means</th></tr></thead><tbody id="bG"></tbody></table></div><h3 style="margin-top:20px">Value against spot today</h3><div class="chart" id="bCh" style="min-height:260px"></div><div class="legend"><span><i style="background:var(--acc)"></i>Call</span><span><i style="background:var(--dn)"></i>Put</span></div></div></div>`,
  ()=>bind(["bS","bK","bT","bR","bV","bQ"],()=>{const S=V("bS"),K=V("bK"),T=Math.max(V("bT"),1e-4),r=V("bR")/100,s=Math.max(V("bV"),.01)/100,q=V("bQ")/100,o=bs(S,K,T,r,s,q);
@@ -627,8 +657,6 @@ tool("black-scholes","Black–Scholes pricer","Lab","Options","Price European ca
   xy($("#bCh"),{series:[{pts:c,color:"var(--acc)"},{pts:p,color:"var(--dn)"}],points:[{x:S,y:o.c,label:"Call "+nf(o.c,2)}],xf:v=>nf(v,0),yf:v=>nf(v,0),xl:"Spot"})}));
 
 /* 3 Bond price and duration */
-function bond(F0,c,y,n,f){const N=Math.max(1,Math.round(n*f)),cp=F0*c/f,yy=y/f;let P=0,D=0,C=0;for(let k=1;k<=N;k++){const cf=cp+(k===N?F0:0),df=Math.pow(1+yy,-k);P+=cf*df;D+=k/f*cf*df;C+=cf*df*k*(k+1)/(f*f)}
- const mac=D/P;return{P,mac,mod:mac/(1+yy),conv:C/(P*Math.pow(1+yy,2))}}
 tool("bond-calculator","Bond price and duration","Lab","Bonds","Price a bond from its yield and see how much it moves when rates do.",()=>`<div class="tool"><div class="inputs">${F("dF","Face value",100)}${F("dC","Coupon (% a year)",4.5)}${F("dY","Yield to maturity (%)",4.94)}${F("dN","Years to maturity",10)}<div class="field"><label for="dQ">Coupons a year</label><select id="dQ"><option value="2">2</option><option value="1">1</option><option value="4">4</option></select></div></div>
  <div class="result"><small class="mute">Price</small><div class="big" id="dP"></div><div class="stats" id="dS"></div><h3>Price against yield</h3><div class="chart" id="dCh" style="min-height:260px"></div><p class="small mute">Dashed line: the duration estimate. The gap between the two is convexity.</p></div></div>`,
  ()=>{$("#dQ").onchange=()=>calc();const calc=()=>{const Fv=V("dF"),c=V("dC")/100,y=V("dY")/100,n=V("dN"),f=+$("#dQ").value,b=bond(Fv,c,y,n,f);
@@ -639,14 +667,13 @@ tool("bond-calculator","Bond price and duration","Lab","Bonds","Price a bond fro
 /* 4 Yield to maturity */
 tool("yield-to-maturity","Yield to maturity","Lab","Bonds","Find the yield implied by a bond's price.",()=>`<div class="tool"><div class="inputs">${F("yP","Price",96.5)}${F("yF","Face value",100)}${F("yC","Coupon (% a year)",4.25)}${F("yN","Years to maturity",7)}<div class="field"><label for="yQ">Coupons a year</label><select id="yQ"><option value="2">2</option><option value="1">1</option><option value="4">4</option></select></div></div>
  <div class="result"><small class="mute">Yield to maturity</small><div class="big" id="yY"></div><div class="stats" id="yS"></div><div class="chart" id="yCh" style="min-height:260px"></div></div></div>`,
- ()=>{const calc=()=>{const P=V("yP"),Fv=V("yF"),c=V("yC")/100,n=V("yN"),f=+$("#yQ").value;let lo=-.05,hi=1;for(let i=0;i<100;i++){const m=(lo+hi)/2;bond(Fv,c,m,n,f).P>P?lo=m:hi=m}const y=(lo+hi)/2;
+ ()=>{const calc=()=>{const P=V("yP"),Fv=V("yF"),c=V("yC")/100,n=V("yN"),f=+$("#yQ").value;const y=ytm(P,Fv,c,n,f);
   $("#yY").textContent=nf(y*100,3)+"%";$("#yS").innerHTML=stat("Current yield",nf(c*Fv/P*100,3)+"%")+stat(P<Fv?"Discount":"Premium",nf(Math.abs(Fv-P),2))+stat("Modified duration",nf(bond(Fv,c,y,n,f).mod,2));
   const a=[];for(let i=0;i<=50;i++){const yy=Math.max(.0001,y-.04+i*.0016);a.push([yy*100,bond(Fv,c,yy,n,f).P])}xy($("#yCh"),{series:[{pts:a,color:"var(--acc)"}],points:[{x:y*100,y:P,label:"Price "+nf(P,2)}],xf:v=>nf(v,1)+"%",yf:v=>nf(v,0),xl:"Yield"})};$("#yQ").onchange=calc;bind(["yP","yF","yC","yN"],calc)});
 
 /* 5 Portfolio analyser */
 const ASSETS=[["US equities",7,16],["International equities",7.5,18],["Government bonds",4.6,6.5],["Corporate bonds",5.5,8],["Gold",4,15],["Cash",4,.5]];
 const CORR=[[1,.85,-.1,.35,.05,0],[.85,1,-.05,.4,.15,0],[-.1,-.05,1,.75,.3,.1],[.35,.4,.75,1,.2,.05],[.05,.15,.3,.2,1,0],[0,0,.1,.05,0,1]];
-function pstats(w,mu,sd,C){let m=0,v=0;const n=w.length,mc=[];for(let i=0;i<n;i++){m+=w[i]*mu[i];let s=0;for(let j=0;j<n;j++)s+=C[i][j]*sd[i]*sd[j]*w[j];mc.push(s);v+=w[i]*s}return{m,v:Math.sqrt(v),rc:mc.map((s,i)=>v?w[i]*s/v:0)}}
 tool("portfolio-analyser","Portfolio analyser","Lab","Risk & portfolio","Set weights and see expected return, volatility, Sharpe ratio and where the risk really comes from.",()=>`<div class="tool"><div class="inputs">${ASSETS.map((a,i)=>`<div class="field"><label for="pw${i}">${a[0]} <span id="pl${i}"></span></label><input id="pw${i}" type="range" min="0" max="100" value="${[40,15,25,10,5,5][i]}" style="padding:0"></div>`).join("")}${F("pRf","Risk-free rate (%)",4)}<p class="small mute">Assumptions: long-run return and volatility of ${ASSETS.map(a=>a[0].toLowerCase()+" "+a[1]+"%/"+a[2]+"%").join(", ")}; stated correlations. Edit to your own view.</p></div>
  <div class="result"><div class="stats" id="paS"></div><p id="paW" class="small dn"></p><h3>Share of weight against share of risk</h3><div class="bars" id="paB"></div></div></div>`,
  ()=>bind(ASSETS.map((_,i)=>"pw"+i).concat("pRf"),()=>{const raw=ASSETS.map((_,i)=>V("pw"+i)),tot=raw.reduce((a,b)=>a+b,0)||1,w=raw.map(x=>x/tot);
@@ -671,7 +698,7 @@ tool("efficient-frontier","Two-asset efficient frontier","Lab","Risk & portfolio
  <div class="result"><div class="chart" id="eC" style="min-height:360px"></div><div class="stats" id="eS"></div></div></div>`,
  ()=>bind(["eM1","eS1","eM2","eS2","eR","eF"],()=>{const m1=V("eM1"),s1=V("eS1"),m2=V("eM2"),s2=V("eS2"),r=Math.max(-1,Math.min(1,V("eR"))),rf=V("eF");
   const P=w=>({m:w*m1+(1-w)*m2,s:Math.sqrt(w*w*s1*s1+(1-w)**2*s2*s2+2*w*(1-w)*r*s1*s2)}),pts=[];for(let i=0;i<=100;i++){const p=P(i/100);pts.push([p.s,p.m])}
-  const wmv=Math.min(1,Math.max(0,(s2*s2-r*s1*s2)/(s1*s1+s2*s2-2*r*s1*s2)));let best=0,bw=0;for(let i=0;i<=1000;i++){const p=P(i/1000),sh=(p.m-rf)/p.s;if(sh>best||i===0){best=sh;bw=i/1000}}
+  const wmv=minVarWeight(s1,s2,r);let best=0,bw=0;for(let i=0;i<=1000;i++){const p=P(i/1000),sh=(p.m-rf)/p.s;if(sh>best||i===0){best=sh;bw=i/1000}}
   const mv=P(wmv),tg=P(bw);xy($("#eC"),{x0:0,series:[{pts,color:"var(--acc)",w:2.8},{pts:[[0,rf],[tg.s*1.6,rf+best*tg.s*1.6]],color:"var(--mute)",dash:1}],points:[{x:mv.s,y:mv.m,label:"Minimum risk",color:"var(--ink)"},{x:tg.s,y:tg.m,label:"Best Sharpe",color:"var(--up)"}],xf:v=>nf(v,0)+"%",yf:v=>nf(v,1)+"%",xl:"Volatility"});
   $("#eS").innerHTML=stat("Min-risk weight in A",nf(wmv*100,0)+"%")+stat("Its volatility",nf(mv.s,2)+"%")+stat("Best-Sharpe weight in A",nf(bw*100,0)+"%")+stat("Its Sharpe",nf(best,2))}));
 
@@ -680,12 +707,12 @@ tool("position-sizing","Position size and value at risk","Lab","Risk & portfolio
  <div class="result"><small class="mute">Buy</small><div class="big" id="zN"></div><div class="stats" id="zO"></div><div class="stats" id="zVo"></div><p class="small mute">Parametric VaR assumes normal returns; real markets have fatter tails, so treat it as a floor on bad days, not a ceiling.</p></div></div>`,
  ()=>{const calc=()=>{const A=V("zA"),r=V("zR")/100,E=V("zE"),S=V("zS"),risk=Math.abs(E-S)||1e-9,n=Math.floor(A*r/risk),pv=n*E,z=+$("#zC").value,s=V("zV")/100*Math.sqrt(V("zH")/252);
   $("#zN").textContent=nf(n,0)+" shares";$("#zO").innerHTML=stat("Position value",money(pv,0))+stat("Share of account",nf(pv/A*100,1)+"%")+stat("Loss at stop",money(n*risk,0))+stat("Stop distance",nf(risk/E*100,2)+"%");
-  const es=npdf(z)/(1-ncdf(z))*s*pv;$("#zVo").innerHTML=stat("Value at risk",money(z*s*pv,0))+stat("Expected shortfall",money(es,0))+stat("1σ move",money(s*pv,0))};$("#zC").onchange=calc;bind(["zA","zR","zE","zS","zV","zH"],calc)});
+  const vr=varES(pv,s,z);$("#zVo").innerHTML=stat("Value at risk",money(vr.VaR,0))+stat("Expected shortfall",money(vr.ES,0))+stat("1σ move",money(s*pv,0))};$("#zC").onchange=calc;bind(["zA","zR","zE","zS","zV","zH"],calc)});
 
 /* 9 DCF */
 tool("dcf","Discounted cash flow","Lab","Valuation & growth","Value a company from its free cash flow, then test the assumptions that matter.",()=>`<div class="tool"><div class="inputs">${F("vF","Free cash flow this year ($m)",1000)}${F("vG1","Growth, years 1–5 (%)",10)}${F("vG2","Growth, years 6–10 (%)",5)}${F("vW","WACC (%)",9)}${F("vT","Terminal growth (%)",2.5)}${F("vD","Net debt ($m)",2000)}${F("vS","Shares (m)",500)}</div>
  <div class="result"><small class="mute">Value per share</small><div class="big" id="vO"></div><div class="stats" id="vSt"></div><div class="chart" id="vC" style="min-height:220px"></div><h3 style="margin-top:16px">Per share, by WACC and terminal growth</h3><div class="scroll"><table id="vX"></table></div></div></div>`,
- ()=>{const dcf=(F0,g1,g2,w,g)=>{let f=F0,pv=0;const cf=[];for(let y=1;y<=10;y++){f*=1+(y<=5?g1:g2);const d=f/Math.pow(1+w,y);pv+=d;cf.push([f,d])}const tv=f*(1+g)/(w-g),ptv=tv/Math.pow(1+w,10);return{ev:pv+ptv,pv,ptv,cf}};
+ ()=>{
   bind(["vF","vG1","vG2","vW","vT","vD","vS"],()=>{const F0=V("vF"),g1=V("vG1")/100,g2=V("vG2")/100,w=V("vW")/100,g=V("vT")/100,D=V("vD"),S=V("vS")||1;
    if(w<=g){$("#vO").textContent="WACC must exceed terminal growth";return}const o=dcf(F0,g1,g2,w,g),ps=(o.ev-D)/S;
    $("#vO").textContent="$"+nf(ps,2);$("#vSt").innerHTML=stat("Enterprise value",money(o.ev,0)+"m")+stat("Equity value",money(o.ev-D,0)+"m")+stat("Terminal share of EV",nf(o.ptv/o.ev*100,0)+"%")+stat("Implied EV/FCF",nf(o.ev/F0,1)+"×");
