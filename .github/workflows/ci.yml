@@ -21,5 +21,7 @@ jobs:
         run: |
           node --check data.js
           for f in src/*.js; do node --check "$f"; done
-      - name: Unit and data tests
+      - name: JavaScript tests (quant library and data integrity)
         run: node --test tests/*.test.js
+      - name: Python tests (reference library, cross-checked against JavaScript)
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v
