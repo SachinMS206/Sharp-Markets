@@ -2,9 +2,9 @@
    - Crypto: Coinbase public WebSocket (tick by tick), plus CoinGecko every 60 s.
    - Indices, yields, FX, commodities, heatmaps, news, calendar: TradingView's free embeddable widgets.
    Where a feed cannot load (blocked network, preview frames), the page keeps the dated record from data.js. */
-const TV_SYM={spx:"FOREXCOM:SPXUSD",ccmp:"NASDAQ:IXIC",indu:"FOREXCOM:DJI",ndx:"FOREXCOM:NSXUSD",sox:"NASDAQ:SOX",vix:"TVC:VIX",sensex:"BSE:SENSEX",nifty:"NSE:NIFTY",
- us2y:"TVC:US02Y",us10y:"TVC:US10Y",us30y:"TVC:US30Y",dxy:"TVC:DXY",eurusd:"FX:EURUSD",usdjpy:"FX:USDJPY",usdinr:"FX_IDC:USDINR",gold:"OANDA:XAUUSD",silver:"OANDA:XAGUSD",
- brent:"TVC:UKOIL",wti:"TVC:USOIL",btc:"BITSTAMP:BTCUSD",eth:"BITSTAMP:ETHUSD",sol:"BINANCE:SOLUSDT",xrp:"BITSTAMP:XRPUSD",bnb:"BINANCE:BNBUSDT"};
+const TV_SYM={spx:"FOREXCOM:SPXUSD",indu:"FOREXCOM:DJI",ndx:"FOREXCOM:NSXUSD",vix:"CAPITALCOM:VIX",sensex:"BSE:SENSEX",
+ us2y:"FRED:DGS2",us10y:"FRED:DGS10",us30y:"FRED:DGS30",dxy:"CAPITALCOM:DXY",eurusd:"FX:EURUSD",usdjpy:"FX:USDJPY",usdinr:"FX_IDC:USDINR",gold:"OANDA:XAUUSD",silver:"OANDA:XAGUSD",copper:"CAPITALCOM:COPPER",
+ brent:"TVC:UKOIL",wti:"TVC:USOIL",btc:"BITSTAMP:BTCUSD",eth:"BITSTAMP:ETHUSD",sol:"BINANCE:SOLUSDT",xrp:"BITSTAMP:XRPUSD",bnb:"BINANCE:BNBUSDT"}; /* every symbol checked to load in TradingView's free widgets; yields are FRED daily series */
 const LIVE={on:false,src:"",t:null,hist:{}};
 const tvTheme=()=>{const t=document.documentElement.dataset.theme;return t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")};
 
@@ -86,10 +86,10 @@ route("home",{title:SITE.name,html:()=>{const N=NOTES[0];return `
   tv($("#fpTV"),"advanced-chart",{autosize:true,symbol:TV_SYM.spx,interval:"5",timezone:"America/New_York",style:"3",hide_top_toolbar:false,hide_legend:false,allow_symbol_change:true,save_image:false,calendar:false,support_host:"https://www.tradingview.com"},
    {html:()=>`<div class="chart" id="fpFb" style="height:100%"></div>`,init:()=>chart($("#fpFb"),{x:PATHS.spx.x,series:[{data:SERIES.spx,color:"var(--ink)"}],hatch:"fp",marks:PATHS.spx.anch.map(a=>a[0]),yf:v=>nf(v,0)})});
   tv($("#fpOV"),"market-overview",{dateRange:"1D",showChart:true,showSymbolLogo:true,showFloatingTooltip:true,tabs:[
-   {title:"Indices",symbols:[["spx","S&P 500"],["ccmp","Nasdaq"],["indu","Dow"],["vix","VIX"],["sensex","Sensex"],["nifty","Nifty 50"]].map(s=>({s:TV_SYM[s[0]],d:s[1]})).concat([{s:"FOREXCOM:UKXGBP",d:"FTSE 100"},{s:"INDEX:DEU40",d:"DAX"},{s:"INDEX:NKY",d:"Nikkei 225"}])},
-   {title:"Rates",symbols:[["us2y","US 2Y"],["us10y","US 10Y"],["us30y","US 30Y"]].map(s=>({s:TV_SYM[s[0]],d:s[1]})).concat([{s:"TVC:GB10Y",d:"UK 10Y"},{s:"TVC:DE10Y",d:"Germany 10Y"},{s:"TVC:JP10Y",d:"Japan 10Y"}])},
+   {title:"Indices",symbols:[["spx","S&P 500"],["ndx","Nasdaq 100"],["indu","Dow"],["vix","VIX"],["sensex","Sensex"]].map(s=>({s:TV_SYM[s[0]],d:s[1]})).concat([{s:"CAPITALCOM:UK100",d:"FTSE 100"},{s:"INDEX:DEU40",d:"DAX"},{s:"INDEX:NKY",d:"Nikkei 225"}])},
+   {title:"US yields (daily)",symbols:[["us2y","US 2Y"],["us10y","US 10Y"],["us30y","US 30Y"]].map(s=>({s:TV_SYM[s[0]],d:s[1]}))},
    {title:"FX",symbols:[["dxy","Dollar index"],["eurusd","EUR/USD"],["usdjpy","USD/JPY"],["usdinr","USD/INR"]].map(s=>({s:TV_SYM[s[0]],d:s[1]})).concat([{s:"FX:GBPUSD",d:"GBP/USD"},{s:"FX:USDCHF",d:"USD/CHF"}])},
-   {title:"Commodities",symbols:[["gold","Gold"],["silver","Silver"],["brent","Brent"],["wti","WTI"]].map(s=>({s:TV_SYM[s[0]],d:s[1]})).concat([{s:"TVC:NATURALGAS",d:"Natural gas"},{s:"COMEX:HG1!",d:"Copper"}])},
+   {title:"Commodities",symbols:[["gold","Gold"],["silver","Silver"],["brent","Brent"],["wti","WTI"]].map(s=>({s:TV_SYM[s[0]],d:s[1]})).concat([{s:"CAPITALCOM:NATURALGAS",d:"Natural gas"},{s:TV_SYM.copper,d:"Copper"}])},
    {title:"Crypto",symbols:["btc","eth","sol","xrp","bnb"].map(k=>({s:TV_SYM[k],d:instById(k).name.replace(/ \(.+\)/,"")}))}]},
    {html:()=>overviewTable(INST),init:()=>{}});
   tv($("#fpHM"),"stock-heatmap",{dataSource:"SPX500",grouping:"sector",blockSize:"market_cap_basic",blockColor:"change",exchanges:[],hasTopBar:false,isDataSetEnabled:false,isZoomEnabled:true,hasSymbolTooltip:true,isMonoSize:false},
@@ -118,5 +118,5 @@ const TV_EXTRA={
 /* Header: live pill, and TradingView's streaming tape over ours when it loads */
 function liveHeader(){const m=$(".mast");if(m&&!$("#livePill"))$(".logo",m).insertAdjacentHTML("afterend",'<span id="livePill" class="pill"></span>');pill();
  const tape=$(".tape");if(tape){const box=document.createElement("div");box.style.cssText="height:0;overflow:hidden";tape.after(box);
-  tv(box,"ticker-tape",{symbols:["spx","ccmp","indu","vix","us10y","dxy","eurusd","usdjpy","gold","brent","btc","eth"].map(k=>({proName:TV_SYM[k],title:instById(k).name.replace(/ \(.+\)/,"")})),showSymbolLogo:false,displayMode:"adaptive"},{html:()=>""});
+  tv(box,"ticker-tape",{symbols:[["spx","S&P 500"],["ndx","Nasdaq 100"],["indu","Dow"],["vix","VIX"],["dxy","Dollar index"],["eurusd","EUR/USD"],["usdjpy","USD/JPY"],["gold","Gold"],["brent","Brent"],["btc","Bitcoin"],["eth","Ether"]].map(([k,t])=>({proName:TV_SYM[k],title:t})),showSymbolLogo:false,displayMode:"adaptive"},{html:()=>""});
   new MutationObserver((_,o)=>{if(box.querySelector("iframe")){box.style.height="46px";tape.style.display="none";o.disconnect()}}).observe(box,{childList:true,subtree:true})}}
