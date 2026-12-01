@@ -95,7 +95,7 @@ class BuildName(unittest.TestCase):
             px *= math.exp(random.gauss(0, .025))
             prices.append({"date": (d0 + __import__("datetime").timedelta(days=i)).isoformat(),
                            "close": px, "adj": px, "split": 1.0})
-        fund = [{"filed": "2023-06-01", "end": "2023-03-31", "liabilities": 60e9, "shares": 1e9, "form": "10-Q"}]
+        fund = [{"filed": "2023-06-01", "end": "2023-03-31", "liabilities": 60e9, "shares": 1e9, "form": "10-Q"}, {"filed": "2025-03-01", "end": "2024-12-31", "liabilities": 60e9, "shares": 1e9, "form": "10-Q"}]
         r = credit.build_name(prices, fund, [("2024-01-01", 4.0)])
         self.assertTrue(0 < r["cds5_bp"] < 5000)
         self.assertAlmostEqual(r["eq_vol"], .025 * math.sqrt(252), delta=.06)
@@ -140,3 +140,19 @@ class CreditMacro(unittest.TestCase):
         self.assertIsNone(e[1]["prob"])
         r = self.cm.build({}, e)
         self.assertEqual(r["ebp"]["ebp"], 0.05)
+
+
+class DerivedLiabilities(unittest.TestCase):
+    def test_missing_liabilities_tag_is_derived_from_balance_sheet(self):
+        doc = {"facts": {"us-gaap": {
+            "Liabilities": {"units": {"USD": [fact(50e9, "2016-12-31", "2017-02-18", "10-K")]}},
+            "LiabilitiesAndStockholdersEquity": {"units": {"USD": [fact(60e9, "2016-12-31", "2017-02-18", "10-K"),
+                                                                   fact(90e9, "2026-09-30", "2026-10-29")]}},
+            "StockholdersEquity": {"units": {"USD": [fact(10e9, "2016-12-31", "2017-02-18", "10-K"),
+                                                     fact(30e9, "2026-09-30", "2026-10-29")]}}},
+            "dei": {"EntityCommonStockSharesOutstanding": {"units": {"shares": [fact(1e9, "2026-10-20", "2026-10-29"),
+                                                                              fact(1e9, "2017-01-31", "2017-02-18", "10-K")]}}}}}
+        f = credit.parse_fundamentals(doc)
+        self.assertEqual([x["filed"] for x in f], ["2017-02-18", "2026-10-29"])
+        self.assertEqual(f[-1]["liabilities"], 60e9)
+        self.assertEqual(f[0]["liabilities"], 50e9)   # reported tag kept where present

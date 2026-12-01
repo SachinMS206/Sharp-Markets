@@ -33,11 +33,11 @@ UNIVERSE = [  # ticker, name, sector
     ("F", "Ford Motor", "Autos"), ("GM", "General Motors", "Autos"),
     ("T", "AT&T", "Telecoms"), ("VZ", "Verizon", "Telecoms"), ("LUMN", "Lumen Technologies", "Telecoms"),
     ("CHTR", "Charter Communications", "Cable & media"), ("CMCSA", "Comcast", "Cable & media"),
-    ("WBD", "Warner Bros. Discovery", "Cable & media"), ("NFLX", "Netflix", "Cable & media"),
+    ("NFLX", "Netflix", "Cable & media"),
     ("ORCL", "Oracle", "Technology"), ("INTC", "Intel", "Technology"), ("IBM", "IBM", "Technology"),
     ("AAPL", "Apple", "Technology"),
     ("BA", "Boeing", "Aerospace"), ("AAL", "American Airlines", "Airlines"), ("UAL", "United Airlines", "Airlines"),
-    ("DAL", "Delta Air Lines", "Airlines"), ("CCL", "Carnival", "Leisure"), ("NCLH", "Norwegian Cruise Line", "Leisure"),
+    ("DAL", "Delta Air Lines", "Airlines"), ("CCL", "Carnival", "Leisure"), ("CZR", "Caesars Entertainment", "Leisure"), ("NCLH", "Norwegian Cruise Line", "Leisure"),
     ("CVS", "CVS Health", "Healthcare"), ("PFE", "Pfizer", "Healthcare"),
     ("MO", "Altria", "Consumer"), ("KHC", "Kraft Heinz", "Consumer"), ("M", "Macy's", "Retail"),
     ("KSS", "Kohl's", "Retail"), ("OXY", "Occidental Petroleum", "Energy"), ("DVN", "Devon Energy", "Energy"),
@@ -46,6 +46,8 @@ UNIVERSE = [  # ticker, name, sector
 TENORS = (1, 3, 5, 7, 10)
 HIST_DAYS = 400          # price history fetched (vol window + a year of spreads)
 VOL_WINDOW = 252
+MAX_FILING_AGE = 200     # days; quarterly filers file every ~90
+CAPTIVE = {"F", "GM"}  # liabilities include a captive finance arm's debt
 SEC_UA = os.environ.get("SEC_UA") or "SharpMarkets research SachinMS206@users.noreply.github.com"
 
 
@@ -136,11 +138,16 @@ def parse_fundamentals(doc: dict) -> list[dict]:
         return best
 
     liab = by_filing(_facts(doc, "us-gaap", "Liabilities", "USD"))
-    if not liab:
-        tot = by_filing(_facts(doc, "us-gaap", "LiabilitiesAndStockholdersEquity", "USD"))
-        eq = by_filing(_facts(doc, "us-gaap", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest", "USD")
-                       or _facts(doc, "us-gaap", "StockholdersEquity", "USD"))
-        liab = {k: {**tot[k], "val": tot[k]["val"] - eq[k]["val"]} for k in tot if k in eq}
+    # many filers stop tagging total Liabilities; derive it for every filing where it is missing
+    tot = by_filing(_facts(doc, "us-gaap", "LiabilitiesAndStockholdersEquity", "USD"))
+    eq = by_filing(_facts(doc, "us-gaap", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest", "USD"))
+    eq2 = by_filing(_facts(doc, "us-gaap", "StockholdersEquity", "USD"))
+    for k, t in tot.items():
+        if k in liab and liab[k]["end"] >= t["end"]:
+            continue
+        e = eq.get(k) if k in eq and eq[k]["end"] == t["end"] else eq2.get(k)
+        if e and e["end"] == t["end"]:
+            liab[k] = {**t, "val": t["val"] - e["val"]}
     shares = by_filing(_facts(doc, "dei", "EntityCommonStockSharesOutstanding", "shares")
                        or _facts(doc, "us-gaap", "CommonStockSharesOutstanding", "shares"))
     out = []
@@ -207,6 +214,9 @@ def build_name(prices: list[dict], fund: list[dict], us5y, days: int = 260) -> d
     on = prices[-1]["date"]
     vol = realised_vol([p["adj"] for p in prices])
     D, filing = debt_per_share(fund, prices, on)
+    age = (date.fromisoformat(on) - date.fromisoformat(filing["filed"])).days
+    if age > MAX_FILING_AGE:
+        raise ValueError(f"latest usable filing is {age} days old ({filing['filed']})")
     f = cg.Firm(prices[-1]["close"], vol, D, rate_on(us5y, on))
     snap = cg.summary(f)
 
@@ -218,7 +228,7 @@ def build_name(prices: list[dict], fund: list[dict], us5y, days: int = 260) -> d
     sd = math.sqrt(sum((v - mu) ** 2 for v in vals) / max(1, len(vals) - 1))
     return {
         "date": on, "price": prices[-1]["close"], "eq_vol": round(vol, 4), "debt_ps": round(D, 2),
-        "filing": {"form": filing["form"], "period_end": filing["end"], "filed": filing["filed"],
+        "filing_age_days": age, "filing": {"form": filing["form"], "period_end": filing["end"], "filed": filing["filed"],
                    "liabilities_bn": round(filing["liabilities"] / 1e9, 1)},
         **snap,
         "chg_1d": chg(1), "chg_1w": chg(5), "chg_1m": chg(21),
@@ -251,7 +261,7 @@ def main(argv=None) -> int:
             cik = ciks[tk]
             prices = tiingo_prices(tk, start, token)
             fund = parse_fundamentals(companyfacts(cik))
-            names[tk] = {"name": nm, "sector": sector, "cik": cik, **build_name(prices, fund, us5y)}
+            names[tk] = {"name": nm, "sector": sector, "cik": cik, "captive": tk in CAPTIVE, **build_name(prices, fund, us5y)}
             status[tk] = "ok"
             print(f"ok   {tk:5} 5y {names[tk]['cds5_bp']:8.1f} bp  vol {names[tk]['eq_vol']:.2f}  "
                   f"D/S {names[tk]['debt_ps']:.1f}/{names[tk]['price']:.1f}  filing {names[tk]['filing']['filed']}")
