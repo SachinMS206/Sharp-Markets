@@ -160,7 +160,8 @@ route("research",{title:"Research",html:()=>head({t:"Research",d:"What happened,
   {t:"Recession watch",href:"recession-watch",links:[["Treasury curve","rw-curve"],["Sahm rule","rw-sahm"],["Jobless claims","rw-claims"],["Credit and conditions","rw-credit"]]},
   {t:"Market history",href:"market-history",links:[["Every bear market","mh-over"],["Every episode","mh-tl"]]},
   {t:"Backtests",href:"backtests",links:[["The verdict","bt-verdict"],["Each strategy","bt-strats"],["Method","bt-method"]]},
-  {t:"Event study",href:"events",links:[["How big","ev-size"],["Which way","ev-sign"],["Largest reactions","ev-largest"]]}])}});
+  {t:"Event study",href:"events",links:[["How big","ev-size"],["Which way","ev-sign"],["Largest reactions","ev-largest"]]},
+  {t:"Working paper",href:"paper",links:[["Summary","p-sum"],["Results","p-res"],["Is it robust?","p-rob"],["What it means for trading","p-trade"]]}])}});
 
 route("daily-note",{title:"Daily note",top:"research",secs:["dn-archive"],html:()=>head({t:"Stocks end a bruising November higher",hub:["Research","research"]})+`<div class="band"><div class="wrap"><article class="note-body">
  <div class="dateline">Daily note · ${ASOF} · 5 minute read</div>

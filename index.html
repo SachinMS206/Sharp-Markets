@@ -232,6 +232,14 @@ table.board .chg{display:inline-block;min-width:64px;text-align:right;padding:2p
 @media(max-width:560px){.stats{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.stats b{white-space:normal;font-size:17px}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .deep #pre{display:none}#pre .pre-top{height:97px;border-bottom:1px solid var(--line);display:flex;align-items:center;font:600 19px var(--ser)}
+
+/* working paper */
+.paper{max-width:760px;margin:0 auto;padding:10px 20px 50px;font:17px/1.65 var(--ser)}
+.paper h1{font:600 clamp(30px,4.6vw,44px)/1.12 var(--ser);margin:6px 0 8px}.paper h2{font:600 22px var(--ser);margin:30px 0 8px}
+.paper .kicker{font:500 13px var(--sans);color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:20px 0 0}.paper .byline{font:500 15px var(--sans);margin:0 0 18px}
+.paper p,.paper li{margin:0 0 12px}.paper ul{padding-left:20px}.paper .cap{font:13px/1.5 var(--sans);color:var(--mute)}
+.paper .ptab{font:14px var(--sans);margin:14px 0 6px}.paper .pfoot{font:12px/1.5 var(--sans);color:var(--mute);border-top:1px solid var(--line);margin-top:30px;padding-top:10px}
+@media print{.paper{max-width:none;padding:0;font-size:10.5pt;line-height:1.5}.paper h1{font-size:20pt}.paper h2{font-size:13pt;margin-top:14pt;break-after:avoid}.paper .chart,.paper table{break-inside:avoid}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -239,5 +247,5 @@ table.board .chg{display:inline-block;min-width:64px;text-align:right;padding:2p
 <div id="pre"><div class="pre-top"><div class="wrap"><b>Sharp Markets</b></div></div><div class="band fp"><div class="wrap"><div class="fp-top"><div><h1>Every market, explained as it moves.</h1><p class="lede">Live prices, real hedge-fund signals and plain-English research, all in one place.</p></div></div></div></div></div>
 <noscript><p style="padding:20px">Sharp Markets needs JavaScript to draw its charts and tools.</p></noscript>
 <script defer src="contact.js"></script><script defer src="data.js"></script><script defer src="history.js"></script><script defer src="research.js"></script>
-<script defer src="app.js?v=233ef4d657"></script>
+<script defer src="app.js?v=f8ea3de66c"></script>
 </body></html>
