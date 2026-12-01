@@ -64,8 +64,14 @@ def _get_json(url: str, headers: dict | None = None, retries: int = 3):
                     raw = gzip.decompress(raw)
                 return json.loads(raw.decode("utf-8"))
         except urllib.error.HTTPError as e:
-            body = e.read()[:160]
-            last = f"HTTP {e.code}: {body!r}"
+            body = e.read()
+            try:
+                body = gzip.decompress(body)
+            except OSError:
+                pass
+            import re as _re
+            txt = _re.sub(r"<[^>]+>", " ", body.decode("utf-8", "replace"))
+            last = f"HTTP {e.code}: {' '.join(txt.split())[:300]}"
             if e.code in (401, 404):
                 break
         except Exception as e:
