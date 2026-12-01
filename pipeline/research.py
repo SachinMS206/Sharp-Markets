@@ -14,7 +14,7 @@ import traceback
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import backtest, book, credit_macro, curve, events, ledger, stockbond
+from . import backtest, book, credit_macro, curve, events, ledger, markets_extra, stockbond
 from .sources import _get, fetch_fred
 
 LONG = {"us5y": ("DGS5", "1990-01-01"), "us30y": ("DGS30", "1990-01-01"), "dff": ("DFF", "1990-01-01"),
@@ -51,6 +51,26 @@ def main(argv=None) -> int:
         print(f"ok   ebp {len(ebp)} months from {ebp[0]['date']}")
     except Exception as e:
         print(f"FAIL ebp {e}", file=sys.stderr)
+    tp_data, vix_data, auction_rows = {}, {}, []
+    for k, sid in markets_extra.tp_ids().items():
+        try:
+            tp_data[k] = fetch_fred(sid, date(1990, 1, 1))
+        except Exception as e:
+            print(f"FAIL tp {sid} {e}", file=sys.stderr)
+    for k, url in markets_extra.VIX_URLS.items():
+        try:
+            vix_data[k] = markets_extra.parse_cboe(_get(url))
+            print(f"ok   {k} {len(vix_data[k])} obs to {vix_data[k][-1][0]}")
+        except Exception as e:
+            print(f"FAIL {k} {e}", file=sys.stderr)
+    for t in ("Note", "Bond"):
+        try:
+            rows = json.loads(_get(markets_extra.AUCTION_URL.format(t=t)))
+            rows = rows if isinstance(rows, list) else rows.get("securityList", rows.get("data", []))
+            auction_rows += rows
+            print(f"ok   auctions {t}: {len(rows)} rows; fields {sorted(rows[0])[:60] if rows else []}")
+        except Exception as e:
+            print(f"FAIL auctions {t} {e}", file=sys.stderr)
     doc = {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "status": {}}
     jobs = {
         "curve": lambda: curve.build(hist),
@@ -60,6 +80,9 @@ def main(argv=None) -> int:
         "book": lambda: book.build(out / "ledger" / "ideas.json", hist),
         "stockbond": lambda: stockbond.build(long["ndq"], long["y10"]),
         "credit_macro": lambda: credit_macro.build(credit_data, ebp),
+        "term_premium": lambda: markets_extra.term_premium(tp_data),
+        "vix_curve": lambda: markets_extra.vix_curve(vix_data),
+        "auctions": lambda: markets_extra.auctions(auction_rows),
     }
     for name, job in jobs.items():
         try:
