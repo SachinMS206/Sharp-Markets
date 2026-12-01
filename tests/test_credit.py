@@ -95,7 +95,7 @@ class BuildName(unittest.TestCase):
             px *= math.exp(random.gauss(0, .025))
             prices.append({"date": (d0 + __import__("datetime").timedelta(days=i)).isoformat(),
                            "close": px, "adj": px, "split": 1.0})
-        fund = [{"filed": "2023-06-01", "end": "2023-03-31", "liabilities": 60e9, "shares": 1e9, "form": "10-Q"}, {"filed": "2025-03-01", "end": "2024-12-31", "liabilities": 60e9, "shares": 1e9, "form": "10-Q"}]
+        fund = [{"filed": "2023-06-01", "end": "2023-03-31", "liabilities": 60e9, "shares": 1e9, "form": "10-Q"}, {"filed": "2027-09-01", "end": "2027-06-30", "liabilities": 60e9, "shares": 1e9, "form": "10-Q"}]
         r = credit.build_name(prices, fund, [("2024-01-01", 4.0)])
         self.assertTrue(0 < r["cds5_bp"] < 5000)
         self.assertAlmostEqual(r["eq_vol"], .025 * math.sqrt(252), delta=.06)
