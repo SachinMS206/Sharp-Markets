@@ -756,8 +756,11 @@ function board(ids){return `<table class="board"><tbody>${ids.map(id=>{const i=i
 /* ===== The front page ===== */
 route("home",{title:SITE.name,html:()=>{const N=NOTES[0];return `
  <div class="band fp"><div class="wrap">
-  <div class="fp-top"><div><h1>${esc(SITE.tagline)}</h1><p class="lede">Live prices, real hedge-fund signals and plain-English research, all in one place.</p></div>
-  <div class="fp-meta"><span id="livePill2" class="small mute">${esc(ASOF)}</span><a class="btn pri" href="#live-markets">Live Markets</a></div></div>
+  <div class="fp-hero"><div><h1>${esc(SITE.tagline)}</h1><p class="lede">Live prices, real hedge-fund signals and plain-English research, all in one place.</p>
+   <p class="small mute" style="margin:14px 0 0">New here? The video shows where everything is in about a minute.</p>
+   <div class="fp-meta" style="margin-top:16px"><a class="btn pri" href="#live-markets">Live Markets</a><a class="btn" href="#morning-call">Morning call</a><a class="btn" href="#ideas">Trade ideas</a></div><p id="livePill2" class="small mute" style="margin-top:12px">${esc(ASOF)}</p></div>
+   <figure class="tour"><video id="tourV" src="media/tour.mp4" poster="media/tour-poster.jpg" muted loop playsinline preload="metadata" controls aria-label="A quick video tour of Sharp Markets: the home page, morning call, trade ideas, an execution ticket, book risk, the curve lab, backtests, research, the data pipeline and the tools"></video>
+   <figcaption class="small mute">A quick tour of the site (78 seconds, no sound).</figcaption></figure></div>
   ${typeof MORNING!=="undefined"&&MORNING?`<a class="mcbar" href="#morning-call"><span class="tag">Morning call · ${esc(MORNING.date.split(" ").slice(0,3).join(" "))}</span> <b>${esc(MORNING.headline)}</b> <span aria-hidden="true">→</span></a>`:""}<div class="fp-grid">
    <article class="fp-lead"><span class="tag">Daily note · ${esc(N.date)}</span><h2><a href="#daily-note" style="text-decoration:none">${esc(N.title)}</a></h2>
     ${N.points.map(p=>`<h3>${esc(p[0])}</h3><p class="mute">${esc(p[1])}</p>`).join("")}<p><a href="#daily-note">Read the note →</a></p></article>
@@ -776,7 +779,7 @@ route("home",{title:SITE.name,html:()=>{const N=NOTES[0];return `
    <div class="bars">${FED.odds.map(r=>`<div class="row"><span>${esc(r[0])}</span><span class="trk"><i style="width:${r[1]}%;background:var(--acc)"></i></span><span style="text-align:right">${r[1]}%</span></div>`).join("")}</div><div id="fpCD" class="stats"></div></div></div></div>
  <div class="band" style="padding-top:0"><div class="wrap"><div class="fp-h"><h2 style="margin:0">Which markets are open</h2><a class="small" href="#world">World</a></div><div id="fpW"></div></div></div>
  <div class="band" style="background:var(--soft)"><div class="wrap"><h2>Six desks</h2><div class="hubs">${HUBS.map((h,i)=>`<a href="#${h[1]}"><span class="num">${i+1}</span><h3>${h[0]}</h3><p class="mute" style="margin:0">${h[2]}</p><p class="small mute" style="margin:6px 0 0">${h[3]}</p></a>`).join("")}</div></div></div>`},
- init(){
+ init(){{const v=$("#tourV");if(v&&matchMedia("(min-width:760px)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches)v.play().catch(()=>{})}
   ["predictions","positioning","leverage","options"].forEach(k=>fillTile(SIGNALS.find(s=>s.id===k)));
   tv($("#fpTV"),"advanced-chart",{autosize:true,symbol:TV_SYM.spx,interval:"5",timezone:"America/New_York",style:"3",hide_top_toolbar:false,hide_legend:false,allow_symbol_change:true,save_image:false,calendar:false,support_host:"https://www.tradingview.com"},
    {html:()=>`<div class="chart" id="fpFb" style="height:100%"></div>`,init:()=>chart($("#fpFb"),{x:PATHS.spx.x,series:[{data:SERIES.spx,color:"var(--ink)"}],hatch:"fp",marks:PATHS.spx.anch.map(a=>a[0]),yf:v=>nf(v,0)})});
