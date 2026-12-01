@@ -288,6 +288,26 @@ const RW_TEXT = {
  credit:"US high-yield spreads were 3.77 points over Treasuries on 26 November, the widest since May 2025, with CCC-rated spreads at 14.17%; investment-grade spreads were 0.99 points, still tight. Stress is building at the bottom of the credit ladder first, which is where it showed up before past downturns. With real yields near 2.8% and the dollar at a 22-month high, conditions have also tightened through rates and currency.", creditSrc:"hy2"};
 
 /* CENTRAL_BANKS fields: nd = next decision (ISO date), dir = what the latest meeting did (hike / hold / cut), region. */
+
+/* ===== Morning call: a 60-second read before the European open, rewritten each weekday morning.
+   bullets: 4–6 one-sentence points; today: [time, event, note]; levels: [market, level, why it matters];
+   focus: {id: one of IDEAS, text}; sources: SOURCES keys. ===== */
+const MORNING = {
+ date:"Tuesday 1 December 2026", asof:"prepared 02:45 London, before the Asian close",
+ headline:"A rebound into month-end, with the Fed hike still to come",
+ bullets:[
+  "US stocks finished November with a bounce: the S&P 500 rose 0.65% to 7,344.73 and the Nasdaq 1.45% on Monday, but both fell over the month (−3.1% and −3.8%).",
+  "Futures still give a quarter-point Fed hike on 9 December roughly 85–89% odds; the 10-year sits at 4.94%, back where November started.",
+  "The dollar index is at 104.0, a 22-month high; gold is near $3,635 and Brent at $90.60 after its first monthly fall since June.",
+  "Bitcoin is near $59,400 after its worst month of 2026.",
+  "The week's tests are Thursday's jobless claims, Friday's November payrolls and the Reserve Bank of India's decision on Friday."],
+ today:[["Thu 3 Dec, 08:30 ET","US initial jobless claims","about 195k expected"],["Fri 4 Dec, 08:30 ET","US jobs report, November","+90k and 4.1% expected"],["Fri 4 Dec, 10:00 IST","Reserve Bank of India decision","repo rate 5.50%"],["Wed 9 Dec, 14:00 ET","FOMC decision","hike priced"]],
+ levels:[["S&P 500","7,344.73","November −3.1%; more than 10% off its record at the low"],["US 10-year","4.94%","4.93–5.12% range in November"],["Brent","$90.60","My short entry; stop $97"],["EUR/GBP","0.8385","My short entry; stop 0.8460"],["Dollar index","104.0","22-month high"]],
+ focus:{id:"oil",text:"Brent is the book's biggest single risk on the book-risk page, so it is the position to watch into a week of US data: the pitch is wrong above $97."},
+ method:"Compiled from the site's recorded closes and calendar for a 60-second read; rewritten automatically each weekday morning.",
+ sources:["cnbc","fed","oil","pillows"]
+};
+
 /* ===== World economy table: [economy, policy rate, inflation, unemployment] ===== */
 const WORLD_ECON = [["United States","3.75–4.00%","Core PCE 3.3% (Oct)","4.1% (Oct)"],["United Kingdom","4.00%","CPI 3.6% (Oct)","—"],["Euro area","2.50%","HICP 3.8% (Sep)","—"],["Japan","1.25%","Underlying at 2% target","—"],["India","5.50% (repo)","RBI sees FY27 CPI at 5.2%","—"],["Australia","4.85%","—","—"],["Canada","2.50%","—","About 6.5%"],["New Zealand","2.75%","Seen at 4.4% in Q4","—"],["Norway","4.50%","Above target","—"],["Sweden","2.00%","—","—"],["Switzerland","0.00%","1.5% (Oct)","—"]];
 const WORLD_ECON_SRC = ["bls","boe","kpmg","mitrade","reuterscb","boc","rbnz","paisa"];

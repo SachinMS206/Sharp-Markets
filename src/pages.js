@@ -153,7 +153,7 @@ route("research",{title:"Research",html:()=>head({t:"Research",d:"What happened,
  init(){hubMap($("#hm"),"research",{t:"Research",href:"daily-note",d:"Six desks: the note, the library, the chart, central banks, recession watch and history."},[
   {t:"Daily note",href:"daily-note",links:[["Latest note","daily-note"],["Every note","dn-archive"]]},
   {t:"Deep dives",href:"deep-dives",links:DEEP.map(d=>[d.t,"dd-"+d.id])},
-  {t:"Trade ideas",href:"ideas",links:[["Track record","iv-record"],...IDEAS.map(x=>[x.title,"idea-"+x.id])]},
+  {t:"Trade ideas",href:"ideas",links:[["Track record","iv-record"],["Book risk","book-risk"],...IDEAS.map(x=>[x.title,"idea-"+x.id])]},
   {t:"Research Library",href:"library",links:[["Equities","lib-equities"],["Rates","lib-rates"],["FX","lib-fx"],["Macro","lib-macro"],["Credit","lib-credit"]]},
   {t:"Chart of the day",href:"chart-of-the-day",links:[["Today's chart","chart-of-the-day"],["Every chart","cotd-every"]]},
   {t:"Central banks",href:"central-banks",links:[["Policy rates now","cb-now"],["Every rate","cb-rates"],["Every central bank","cb-world"]]},
@@ -161,6 +161,8 @@ route("research",{title:"Research",html:()=>head({t:"Research",d:"What happened,
   {t:"Market history",href:"market-history",links:[["Every bear market","mh-over"],["Every episode","mh-tl"]]},
   {t:"Backtests",href:"backtests",links:[["The verdict","bt-verdict"],["Each strategy","bt-strats"],["Method","bt-method"]]},
   {t:"Event study",href:"events",links:[["How big","ev-size"],["Which way","ev-sign"],["Largest reactions","ev-largest"]]},
+  {t:"Morning call",href:"morning-call",links:[["Today's call","morning-call"]]},
+  {t:"Stock–bond correlation",href:"stock-bond",links:[["Now","sb-now"],["Since 1990","sb-hist"],["Regimes","sb-reg"]]},
   {t:"Working paper",href:"paper",links:[["Summary","p-sum"],["Results","p-res"],["Is it robust?","p-rob"],["What it means for trading","p-trade"]]}])}});
 
 route("daily-note",{title:"Daily note",top:"research",secs:["dn-archive"],html:()=>head({t:"Stocks end a bruising November higher",hub:["Research","research"]})+`<div class="band"><div class="wrap"><article class="note-body">

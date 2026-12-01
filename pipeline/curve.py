@@ -87,4 +87,50 @@ def build(series: dict, window: int = 252) -> dict:
         "betas": [[d, round(b[0], 4), round(b[1], 4), round(b[2], 4)] for d, b in zip(dates, betas)],
         "pca": P, "pca_window": len(ch), "today_change_bp": today,
         "s5s30": {"actual_bp": slope_act, "fitted_bp": slope_fit, "resid_bp": slope_act - slope_fit},
+        "repo": last_y[1], "carry": carry_roll(last_b, last_y[1]), "forwards": forwards(last_b),
     }
+
+
+# ---------- Carry, roll-down and forwards (from the fitted curve) ----------
+
+CARRY_TENORS = [1, 2, 3, 5, 7, 10, 20, 30]
+
+
+def mod_duration(y_pct: float, T: float) -> float:
+    """Modified duration of a par bond paying semi-annual coupons at yield y (per cent)."""
+    y = y_pct / 100
+    return T if y == 0 else (1 - (1 + y / 2) ** (-2 * T)) / y
+
+
+def carry_roll(beta, repo_pct: float, horizon: float = 0.25) -> list[dict]:
+    """Expected 3-month return of holding each maturity, in basis points of yield, if the curve does not move.
+    carry: coupon income minus funding at the 3-month bill rate, converted to yield terms by duration.
+    roll:  the bond ages by three months and is revalued at the shorter point on the same curve."""
+    out = []
+    for T in CARRY_TENORS:
+        y, y_roll = ns_yield(beta, T), ns_yield(beta, max(T - horizon, 1 / 12))
+        d = mod_duration(y, T)
+        carry = (y - repo_pct) * horizon * 100 / d
+        roll = (y - y_roll) * 100
+        out.append({"tenor": T, "yield": y, "duration": d, "carry_bp": carry, "roll_bp": roll,
+                    "total_bp": carry + roll, "total_pct": (carry + roll) * d / 100})
+    return out
+
+
+def forward(beta, start: float, length: float) -> float:
+    """Annually compounded forward rate (per cent) for `length` years starting in `start` years.
+    Fitted par yields are used as zero rates: a close approximation for Treasuries, noted on the site."""
+    za, zb = ns_yield(beta, start) / 100 if start > 0 else 0.0, ns_yield(beta, start + length) / 100
+    return (((1 + zb) ** (start + length) / (1 + za) ** start) ** (1 / length) - 1) * 100
+
+
+FORWARDS = [("1y in 1y", 1, 1), ("2y in 1y", 1, 2), ("5y in 1y", 1, 5), ("10y in 1y", 1, 10), ("5y in 5y", 5, 5), ("10y in 10y", 10, 10)]
+
+
+def forwards(beta) -> list[dict]:
+    out = []
+    for name, a, n in FORWARDS:
+        spot = ns_yield(beta, n)
+        f = forward(beta, a, n)
+        out.append({"name": name, "start": a, "length": n, "spot": spot, "forward": f, "implied_change_bp": (f - spot) * 100})
+    return out

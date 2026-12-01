@@ -200,3 +200,67 @@ class Ledger(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CarryForwards(unittest.TestCase):
+    def test_flat_curve(self):
+        b = [4.0, 0.0, 0.0]  # flat 4% curve
+        rows = curve.carry_roll(b, repo_pct=4.0)
+        for r in rows:
+            self.assertAlmostEqual(r["roll_bp"], 0, places=9)  # nothing to roll down
+            self.assertAlmostEqual(r["carry_bp"], 0, places=9)  # coupon equals funding
+        for f in curve.forwards(b):
+            self.assertAlmostEqual(f["forward"], 4.0, places=9)
+
+    def test_upward_curve_rolls_down_and_forwards_sit_above_spot(self):
+        b = [5.0, -2.0, 0.0]  # short end 3%, long end 5%
+        r10 = next(r for r in curve.carry_roll(b, repo_pct=3.0) if r["tenor"] == 10)
+        self.assertGreater(r10["roll_bp"], 0)
+        self.assertGreater(r10["carry_bp"], 0)
+        f = next(x for x in curve.forwards(b) if x["name"] == "2y in 1y")
+        self.assertGreater(f["forward"], f["spot"])
+
+    def test_duration(self):
+        self.assertAlmostEqual(curve.mod_duration(0, 7), 7)
+        self.assertAlmostEqual(curve.mod_duration(5, 10), 7.79, places=2)  # textbook 10y par bond at 5%
+
+
+class StockBond(unittest.TestCase):
+    def test_sign_convention(self):
+        from pipeline import stockbond
+        ds = bdays(300)
+        rnd = random.Random(2)
+        y, s, Y, S = 4.0, 100.0, [], []
+        for d in ds:
+            dy = rnd.gauss(0, 0.05)
+            y += dy
+            s *= 1 - 0.1 * dy + rnd.gauss(0, 0.001)  # stocks fall when yields rise: bond and stock prices fall together
+            Y.append((d, y))
+            S.append((d, s))
+        r = stockbond.build(S, Y)
+        self.assertGreater(r["now_1y"], 0.5)  # positive stock–bond correlation
+        self.assertEqual(r["regimes"][-1]["sign"], "positive")
+
+
+class Book(unittest.TestCase):
+    def test_sizes_risks_and_contributions(self):
+        from pipeline import book
+        ds = bdays(300)
+        rnd = random.Random(4)
+        mk = lambda s0, v: [[d, s0 + sum(rnd.gauss(0, v) for _ in range(1))] for d in ds]  # noqa: E731
+        walk = lambda s0, v: [[d, (s0 := s0 + rnd.gauss(0, v))] for d in ds]  # noqa: E731
+        series = {k: {"obs": walk(*a)} for k, a in {
+            "us10y": (4.9, 0.05), "tips10": (2.8, 0.04), "us30y": (5.3, 0.05), "us5y": (4.7, 0.05), "goldp": (3600, 30),
+            "usdjpy": (159, 0.8), "brent": (90, 1.5), "hy": (3.7, 0.04), "ig": (1.0, 0.01), "eurusd": (1.09, 0.004),
+            "gbpusd": (1.30, 0.005), "us2y": (4.7, 0.05), "spx": (7300, 60)}.items()}
+        r = book.build(ROOT / "ledger" / "ideas.json", series)
+        ids = {x["id"] for x in r["ideas"]}
+        self.assertIn("steepener", ids)
+        self.assertTrue({"basis", "japan"} <= {x["id"] for x in r["excluded"]})
+        self.assertAlmostEqual(sum(x["contrib"] for x in r["ideas"]), 1.0, places=9)
+        oil = next(x for x in r["ideas"] if x["id"] == "oil")
+        self.assertAlmostEqual(oil["per_unit"], -book.BUDGET / (97 - 90.6))  # short: loses the budget at the stop
+        self.assertGreater(r["book"]["diversification"], 1.0)
+        for row in r["corr"]["m"]:
+            for v in row:
+                self.assertTrue(-1.0000001 <= v <= 1.0000001)

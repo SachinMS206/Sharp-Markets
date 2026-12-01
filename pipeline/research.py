@@ -14,12 +14,13 @@ import traceback
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import backtest, curve, events, ledger
+from . import backtest, book, curve, events, ledger, stockbond
 from .sources import fetch_fred
 
 LONG = {"us5y": ("DGS5", "1990-01-01"), "us30y": ("DGS30", "1990-01-01"), "dff": ("DFF", "1990-01-01"),
         "baa": ("DBAA", "1990-01-01"), "aaa": ("DAAA", "1990-01-01"),
-        "y2": ("DGS2", "2020-12-01"), "spx": ("SP500", "2020-12-01")}
+        "y2": ("DGS2", "2020-12-01"), "spx": ("SP500", "2020-12-01"),
+        "y10": ("DGS10", "1990-01-01"), "ndq": ("NASDAQCOM", "1990-01-01")}
 
 
 def main(argv=None) -> int:
@@ -45,6 +46,8 @@ def main(argv=None) -> int:
         "ledger": lambda: ledger.build(out / "ledger" / "ideas.json", hist),
         "backtests": lambda: backtest.build({k: long[k] for k in ("us5y", "us30y", "dff", "baa", "aaa")}),
         "events": lambda: events.build(long["y2"], long["spx"]),
+        "book": lambda: book.build(out / "ledger" / "ideas.json", hist),
+        "stockbond": lambda: stockbond.build(long["ndq"], long["y10"]),
     }
     for name, job in jobs.items():
         try:
