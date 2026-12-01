@@ -22,7 +22,7 @@ const INST = [
  {id:"us10y",name:"US 10-year (27 Nov)",cls:"Rates",last:4.94,unit:"%",day:null,mon:0.005,bp:true,dp:2,src:"etft",note:"Round trip: 4.934% on 30 Oct, 5.12% on 16 Nov, 4.939% on 27 Nov."},
  {id:"us30y",name:"US 30-year (27 Nov)",cls:"Rates",last:5.33,unit:"%",day:null,mon:null,dp:2,src:"street"},
  {id:"uk10y",name:"UK 10-year gilt (27 Nov)",cls:"Rates",last:5.18,unit:"%",day:null,mon:null,dp:2,src:"gilt"},
- {id:"hy",name:"US high-yield spread (26 Nov)",cls:"Credit",last:3.77,unit:"%",day:null,mon:null,dp:2,src:"hy",note:"Widest since May 2025; CCC spreads 14.17%."},
+ {id:"hy",name:"US high-yield spread (26 Nov)",cls:"Credit",last:3.77,unit:"%",day:null,mon:null,dp:2,src:"hy",note:"On 26 Nov it hit 3.77%, the widest since May 2025, with CCC spreads at 14.17%."},
  {id:"ig",name:"US investment-grade spread (26 Nov)",cls:"Credit",last:0.99,unit:"%",day:null,mon:null,dp:2,src:"hy2"},
  {id:"tips10",name:"US 10-year real (TIPS)",cls:"Rates",last:2.78,unit:"%",day:null,mon:0.118,bp:true,dp:2,src:"miyano"},
  {id:"dxy",name:"Dollar index (27 Nov)",cls:"FX",last:104.006,day:null,mon:2.09,dp:2,src:"miyano",note:"Highest in about 22 months; fifth weekly gain."},

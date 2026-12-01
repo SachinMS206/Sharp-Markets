@@ -98,7 +98,7 @@ const ROUTES={},SECMAP={};
 function route(name,o){ROUTES[name]=o;(o.secs||[]).forEach(s=>SECMAP[s]=name)}
 function head(o){return `<div class="band phead"><div class="wrap"><div class="crumbs"><a href="#home">${SITE.name}</a>${o.hub?` / <a href="#${o.hub[1]}">${esc(o.hub[0])}</a>`:""}</div><h1>${esc(o.t)}</h1>${o.d?`<p class="lede">${esc(o.d)}</p>`:""}${o.nav?`<nav class="secnav" aria-label="On this page">${o.nav.map(n=>`<a href="#${n[1]}">${esc(n[0])}</a>`).join("")}</nav>`:""}</div></div>`}
 const asofLine=(extra="")=>`<p class="note">Last recorded close: ${ASOF}.${extra?" "+extra:""}</p>`;
-const MODELLED="Circles are recorded closes; the path between them is modelled.";
+let MODELLED="Circles are recorded closes; the path between them is modelled.";
 
 const NAV=[["Markets","markets"],["Research","research"],["Trade ideas","ideas"],["Signals","signals"],["Tools","tools"],["Crypto","crypto"]];
 const LOGO=`<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--ink)"/><path d="M7 24 L13 9 L16 16 L19 12 L25 24" fill="none" stroke="var(--bg)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 27.5h18" stroke="var(--bg)" stroke-width="1.2" opacity=".6"/></svg>`;
@@ -114,7 +114,7 @@ function shell(){
  <div><h4>Markets</h4><a href="#markets">All markets</a><a href="#live-markets">Live Markets</a><a href="#fed-rates">Fed &amp; Rates</a><a href="#calendar">Calendar</a><h4 style="margin-top:14px">Research</h4><a href="#research">All research</a><a href="#daily-note">Daily note</a></div>
  <div><h4>Signals</h4><a href="#signals">All nine signals</a><a href="#sig-positioning">Positioning</a><a href="#sig-predictions">Prediction markets</a><h4 style="margin-top:14px">Tools</h4><a href="#tools">All tools</a><a href="#lab">Lab</a><a href="#simulators">Simulators</a></div>
  <div><h4>Crypto</h4><a href="#crypto-exchanges">Where it trades</a><a href="#crypto-prices">Prices</a><a href="#crypto-bitcoin">Bitcoin</a><a href="#crypto-derivatives">Derivatives</a><a href="#crypto-network">Network</a><a href="#crypto-stablecoins">Stablecoins &amp; DeFi</a></div>
- <div><h4>Trade ideas</h4><a href="#ideas">All ideas</a><a href="#deep-dives">Deep dives</a><h4 style="margin-top:14px">${SITE.name}</h4><a href="#methodology">Methodology</a><a href="#sources">Data sources</a><a href="#legal">Legal notice</a><a href="#privacy">Privacy and cookies</a></div></div>
+ <div><h4>Trade ideas</h4><a href="#ideas">All ideas</a><a href="#deep-dives">Deep dives</a><h4 style="margin-top:14px">${SITE.name}</h4><a href="#methodology">Methodology</a><a href="#data">Data pipeline</a><a href="#sources">Data sources</a><a href="#legal">Legal notice</a><a href="#privacy">Privacy and cookies</a></div></div>
  <div class="legalline"><span>© 2026 ${SITE.name}</span><span><a href="#legal">For information only. Not investment advice.</a></span></div></div></footer>`);
  const mb=$(".menu"),nv=$("#mainnav");mb.onclick=()=>{const o=nv.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
  $("#skiplink").onclick=e=>{e.preventDefault();$("#main").focus()};

@@ -5,6 +5,7 @@ Checks:
   order        dates not strictly increasing                (error)
   range        a value outside the plausible range          (error)
   jump         a one-day move bigger than max_move          (warning: real crashes happen)
+  future       an observation dated after today              (error)
   stale        latest observation older than stale_days     (warning)
 """
 
@@ -50,7 +51,10 @@ def validate(spec, obs: list[tuple[str, float]], today: date | None = None) -> R
         if abs(m) > spec.max_move:
             unit = "pp" if spec.kind == "rate" else "%"
             rep.warnings.append(f"large move {m:+.2f}{unit} on {d1}")
-    age = ((today or date.today()) - date.fromisoformat(dates[-1])).days
+    today = today or date.today()
+    if dates[-1] > today.isoformat():
+        rep.errors.append(f"observation dated in the future ({dates[-1]})")
+    age = (today - date.fromisoformat(dates[-1])).days
     if age > spec.stale_days:
         rep.warnings.append(f"latest observation is {age} days old ({dates[-1]})")
     return rep
