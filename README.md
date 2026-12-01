@@ -6,7 +6,7 @@
 [![Live site](https://img.shields.io/badge/live-sachinms206.github.io%2FSharp--Markets-2448f0)](https://sachinms206.github.io/Sharp-Markets/)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-lightgrey)](LICENSE)
 
-**Live site: https://sachinms206.github.io/Sharp-Markets/** · [Narrated 90-second tour](media/tour.mp4)
+**Live site: https://sachinms206.github.io/Sharp-Markets/** · [Narrated two-minute tour](media/tour.mp4)
 
 ![Front page](docs/front-page.jpg)
 
