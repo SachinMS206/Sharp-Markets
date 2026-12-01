@@ -39,7 +39,7 @@ def page(data_tag):
 {js}
 </script></body></html>'''
 
-(ROOT / "index.html").write_text(page('<script src="data.js"></script>'))
+(ROOT / "index.html").write_text(page('<script src="contact.js"></script><script src="data.js"></script>'))
 if "--test" in sys.argv:  # single self-contained file for local testing
     (ROOT / "test.html").write_text(page("<script>" + (ROOT / "data.js").read_text() + "</script>"))
 print("built index.html")

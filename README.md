@@ -17,7 +17,7 @@
 | **Live data** | 12+ public feeds streamed or polled in the browser (Coinbase WebSocket, CFTC, Polymarket, Hyperliquid, Deribit, Wikimedia, US Treasury, mempool.space, DefiLlama, ECB, World Bank, TradingView) |
 | **Signals** | 9 alternative-data readouts, each with a live figure, a plain-English reading and how funds use it |
 | **Quant tools** | 11 calculators and 9 simulators, built on a pure-function library covered by unit tests |
-| **Trade ideas** | 5 pitches on what I think is mispriced (inflation breakevens, 5s30s curve, gold, USD/JPY options, bitcoin basis), each with entry, target, stop, catalysts, risks, sizing and live tracking |
+| **Trade ideas** | 11 pitches across rates, credit, FX, commodities, equities and crypto, grouped into four macro themes, with a house view on 15 asset classes, views on all 11 US sectors and 9 deep dives; each pitch has entry, target, stop, catalysts, risks, sizing and live tracking |
 | **Research** | Deep dives, daily close note, chart of the day, central banks, recession watch, market history since 1929 |
 | **Engineering** | JavaScript front end, Python reference library and build; JS–Python cross-checked tests; CI on every push; hosting cost £0 |
 | **Pipeline** | An automated job researches each close and commits the new data, which redeploys the site |
@@ -31,8 +31,14 @@
 | Long gold | Speculators' positioning near the 6th percentile with the Fed hike already priced | Outright, stop below the 15-month low |
 | USD/JPY 160/163 call spread | A BoJ hike is expected to rescue the yen, but the Fed hikes first and the rate gap is unchanged; intervention caps the upside | Option spread priced with Garman–Kohlhagen |
 | Bitcoin cash-and-carry | Leveraged longs pay ~11% a year in funding despite "Extreme Fear" | Long spot, short perpetual; live funding feed |
+| Short Brent | War premium fading into a forecast 2027 surplus as Gulf supply recovers | Outright, stop above the recent range |
+| HY over IG decompression | High-yield spreads near their widest since May 2025 while IG barely moves; CCC stress at a record | Long HY / short IG spread, duration-matched |
+| Long Nifty 50 | Falling oil, a recovering rupee and light foreign positioning | Outright index |
+| Short Nikkei/Topix ratio | Nikkei dominated by AI-exposed chip stocks; Topix carries the banks that gain from BoJ hikes | Pairs trade, beta-adjusted |
+| Short EUR/GBP | UK has the highest policy rate in the G4 and is still rising | Outright FX |
+| Copper 12,500/13,500 call spread | November's AI-demand scare pushed copper below what physical tightness in China supports | Option spread priced with Black-76 (low conviction) |
 
-Each pitch states what would prove it wrong, is sized to a stated risk, and links to the deep-dive research behind it. P&L is tracked from the pitch date.
+The book sits under a house view across 15 asset classes and overweight/neutral/underweight calls on every US sector. Each pitch states what would prove it wrong, is sized to a stated risk, and links to the deep-dive research behind it. P&L is tracked from the pitch date.
 
 ## Signals: what the professionals watch, live
 
