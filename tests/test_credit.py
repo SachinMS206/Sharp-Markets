@@ -206,3 +206,12 @@ class Fundamentals_TTM(unittest.TestCase):
         before = fu.metrics(doc, "2025-03-01")          # before the Q2 filing was public
         self.assertEqual(before["ebitda_bn"], 120.0)
         self.assertEqual(before["debt_bn"], 280.0)
+
+
+class FundamentalsGuards(unittest.TestCase):
+    def test_implausible_debt_is_dropped(self):
+        from pipeline import fundamentals as fu
+        doc = {"facts": {"us-gaap": {"LongTermDebt": {"units": {"USD": [
+            {"val": 0.3e9, "end": "2025-06-30", "filed": "2025-08-01", "form": "10-Q"}]}}}}}
+        self.assertIsNone(fu.metrics(doc, "2025-09-01", liabilities=200e9)["debt_bn"])
+        self.assertEqual(fu.metrics(doc, "2025-09-01", liabilities=5e9)["debt_bn"], 0.3)

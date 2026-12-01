@@ -15,11 +15,16 @@ from __future__ import annotations
 from datetime import date
 
 DEBT_TAGS = [["LongTermDebt"], ["LongTermDebtNoncurrent", "LongTermDebtCurrent"],
-             ["LongTermDebtNoncurrent"]]
+             ["LongTermDebtNoncurrent", "DebtCurrent"],
+             ["LongTermDebtAndCapitalLeaseObligations", "LongTermDebtAndCapitalLeaseObligationsCurrent"],
+             ["LongTermDebtAndCapitalLeaseObligations"], ["DebtLongtermAndShorttermCombinedAmount"],
+             ["LongTermDebtNoncurrent"], ["SeniorNotes"], ["UnsecuredDebt"], ["SecuredDebt", "UnsecuredDebt"]]
 STD_TAGS = ["ShortTermBorrowings", "CommercialPaper"]
 CASH_TAGS = ["CashAndCashEquivalentsAtCarryingValue",
              "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"]
 OPINC_TAGS = ["OperatingIncomeLoss"]
+PRETAX_TAGS = ["IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+               "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"]
 DA_TAGS = ["DepreciationDepletionAndAmortization", "DepreciationAndAmortization",
            "DepreciationAmortizationAndAccretionNet", "Depreciation"]
 INT_TAGS = ["InterestExpense", "InterestExpenseNonoperating", "InterestExpenseDebt",
@@ -77,29 +82,56 @@ def _next(d):
     return (date.fromisoformat(d) + timedelta(days=1)).isoformat()
 
 
-def metrics(doc: dict, on: str) -> dict:
-    debt = None
+def _best_ttm(doc, tags, on):
+    """Largest TTM value across alternative tags (filers use different ones for the same line)."""
+    best = (None, None)
+    for t in tags:
+        v, e = ttm(doc, [t], on)
+        if v is not None and (best[0] is None or (e or "") > (best[1] or "") or (e == best[1] and v > best[0])):
+            best = (v, e)
+    return best
+
+
+def metrics(doc: dict, on: str, liabilities: float | None = None) -> dict:
+    """Debt, cash, TTM EBITDA and interest. Each figure must pass sanity checks or it is dropped:
+    a wrong leverage number is worse than none."""
+    # balance-sheet date: the latest date any debt tag reports
+    cands = []
     for combo in DEBT_TAGS:
         vals = [instant(doc, [t], on) for t in combo]
         if all(v[0] is not None for v in vals) and len({v[1] for v in vals}) == 1:
-            debt = sum(v[0] for v in vals)
-            debt_end = vals[0][1]
-            break
-    std = sum(v for v, e in (instant(doc, [t], on) for t in STD_TAGS) if v is not None and debt is not None and e == debt_end) if debt is not None else 0
-    cash, _ = instant(doc, CASH_TAGS, on)
-    opi, opi_end = ttm(doc, OPINC_TAGS, on)
-    da, _ = ttm(doc, DA_TAGS, on)
-    intx, _ = ttm(doc, INT_TAGS, on)
-    out = {"period_end": opi_end}
-    gross = debt + std if debt is not None else None
+            cands.append((vals[0][1], sum(v[0] for v in vals), combo))
+    debt = debt_end = None
+    if cands:
+        latest = max(c[0] for c in cands)
+        debt_end, debt, combo = max((c for c in cands if c[0] == latest), key=lambda c: c[1])
+        if combo[0].startswith("LongTermDebt") and "DebtCurrent" not in combo:
+            for t in STD_TAGS:
+                v, e = instant(doc, [t], on)
+                if v and e == debt_end:
+                    debt += v
+    cash, cash_end = instant(doc, CASH_TAGS, on)
+    opi, opi_end = _best_ttm(doc, OPINC_TAGS, on)
+    da, _ = _best_ttm(doc, DA_TAGS, on)
+    intx, _ = _best_ttm(doc, INT_TAGS, on)
+    if opi is None:
+        pre, opi_end = _best_ttm(doc, PRETAX_TAGS, on)
+        opi = pre + intx if pre is not None and intx is not None else None
     ebitda = opi + da if opi is not None and da is not None else None
-    out["debt_bn"] = round(gross / 1e9, 2) if gross is not None else None
-    out["cash_bn"] = round(cash / 1e9, 2) if cash is not None else None
+    if debt is not None and liabilities and not (0.02 * liabilities <= debt <= liabilities):
+        debt = None
+    out = {"period_end": opi_end, "debt_date": debt_end}
+    out["debt_bn"] = round(debt / 1e9, 2) if debt is not None else None
+    out["cash_bn"] = round(cash / 1e9, 2) if cash is not None and cash_end == debt_end else None
     out["ebitda_bn"] = round(ebitda / 1e9, 2) if ebitda is not None else None
     out["interest_bn"] = round(intx / 1e9, 2) if intx is not None else None
-    if gross is not None and ebitda and ebitda > 0:
-        out["gross_lev"] = round(gross / ebitda, 2)
-        out["net_lev"] = round((gross - (cash or 0)) / ebitda, 2)
-    if ebitda and intx and intx > 0:
-        out["coverage"] = round(ebitda / intx, 1)
+    if debt is not None and ebitda and ebitda > 0:
+        net = (debt - (cash or 0)) / ebitda
+        if -3 <= net <= 25:
+            out["gross_lev"] = round(debt / ebitda, 2)
+            out["net_lev"] = round(net, 2)
+    if ebitda and intx and intx > 0 and debt and intx >= 0.005 * debt:
+        cov = ebitda / intx
+        if cov <= 100:
+            out["coverage"] = round(cov, 1)
     return out

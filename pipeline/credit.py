@@ -269,7 +269,7 @@ def main(argv=None) -> int:
             fund = parse_fundamentals(doc_cf)
             names[tk] = {"name": nm, "sector": sector, "cik": cik, "captive": tk in CAPTIVE, **build_name(prices, fund, us5y)}
             try:
-                names[tk]["fund"] = fu.metrics(doc_cf, names[tk]["date"])
+                names[tk]["fund"] = fu.metrics(doc_cf, names[tk]["date"], fund[-1]["liabilities"] if fund else None)
             except Exception as e:  # fundamentals are a bonus; never lose the name over them
                 names[tk]["fund"] = {"error": str(e)[:120]}
             status[tk] = "ok"
