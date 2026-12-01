@@ -4,6 +4,11 @@ on:
     - cron: "40 6 * * 2-6"   # 06:40 UTC Tue–Sat: FRED has posted the previous US session
     - cron: "40 22 * * 1-5"  # 22:40 UTC Mon–Fri: after the New York close (crypto, early FRED series)
   workflow_dispatch:
+    inputs:
+      credit:
+        description: "Run the single-name credit step (uses the Tiingo allowance)"
+        type: boolean
+        default: true
 permissions:
   contents: write
 concurrency:
@@ -19,12 +24,13 @@ jobs:
         with:
           python-version: "3.12"
       - name: Unit tests (offline)
-        run: python3 -m unittest tests.test_pipeline tests.test_research tests.test_credit -v
+        run: python3 -m unittest tests.test_pipeline tests.test_research tests.test_credit tests.test_markets_extra -v
       - name: Fetch, validate and write history
         run: python3 -m pipeline --out .
       - name: Research layer (curve model, idea ledger, backtests, event study)
         run: python3 -m pipeline.research --out .
       - name: Single-name credit (equity-implied CDS)
+        if: github.event_name != 'workflow_dispatch' || inputs.credit
         continue-on-error: true   # never block the rest of the daily refresh
         env:
           SEC_UA: ${{ secrets.SEC_UA }}
