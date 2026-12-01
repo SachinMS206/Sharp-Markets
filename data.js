@@ -43,6 +43,19 @@ const INST = [
 ];
 
 const SOURCES = {
+ reuterscb:["Reuters, where G10 central banks stand, 5 Nov 2026","https://kfgo.com/?p=1372293"],
+ rba:["RBA, Statement on Monetary Policy, November 2026","https://www.rba.gov.au/publications/smp/2026/nov/overview.html"],
+ cba:["CommBank, RBA pause likely after November's split vote","https://www.commbank.com.au/articles/newsroom/2026/11/rba-rate-pause-split-vote-december-2026.html"],
+ boc:["Bank of Canada, rate raised to 2.5%, 28 Oct 2026","https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/"],
+ rbnz:["The Spinoff, RBNZ's surprise OCR hold, 29 Oct 2026","https://thespinoff.co.nz/politics/29-10-2026/reserve-banks-surprise-ocr-hold-economists-flabbergasted-borrowers-relieved-savers-stuck"],
+ rbnzcal:["RBNZ, events calendar","https://www.rbnz.govt.nz/en"],
+ norges:["Norges Bank, rate decision November 2026","https://www.norges-bank.no/en/topics/monetary-policy/Monetary-policy-meetings/2026/november-2026/"],
+ riks:["Sveriges Riksbank, policy rate 2.00%","https://www.riksbank.se/en-gb/press-and-published/notices-and-press-releases/debate-articles/"],
+ snb:["SNB, September 2026 assessment: summary of discussion","https://www.snb.ch/en/publications/communication/summaries/zus_20261022"],
+ snbcal:["MNI, SNB meeting 10 Dec 2026","https://www.mnimarkets.com/events/110675-X"],
+ rbi:["RBI, MPC resolution, 5–7 Oct 2026","https://rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24511"],
+ paisa:["5paisa, RBI MPC October 2026 decision","https://www.5paisa.com/blog/rbi-mpc-meeting-schedule"],
+ rbi2:["Moneylife, RBI raises repo rate to 5.50%, 7 Oct 2026","https://www.moneylife.in/article/repo-rate-raised-to-550-percentage-by-rbi-amid-challenging-global-uncertainty-inflation/81869.html"],
  nifty:["Khan List, Nifty reclaims 26,000 on record FPI inflows, 30 Nov 2026","https://khanlist.com/story/nifty-reclaims-26000-erases-2026-losses-as-record-fpi-263b6241"],
  stoxx:["BigGo Finance, European close, 30 Nov 2026","https://finance.biggo.com/news/c372f25b-1f44-43d7-a1bb-624a047d23c0"],
  rut:["Day Trading Toolkit, weekly market insights, 30 Nov 2026","https://daytradingtoolkit.com/market-insights/weekly-market-insights-november-30-december-4-2026"],
@@ -106,17 +119,31 @@ const PATHS = {
 const CURVE = [["1M",null],["3M",4.27],["1Y",4.60],["2Y",4.72],["5Y",4.75],["10Y",4.94],["30Y",5.33]]; // 27 Nov; 3M implied from 10Y−3M spread of +67bp
 
 const CENTRAL_BANKS = [
- {cb:"Federal Reserve",ccy:"USD",rate:"3.75–4.00%",mid:3.875,last:"28 Oct: hold (hiked in September)",next:"9 Dec",lean:"Hike priced: 25 bp about 85–89%, 50 bp 11–15%",src:"fed"},
- {cb:"European Central Bank",ccy:"EUR",rate:"2.50% (deposit)",mid:2.5,last:"29 Oct: hold (hiked 10 Sep)",next:"17 Dec",lean:"Hawkish hold; a December hike needs second-round inflation",src:"kpmg"},
- {cb:"Bank of England",ccy:"GBP",rate:"4.00%",mid:4.0,last:"5 Nov: +25 bp, 8–1 vote",next:"17 Dec",lean:"Survey median sees 4.25% in February",src:"boe"},
- {cb:"Bank of Japan",ccy:"JPY",rate:"1.25%",mid:1.25,last:"30 Oct: hold, 8–1 (hiked 18 Sep)",next:"18 Dec",lean:"One dissent for 1.50%",src:"cbcal"}
+ {cb:"Federal Reserve",ccy:"USD",rate:"3.75–4.00%",mid:3.875,last:"28 Oct: hold (hiked in September)",next:"9 Dec",lean:"Hike priced: 25 bp about 85–89%, 50 bp 11–15%",src:"fed",nd:"2026-12-09",dir:"hold",region:"Americas"},
+ {cb:"European Central Bank",ccy:"EUR",rate:"2.50% (deposit)",mid:2.5,last:"29 Oct: hold (hiked 10 Sep)",next:"17 Dec",lean:"Hawkish hold; a December hike needs second-round inflation",src:"kpmg",nd:"2026-12-17",dir:"hold",region:"Europe"},
+ {cb:"Bank of England",ccy:"GBP",rate:"4.00%",mid:4.0,last:"5 Nov: +25 bp, 8–1 vote",next:"17 Dec",lean:"Survey median sees 4.25% in February",src:"boe",nd:"2026-12-17",dir:"hike",region:"Europe"},
+ {cb:"Bank of Japan",ccy:"JPY",rate:"1.25%",mid:1.25,last:"30 Oct: hold, 8–1 (hiked 18 Sep)",next:"18 Dec",lean:"One dissent for 1.50%",src:"cbcal",nd:"2026-12-18",dir:"hold",region:"Asia-Pacific"},
+ {cb:"Reserve Bank of Australia",ccy:"AUD",rate:"4.85%",mid:4.85,last:"3 Nov: +25 bp, 6–3 vote (fifth hike of 2026)",next:"8 Dec",lean:"Three members wanted to hold; CommBank expects 4.85% to stay, February still live",src:"cba",nd:"2026-12-08",dir:"hike",region:"Asia-Pacific"},
+ {cb:"Norges Bank",ccy:"NOK",rate:"4.50%",mid:4.5,last:"5 Nov: hold (hiked 23 Sep)",next:"17 Dec",lean:"Prepared to raise further; new forecasts in December",src:"norges",nd:"2026-12-17",dir:"hold",region:"Europe"},
+ {cb:"Reserve Bank of India",ccy:"INR",rate:"5.50% (repo)",mid:5.5,last:"7 Oct: +25 bp; stance to calibrated tightening",next:"4 Dec",lean:"Cuts off the table near term; next move a hike or a pause",src:"rbi2",nd:"2026-12-04",dir:"hike",region:"Asia-Pacific"},
+ {cb:"Reserve Bank of New Zealand",ccy:"NZD",rate:"2.75%",mid:2.75,last:"28 Oct: hold, 4–3 vote",next:"9 Dec",lean:"Tighter policy 'likely to be required'; inflation seen at 4.4% in Q4",src:"rbnz",nd:"2026-12-09",dir:"hold",region:"Asia-Pacific"},
+ {cb:"Bank of Canada",ccy:"CAD",rate:"2.50%",mid:2.5,last:"28 Oct: +25 bp, first hike in over three years",next:"9 Dec",lean:"May need to go further but will proceed carefully; still below 2.75% neutral",src:"boc",nd:"2026-12-09",dir:"hike",region:"Americas"},
+ {cb:"Sveriges Riksbank",ccy:"SEK",rate:"2.00%",mid:2.0,last:"4 Nov: +25 bp, first hike since 2023",next:"16 Dec",lean:"Further hikes signalled; next fully priced by March 2027",src:"reuterscb",nd:"2026-12-16",dir:"hike",region:"Europe"},
+ {cb:"Swiss National Bank",ccy:"CHF",rate:"0.00%",mid:0,last:"24 Sep: hold",next:"10 Dec",lean:"Expected to stay at 0%; October inflation 1.5%",src:"reuterscb",nd:"2026-12-10",dir:"hold",region:"Europe"}
 ];
 
 const CALENDAR = [
  {d:"Thu 3 Dec",t:"08:30 ET",what:"US initial jobless claims (week to 28 Nov)",prev:"189k",cons:"about 195k",tag:"Macro"},
  {d:"Fri 4 Dec",t:"08:30 ET",what:"US jobs report, November",prev:"+165k, 4.1%",cons:"+90k, 4.1%",tag:"Macro"},
+ {d:"Fri 4 Dec",t:"10:00 IST",what:"Reserve Bank of India decision",prev:"5.50%",cons:"",tag:"Central bank"},
+ {d:"Tue 8 Dec",t:"14:30 AEDT",what:"Reserve Bank of Australia decision",prev:"4.85%",cons:"",tag:"Central bank"},
  {d:"Tue 8 Dec",t:"",what:"FOMC meeting begins",prev:"",cons:"",tag:"Central bank"},
  {d:"Wed 9 Dec",t:"14:00 ET",what:"FOMC decision, projections; Chair Warsh speaks 14:30",prev:"3.75–4.00%",cons:"+25 bp to 4.00–4.25%",tag:"Central bank"},
+ {d:"Wed 9 Dec",t:"14:00 NZ",what:"Reserve Bank of New Zealand decision and statement",prev:"2.75%",cons:"",tag:"Central bank"},
+ {d:"Wed 9 Dec",t:"09:45 ET",what:"Bank of Canada decision",prev:"2.50%",cons:"",tag:"Central bank"},
+ {d:"Thu 10 Dec",t:"09:30 CET",what:"Swiss National Bank decision",prev:"0.00%",cons:"",tag:"Central bank"},
+ {d:"Wed 16 Dec",t:"",what:"Riksbank decision",prev:"2.00%",cons:"",tag:"Central bank"},
+ {d:"Thu 17 Dec",t:"10:00 CET",what:"Norges Bank decision and forecasts",prev:"4.50%",cons:"",tag:"Central bank"},
  {d:"Thu 17 Dec",t:"",what:"ECB decision",prev:"2.50%",cons:"",tag:"Central bank"},
  {d:"Thu 17 Dec",t:"12:00 UK",what:"Bank of England decision",prev:"4.00%",cons:"",tag:"Central bank"},
  {d:"Fri 18 Dec",t:"",what:"Bank of Japan decision",prev:"1.25%",cons:"",tag:"Central bank"}
@@ -251,18 +278,19 @@ const FED = {range:"3.75–4.00%",text:"Federal funds target range. The Fed hike
 const SPREADS = [["10Y − 2Y","+22 bp"],["10Y − 3M","+67 bp"],["10Y real","2.78%"],["Breakeven (10Y)","2.16%"]];
 
 /* ===== Recession watch ===== */
-const RW = [["Curve 10Y−3M","+67 bp","Positive: no inversion","up"],["Sahm rule","~0.0–0.1 pp","Trigger is 0.5 pp","up"],["Initial claims","189k","Lowest since mid-Oct","up"],["Credit spreads","Not recorded","See below","mute"]];
+const RW = [["Curve 10Y−3M","+67 bp","Positive: no inversion","up"],["Sahm rule","~0.0–0.1 pp","Trigger is 0.5 pp","up"],["Initial claims","189k","Lowest since mid-Oct","up"],["High-yield spread","377 bp","Widest since May 2025","dn"]];
 
 /* ===== Recession watch text (each section's paragraph; plain text) ===== */
 const RW_TEXT = {
  curve:"An inverted curve (3-month above 10-year) has come before most US recessions, typically by 6 to 18 months. On 27 November the 10Y−3M spread was +67 bp and 10Y−2Y +22 bp: upward sloping.", curveSrc:"street",
  sahm:"The rule triggers when the three-month average unemployment rate rises 0.5 points above its low of the previous year. Unemployment has stayed in a narrow 4.1–4.2% band (4.1% in October), so the indicator sits near zero.", sahmVal:0.07, sahmSrc:"bls",
  claims:"Initial claims fell to 189,000 in the week to 21 November, below the 200,000 expected and the lowest since mid-October; continuing claims fell to 1.697 million. Sustained readings above about 300,000 have accompanied past recessions.", claimsSrc:"claims",
- credit:"The Baa corporate spread and the Chicago Fed's financial conditions index are not yet tracked here. With real yields near 2.8% and the dollar at a 22-month high, conditions have tightened through rates and currency rather than through credit so far."};
+ credit:"US high-yield spreads were 3.77 points over Treasuries on 26 November, the widest since May 2025, with CCC-rated spreads at 14.17%; investment-grade spreads were 0.99 points, still tight. Stress is building at the bottom of the credit ladder first, which is where it showed up before past downturns. With real yields near 2.8% and the dollar at a 22-month high, conditions have also tightened through rates and currency.", creditSrc:"hy2"};
 
+/* CENTRAL_BANKS fields: nd = next decision (ISO date), dir = what the latest meeting did (hike / hold / cut), region. */
 /* ===== World economy table: [economy, policy rate, inflation, unemployment] ===== */
-const WORLD_ECON = [["United States","3.75–4.00%","Core PCE 3.3% (Oct)","4.1% (Oct)"],["United Kingdom","4.00%","CPI 3.6% (Oct)","—"],["Euro area","2.50%","HICP 3.8% (Sep)","—"],["Japan","1.25%","Underlying at 2% target","—"],["India","—","—","—"]];
-const WORLD_ECON_SRC = ["bls","boe","kpmg","mitrade"];
+const WORLD_ECON = [["United States","3.75–4.00%","Core PCE 3.3% (Oct)","4.1% (Oct)"],["United Kingdom","4.00%","CPI 3.6% (Oct)","—"],["Euro area","2.50%","HICP 3.8% (Sep)","—"],["Japan","1.25%","Underlying at 2% target","—"],["India","5.50% (repo)","RBI sees FY27 CPI at 5.2%","—"],["Australia","4.85%","—","—"],["Canada","2.50%","—","About 6.5%"],["New Zealand","2.75%","Seen at 4.4% in Q4","—"],["Norway","4.50%","Above target","—"],["Sweden","2.00%","—","—"],["Switzerland","0.00%","1.5% (Oct)","—"]];
+const WORLD_ECON_SRC = ["bls","boe","kpmg","mitrade","reuterscb","boc","rbnz","paisa"];
 
 /* ===== Bitcoin log: notable recorded prices [date, price, what happened], oldest first ===== */
 const BTC_LOG = [["10 Nov","$74,600","Ahead of US consumer prices"],["14 Nov","$63,500","Breaks lower"],["20 Nov","$61,400","Lowest since July"],["21 Nov","$55,100","The trough"],["26 Nov","$60,510","Holds above $60,000 over Thanksgiving"],["30 Nov","$59,404","November ends about 23.5% lower"]];
