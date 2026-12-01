@@ -25,7 +25,9 @@ jobs:
       - name: Research layer (curve model, idea ledger, backtests, event study)
         run: python3 -m pipeline.research --out .
       - name: Single-name credit (equity-implied CDS)
+        continue-on-error: true   # never block the rest of the daily refresh
         env:
+          SEC_UA: ${{ secrets.SEC_UA }}
           TIINGO_TOKEN: ${{ secrets.TIINGO_TOKEN }}
         run: python3 -m pipeline.credit --out .
       - name: Summary
