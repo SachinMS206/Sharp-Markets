@@ -47,3 +47,14 @@ Object.assign(TV_EXTRA,{
 {const lm=TV_EXTRA["live-markets"];TV_EXTRA["live-markets"]=()=>{lm();const w=$("#lm-world");if(w){const b=document.createElement("div");w.appendChild(b);worldBank(b)}}}
 TV_EXTRA["fx"]=(old=>()=>{old&&old();ecbRates().then(({r,d})=>{const sel=$("#fxF");if(!sel)return;const C=Object.keys(r);sel.innerHTML=C.flatMap(a=>C.filter(b=>b!==a).map(b=>`<option value="${a}-${b}" ${a==="GBP"&&b==="USD"?"selected":""}>${a} → ${b}</option>`)).join("");
  const cv=()=>{const[a,b]=sel.value.split("-");$("#fxO").textContent=nf((+$("#fxA").value||0)*r[b]/r[a],2)+" "+b};sel.onchange=cv;$("#fxA").oninput=cv;cv();$("#fxLive").textContent="Converter uses ECB reference rates for "+d+", fetched live.";setLive("ECB")}).catch(()=>{})})(TV_EXTRA["fx"]);
+Object.assign(INFO,{
+ nikkei:["225 large Japanese companies, weighted by share price rather than size.","Japan's headline index; because it is price-weighted, a few high-priced chip and tech names dominate it.","AI and semiconductor stocks, the yen and Bank of Japan policy."],
+ topix:["Every large company on the Tokyo Stock Exchange's prime market, weighted by size.","The broad Japanese market: far more banks and domestic firms than the Nikkei.","The economy, bank margins (helped by BoJ hikes) and the yen."],
+ stoxx:["600 large and mid-sized companies across 17 European countries.","The benchmark for European equities; low weight in AI and technology.","European growth, the ECB, energy prices and trade policy."],
+ dax:["Germany's 40 largest listed companies.","Export-heavy, so a read on global trade and industry.","Global demand, China, the euro and energy costs."],
+ cac:["France's 40 largest listed companies.","Heavy in luxury and industrials.","Chinese consumers, the euro and French politics."],
+ rut:["About 2,000 small US companies.","A read on the domestic economy and on borrowing costs.","Interest rates (much of their debt floats), credit conditions and US growth."],
+ uk10y:["The yield on ten-year UK government bonds (gilts).","Sets UK mortgage and borrowing costs and reflects fiscal credibility.","Bank of England policy, UK inflation and government borrowing."],
+ hy:["The extra yield high-yield (junk) bonds pay over Treasuries.","A real-time gauge of default risk and credit stress.","The economy, rates, and lenders' appetite for risk."],
+ ig:["The extra yield investment-grade corporate bonds pay over Treasuries.","How much markets charge strong companies to borrow.","Corporate supply, recession risk and demand for yield."],
+ gbpusd:["Dollars per pound.","Reflects UK–US rate differences and UK fiscal confidence.","Bank of England versus Fed policy, UK data and risk appetite."]});

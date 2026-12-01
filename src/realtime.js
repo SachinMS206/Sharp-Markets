@@ -2,7 +2,7 @@
    - Crypto: Coinbase public WebSocket (tick by tick), plus CoinGecko every 60 s.
    - Indices, yields, FX, commodities, heatmaps, news, calendar: TradingView's free embeddable widgets.
    Where a feed cannot load (blocked network, preview frames), the page keeps the dated record from data.js. */
-const TV_SYM={spx:"FOREXCOM:SPXUSD",indu:"FOREXCOM:DJI",ndx:"FOREXCOM:NSXUSD",vix:"CAPITALCOM:VIX",sensex:"BSE:SENSEX",
+const TV_SYM={spx:"FOREXCOM:SPXUSD",nikkei:"INDEX:NKY",dax:"INDEX:DEU40",gbpusd:"FX:GBPUSD",indu:"FOREXCOM:DJI",ndx:"FOREXCOM:NSXUSD",vix:"CAPITALCOM:VIX",sensex:"BSE:SENSEX",
  us2y:"FRED:DGS2",us10y:"FRED:DGS10",us30y:"FRED:DGS30",dxy:"CAPITALCOM:DXY",eurusd:"FX:EURUSD",usdjpy:"FX:USDJPY",usdinr:"FX_IDC:USDINR",gold:"OANDA:XAUUSD",silver:"OANDA:XAGUSD",copper:"CAPITALCOM:COPPER",
  brent:"TVC:UKOIL",wti:"TVC:USOIL",btc:"BITSTAMP:BTCUSD",eth:"BITSTAMP:ETHUSD",sol:"BINANCE:SOLUSDT",xrp:"BITSTAMP:XRPUSD",bnb:"BINANCE:BNBUSDT"}; /* every symbol checked to load in TradingView's free widgets; yields are FRED daily series */
 const LIVE={on:false,src:"",t:null,hist:{}};
