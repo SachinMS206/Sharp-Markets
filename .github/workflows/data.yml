@@ -1,0 +1,46 @@
+name: Data pipeline
+on:
+  schedule:
+    - cron: "40 6 * * 2-6"   # 06:40 UTC Tue–Sat: FRED has posted the previous US session
+    - cron: "40 22 * * 1-5"  # 22:40 UTC Mon–Fri: after the New York close (crypto, early FRED series)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: data-pipeline
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests (offline)
+        run: python3 -m unittest tests.test_pipeline -v
+      - name: Fetch, validate and write history
+        run: python3 -m pipeline --out .
+      - name: Summary
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d = json.load(open("history.json"))
+          print(f"### Data pipeline: {d['series_ok']}/{d['series_total']} series ok ({d['generated']})")
+          print("| Series | Latest | Value | Day | Checks |\n|---|---|---|---|---|")
+          chk = {c["key"]: c for c in d["checks"]}
+          for k, s in d["series"].items():
+              L, c = s["latest"], chk.get(k, {})
+              note = "; ".join(c.get("errors", []) + c.get("warnings", [])) or "ok"
+              print(f"| {s['label']} | {L['date']} | {L['value']} | {L['day']} | {note} |")
+          PY
+      - name: Commit if the data changed
+        run: |
+          git config user.name "sharp-markets-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add history.json history.js
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "Data: refresh $(date -u +%Y-%m-%d) ($(python3 -c "import json;d=json.load(open('history.json'));print(f\"{d['series_ok']}/{d['series_total']} series\")"))"
+          git pull --rebase --quiet
+          git push
