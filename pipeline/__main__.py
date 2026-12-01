@@ -55,7 +55,7 @@ def run(out_dir: Path, check_only: bool = False, days: int = 400) -> int:
         warn = f"  ({'; '.join(rep.warnings)})" if rep.warnings else ""
         print(f"ok   {s.key:9} {len(obs):4} obs, last {obs[-1][0]} = {obs[-1][1]}  [{time.time()-t0:.1f}s]{warn}")
         if s.source == "coingecko":
-            time.sleep(6)  # stay well inside CoinGecko's free rate limit
+            time.sleep(10)  # stay well inside CoinGecko's free rate limit
 
     doc = {
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
