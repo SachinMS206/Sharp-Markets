@@ -1,6 +1,8 @@
 """Build index.html from src/. Run: python3 build.py
 data.js stays a separate file at the repo root so the daily refresh only touches figures, never code.
 """
+import hashlib
+import re
 import pathlib, sys
 
 ROOT = pathlib.Path(__file__).parent
@@ -17,7 +19,11 @@ stack = ("new MutationObserver(()=>{for(const c of document.querySelectorAll('.s
          "while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}})"
          ".observe(document,{childList:true,subtree:true})")
 
-def page(data_tag):
+FONTS = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
+TAGLINE = re.search(r'tagline:"([^"]+)"', (ROOT / "data.js").read_text()).group(1)
+
+
+def page(data_tag, app):
     return f'''<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{NAME}</title><meta name="description" content="{DESC}">
@@ -29,17 +35,22 @@ def page(data_tag):
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE_URL}og.png">
 <link rel="artifact-thumbnail" href="og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="{FONTS}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="{FONTS}"></noscript>
 <style>{css}</style>
 <script>{stack}</script>
 </head><body>
+<script>if(location.hash&&!/^#(home)?$/.test(location.hash))document.documentElement.classList.add("deep")</script>
+<div id="pre"><div class="pre-top"><div class="wrap"><b>{NAME}</b></div></div><div class="band fp"><div class="wrap"><div class="fp-top"><div><h1>{TAGLINE}</h1><p class="lede">Live prices, real hedge-fund signals and plain-English research, all in one place.</p></div></div></div></div></div>
 <noscript><p style="padding:20px">{NAME} needs JavaScript to draw its charts and tools.</p></noscript>
 {data_tag}
-<script>
-{js}
-</script></body></html>'''
+{app}
+</body></html>'''
 
-(ROOT / "index.html").write_text(page('<script src="contact.js"></script><script src="data.js"></script><script src="history.js"></script><script src="research.js"></script>'))
+# The app is a separate, cache-busted file; every script is deferred (they still run in order),
+# so the static first screen above paints while they download.
+(ROOT / "app.js").write_text(js)
+ver = hashlib.sha256(js.encode()).hexdigest()[:10]
+(ROOT / "index.html").write_text(page("".join(f'<script defer src="{f}"></script>' for f in ["contact.js", "data.js", "history.js", "research.js"]), f'<script defer src="app.js?v={ver}"></script>'))
 if "--test" in sys.argv:  # single self-contained file for local testing
-    (ROOT / "test.html").write_text(page("<script>" + (ROOT / "data.js").read_text() + "</script>" + (("<script>" + (ROOT / "history.js").read_text() + "</script>") if (ROOT / "history.js").exists() else "") + (("<script>" + (ROOT / "research.js").read_text() + "</script>") if (ROOT / "research.js").exists() else "")))
+    (ROOT / "test.html").write_text(page("<script>" + (ROOT / "data.js").read_text() + "</script>" + (("<script>" + (ROOT / "history.js").read_text() + "</script>") if (ROOT / "history.js").exists() else "") + (("<script>" + (ROOT / "research.js").read_text() + "</script>") if (ROOT / "research.js").exists() else ""), "<script>" + js + "</script>"))
 print("built index.html")

@@ -1,3 +1,8 @@
 index.html linguist-generated=true
 src/land.js linguist-generated=true
 docs/** linguist-documentation=true
+app.js linguist-generated=true
+history.js linguist-generated=true
+research.js linguist-generated=true
+history.json linguist-generated=true
+research.json linguist-generated=true
