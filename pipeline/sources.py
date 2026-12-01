@@ -77,30 +77,6 @@ def fetch_coingecko(coin: str, days: int) -> list[tuple[str, float]]:
     return parse_coingecko(_get(coingecko_url(coin, days)))
 
 
-# ---------- Stooq (daily CSV; used for series with no official free feed) ----------
-
-def stooq_url(sym: str) -> str:
-    return f"https://stooq.com/q/d/l/?s={sym}&i=d"
-
-
-def parse_stooq(text: str) -> list[tuple[str, float]]:
-    """Date,Open,High,Low,Close[,Volume]; returns (date, close)."""
-    rows = list(csv.reader(io.StringIO(text.strip())))
-    if not rows or not rows[0] or rows[0][0].lower() != "date" or "close" not in [c.lower() for c in rows[0]]:
-        raise ValueError(f"unexpected Stooq response: {text[:80]!r}")
-    ci = [c.lower() for c in rows[0]].index("close")
-    out = []
-    for r in rows[1:]:
-        if len(r) > ci and r[ci] not in ("", "null"):
-            datetime.strptime(r[0], "%Y-%m-%d")
-            out.append((r[0], float(r[ci])))
-    return out
-
-
-def fetch_stooq(sym: str, start: date) -> list[tuple[str, float]]:
-    return [(d, v) for d, v in parse_stooq(_get(stooq_url(sym))) if d >= start.isoformat()]
-
-
 # ---------- Coinbase Exchange (public candles, no key) ----------
 
 def coinbase_url(product: str, start: date, end: date) -> str:
@@ -143,8 +119,6 @@ def fetch(series, start: date):
 
 
 def _fetch_one(source: str, sid: str, start: date):
-    if source == "stooq":
-        return fetch_stooq(sid, start)
     if source == "fred":
         return fetch_fred(sid, start)
     if source == "coinbase":

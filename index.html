@@ -241,6 +241,9 @@ table.board .chg{display:inline-block;min-width:64px;text-align:right;padding:2p
 .paper .ptab{font:14px var(--sans);margin:14px 0 6px}.paper .pfoot{font:12px/1.5 var(--sans);color:var(--mute);border-top:1px solid var(--line);margin-top:30px;padding-top:10px}
 @media print{.paper{max-width:none;padding:0;font-size:10.5pt;line-height:1.5}.paper h1{font-size:20pt}.paper h2{font-size:13pt;margin-top:14pt;break-after:avoid}.paper .chart,.paper table{break-inside:avoid}}
 .paper{overflow-wrap:anywhere}@media(max-width:560px){.paper{padding:6px 16px 40px;font-size:16px}}
+.ticket{margin:4px 0 22px}.corr td{font-size:13px;min-width:64px}.corr th{font-weight:500}
+.mc{padding-left:18px}.mc li{margin-bottom:10px}
+.mcbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 18px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-decoration:none;color:var(--ink)}.mcbar:hover{border-color:var(--ink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -248,5 +251,5 @@ table.board .chg{display:inline-block;min-width:64px;text-align:right;padding:2p
 <div id="pre"><div class="pre-top"><div class="wrap"><b>Sharp Markets</b></div></div><div class="band fp"><div class="wrap"><div class="fp-top"><div><h1>Every market, explained as it moves.</h1><p class="lede">Live prices, real hedge-fund signals and plain-English research, all in one place.</p></div></div></div></div></div>
 <noscript><p style="padding:20px">Sharp Markets needs JavaScript to draw its charts and tools.</p></noscript>
 <script defer src="contact.js"></script><script defer src="data.js"></script><script defer src="history.js"></script><script defer src="research.js"></script>
-<script defer src="app.js?v=3055decb57"></script>
+<script defer src="app.js?v=9dd5b95a5e"></script>
 </body></html>

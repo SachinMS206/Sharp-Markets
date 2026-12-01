@@ -63,7 +63,7 @@ route("home",{title:SITE.name,html:()=>{const N=NOTES[0];return `
  <div class="band fp"><div class="wrap">
   <div class="fp-top"><div><h1>${esc(SITE.tagline)}</h1><p class="lede">Live prices, real hedge-fund signals and plain-English research, all in one place.</p></div>
   <div class="fp-meta"><span id="livePill2" class="small mute">${esc(ASOF)}</span><a class="btn pri" href="#live-markets">Live Markets</a></div></div>
-  <div class="fp-grid">
+  ${typeof MORNING!=="undefined"&&MORNING?`<a class="mcbar" href="#morning-call"><span class="tag">Morning call · ${esc(MORNING.date.split(" ").slice(0,3).join(" "))}</span> <b>${esc(MORNING.headline)}</b> <span aria-hidden="true">→</span></a>`:""}<div class="fp-grid">
    <article class="fp-lead"><span class="tag">Daily note · ${esc(N.date)}</span><h2><a href="#daily-note" style="text-decoration:none">${esc(N.title)}</a></h2>
     ${N.points.map(p=>`<h3>${esc(p[0])}</h3><p class="mute">${esc(p[1])}</p>`).join("")}<p><a href="#daily-note">Read the note →</a></p></article>
    <div class="fp-chart"><div class="fp-h"><b>S&amp;P 500</b><span data-q="spx" data-f="last">${fmtInst(instById("spx"))}</span><span data-q="spx" data-f="day" class="${cl(instById("spx").day)}">${sg(instById("spx").day)}</span></div><div id="fpTV" style="height:420px"></div></div>

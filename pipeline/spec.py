@@ -14,7 +14,7 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class Series:
     key: str
-    source: str  # "fred", "stooq", "coinbase" or "coingecko"
+    source: str  # "fred", "coinbase" or "coingecko"
     sid: str  # FRED series id or CoinGecko coin id
     label: str
     kind: str  # "level" or "rate"
@@ -28,7 +28,6 @@ class Series:
 FRED_URL = "https://fred.stlouisfed.org/series/{sid}"
 COINGECKO_URL = "https://www.coingecko.com/en/coins/{sid}"
 COINBASE_URL = "https://exchange.coinbase.com/trade/{sid}"
-STOOQ_URL = "https://stooq.com/q/?s={sid}"
 
 SERIES = [
     # US equities (closing levels)
@@ -62,13 +61,9 @@ SERIES = [
     # Oil (spot, $/barrel; EIA via FRED, published with a lag)
     Series("brent", "fred", "DCOILBRENTEU", "Brent crude", "level", 10, 250, 25, stale_days=14, inst="brent"),
     Series("wti", "fred", "DCOILWTICO", "WTI crude", "level", 10, 250, 25, stale_days=14, inst="wti"),
-    # Metals and non-US equity indices (Stooq daily closes; FRED fallback where one exists)
-    Series("gold", "stooq", "xauusd", "Gold, spot ($/oz)", "level", 500, 10000, 12, stale_days=7, inst="gold"),
-    Series("silver", "stooq", "xagusd", "Silver, spot ($/oz)", "level", 5, 300, 20, stale_days=7, inst="silver"),
-    Series("copperf", "stooq", "hg.f", "Copper, COMEX front month ($/lb)", "level", 1, 20, 20, stale_days=7),
-    Series("nikkei", "stooq", "^nkx", "Nikkei 225", "level", 10000, 150000, 15, stale_days=7, inst="nikkei"),
-    Series("topix", "stooq", "^tpx", "Topix", "level", 500, 10000, 15, stale_days=7, inst="topix"),
-    Series("nifty", "stooq", "^nsei|^nif50|^nifty", "Nifty 50", "level", 5000, 100000, 15, stale_days=7, inst="nifty"),
+    # Gold proxy and Japan (gold: PAX Gold, a token backed by allocated London gold bars, tracks spot closely)
+    Series("goldp", "coinbase", "PAXG-USD", "Gold proxy: PAX Gold ($/oz)", "level", 500, 10000, 12, stale_days=4),
+    Series("nikkei", "fred", "NIKKEI225", "Nikkei 225", "level", 10000, 150000, 15, stale_days=10, inst="nikkei"),
     # Crypto (Coinbase daily candles, close at 00:00 UTC; BNB is not on Coinbase)
     Series("btc", "coinbase", "BTC-USD", "Bitcoin", "level", 1000, 1_000_000, 30, stale_days=3, inst="btc"),
     Series("eth", "coinbase", "ETH-USD", "Ether", "level", 50, 50_000, 35, stale_days=3, inst="eth"),
@@ -81,4 +76,4 @@ BY_KEY = {s.key: s for s in SERIES}
 
 
 def source_url(s: Series) -> str:
-    return {"fred": FRED_URL, "stooq": STOOQ_URL, "coinbase": COINBASE_URL, "coingecko": COINGECKO_URL}[s.source].format(sid=s.sid.split("|")[0])
+    return {"fred": FRED_URL, "coinbase": COINBASE_URL, "coingecko": COINGECKO_URL}[s.source].format(sid=s.sid.split("|")[0])
