@@ -68,7 +68,9 @@ def main(argv=None) -> int:
             rows = json.loads(_get(markets_extra.AUCTION_URL.format(t=t)))
             rows = rows if isinstance(rows, list) else rows.get("securityList", rows.get("data", []))
             auction_rows += rows
-            print(f"ok   auctions {t}: {len(rows)} rows; fields {sorted(rows[0])[:60] if rows else []}")
+            keep = ("securityType", "securityTerm", "originalSecurityTerm", "tips", "floatingRate", "highYield", "bidToCoverRatio",
+                    "totalAccepted", "primaryDealerAccepted", "directBidderAccepted", "indirectBidderAccepted", "auctionDate", "reopening")
+            print(f"ok   auctions {t}: {len(rows)} rows; sample {json.dumps({k: rows[0].get(k) for k in keep}) if rows else ''}")
         except Exception as e:
             print(f"FAIL auctions {t} {e}", file=sys.stderr)
     doc = {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "status": {}}
