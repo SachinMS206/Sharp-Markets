@@ -51,7 +51,7 @@ The book sits under a house view across 15 asset classes and overweight/neutral/
 fetch (FRED CSV, Coinbase candles) -> validate -> derive -> write history.json / history.js -> commit
 ```
 
-- **33 series**: S&P 500, Nasdaq, Dow, VIX; the Treasury curve (3M to 30Y), 10-year TIPS and breakevens; ICE BofA high-yield and investment-grade spreads; EUR, GBP, JPY and INR against the dollar; Brent and WTI; bitcoin, ether, Solana, XRP and BNB. About 7,700 observations a run.
+- **33 series**: S&P 500, Nasdaq, Dow, VIX; the Treasury curve (1M to 30Y, 11 maturities), 10-year TIPS and breakevens; ICE BofA high-yield and investment-grade spreads; EUR, GBP, JPY and INR against the dollar; Brent and WTI; bitcoin, ether, Solana, XRP and BNB; the Nikkei 225; and gold through PAX Gold, a token backed by allocated London bars. About 7,700 observations a run.
 - **Validation before publishing**: dates strictly increasing, values inside a plausible band, no future-dated observations, one-day jumps and stale feeds flagged. A series that fails keeps its last good copy, so one bad feed never blanks the site.
 - **Derived figures**: daily and month-to-date changes (per cent for prices, points for yields), the yield curve, 10Y−2Y, 10Y−3M and breakeven inflation.
 - **Scheduled** in [`.github/workflows/data.yml`](.github/workflows/data.yml) at 06:40 and 22:40 UTC on weekdays. It runs its own tests first and commits only when the data changed. Each run writes a summary table to the Actions page.
@@ -63,7 +63,7 @@ python -m pipeline --check-only   # fetch and validate only
 python -m unittest tests.test_pipeline -v
 ```
 
-Not covered yet: the dollar index, gold, silver, copper and non-US indices, which have no free official daily feed. They are recorded from dated news sources and shown with their date.
+Not covered yet: the dollar index, silver, copper, Topix, Nifty and European indices, which have no free official daily feed (Stooq was tried and blocks automated access). They are recorded from dated news sources and shown with their date.
 
 ## Research layer
 
