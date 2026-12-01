@@ -19,11 +19,15 @@ jobs:
         with:
           python-version: "3.12"
       - name: Unit tests (offline)
-        run: python3 -m unittest tests.test_pipeline tests.test_research -v
+        run: python3 -m unittest tests.test_pipeline tests.test_research tests.test_credit -v
       - name: Fetch, validate and write history
         run: python3 -m pipeline --out .
       - name: Research layer (curve model, idea ledger, backtests, event study)
         run: python3 -m pipeline.research --out .
+      - name: Single-name credit (equity-implied CDS)
+        env:
+          TIINGO_TOKEN: ${{ secrets.TIINGO_TOKEN }}
+        run: python3 -m pipeline.credit --out .
       - name: Summary
         run: |
           python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
@@ -38,12 +42,20 @@ jobs:
               print(f"| {s['label']} | {L['date']} | {L['value']} | {L['day']} | {note} |")
           r = json.load(open("research.json"))
           print("\n### Research layer: " + ", ".join(f"{k} {v}" for k, v in r["status"].items()))
+          try:
+              c = json.load(open("credit.json"))
+              print(f"\n### Credit monitor: {sum(v == 'ok' for v in c['status'].values())}/{len(c['status'])} names")
+              print("| Name | 5y bp | Status |\n|---|---|---|")
+              for tk, st in c["status"].items():
+                  print(f"| {tk} | {c['names'].get(tk, {}).get('cds5_bp', '')} | {st} |")
+          except Exception as e:
+              print(f"\nCredit monitor: {e}")
           PY
       - name: Commit if the data changed
         run: |
           git config user.name "sharp-markets-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add history.json history.js research.json research.js
+          git add history.json history.js research.json research.js $(ls credit.json credit.js 2>/dev/null)
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git commit -m "Data: refresh $(date -u +%Y-%m-%d) ($(python3 -c "import json;d=json.load(open('history.json'));print(f\"{d['series_ok']}/{d['series_total']} series\")"))"
           git pull --rebase --quiet
