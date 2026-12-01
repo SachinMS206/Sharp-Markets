@@ -21,7 +21,7 @@
 | **Research** | Deep dives, daily close note, chart of the day, 11 central banks with every rate gap, recession watch, market history since 1929 |
 | **Quality** | Zero axe-core accessibility violations (WCAG 2 A/AA) across all 101 pages in light and dark mode; Lighthouse desktop performance 99, accessibility 100, SEO 100; no horizontal overflow at 375 px |
 | **Engineering** | JavaScript front end, Python reference library and build; JS–Python cross-checked tests; CI on every push; hosting cost £0 |
-| **Data pipeline** | Python package (standard library only) that fetches 26 official daily series from FRED and Coinbase, validates them (order, range, future dates, jumps, staleness), derives changes and spreads, and is committed by GitHub Actions twice each weekday; 21 offline unit tests |
+| **Data pipeline** | Python package (standard library only) that fetches 33 daily series from FRED and Coinbase, validates them (order, range, future dates, jumps, staleness), derives changes and spreads, and is committed by GitHub Actions twice each weekday; 21 offline unit tests |
 
 ## Trade ideas: what I think is mispriced
 
@@ -51,7 +51,7 @@ The book sits under a house view across 15 asset classes and overweight/neutral/
 fetch (FRED CSV, Coinbase candles) -> validate -> derive -> write history.json / history.js -> commit
 ```
 
-- **26 series**: S&P 500, Nasdaq, Dow, VIX; the Treasury curve (3M to 30Y), 10-year TIPS and breakevens; ICE BofA high-yield and investment-grade spreads; EUR, GBP, JPY and INR against the dollar; Brent and WTI; bitcoin, ether, Solana, XRP and BNB. About 7,700 observations a run.
+- **33 series**: S&P 500, Nasdaq, Dow, VIX; the Treasury curve (3M to 30Y), 10-year TIPS and breakevens; ICE BofA high-yield and investment-grade spreads; EUR, GBP, JPY and INR against the dollar; Brent and WTI; bitcoin, ether, Solana, XRP and BNB. About 7,700 observations a run.
 - **Validation before publishing**: dates strictly increasing, values inside a plausible band, no future-dated observations, one-day jumps and stale feeds flagged. A series that fails keeps its last good copy, so one bad feed never blanks the site.
 - **Derived figures**: daily and month-to-date changes (per cent for prices, points for yields), the yield curve, 10Y−2Y, 10Y−3M and breakeven inflation.
 - **Scheduled** in [`.github/workflows/data.yml`](.github/workflows/data.yml) at 06:40 and 22:40 UTC on weekdays. It runs its own tests first and commits only when the data changed. Each run writes a summary table to the Actions page.
@@ -79,6 +79,16 @@ Not covered yet: the dollar index, gold, silver, copper and non-US indices, whic
 **Working paper:** [When yields rise, stocks fall, but only on policy days](papers/policy-day-sign-flip.pdf), a three-page write-up of the event study with robustness checks by year, limitations and trading implications ([web version](https://sachinms206.github.io/Sharp-Markets/#paper), recomputed as new events arrive).
 
 Also new: a live **options volatility surface** from Deribit's full BTC and ETH chains (smiles, term structure, 25-delta risk reversals and butterflies, Breeden–Litzenberger risk-neutral density; maths tested in [`tests/vol.test.js`](tests/vol.test.js)), a **market-making game** against noise and informed traders, a **timed mental-maths and sequences trainer** in the style of trading-firm tests, and **one-page printable pitch sheets** with PDFs as pitched in [`pitches/`](pitches).
+
+## Desk layer: trades as they would be run
+
+| | What it does | On the site |
+|---|---|---|
+| **Execution tickets** | Every pitch turned into the trade a desk would put on, sized to a $100,000 risk budget: instruments and sizes, DV01- and CS01-neutral hedge ratios from the bond library, option Greeks from the pricing library, and the carry the position earns or pays. | Each pitch page |
+| **Book risk** | The pitches run as one portfolio on a year of daily pipeline data: volatility, parametric and historical VaR, expected shortfall, correlation, each pitch's share of risk, and scenario P&L for a hawkish policy day (using event-day betas), an equity sell-off and an oil spike. ([`pipeline/book.py`](pipeline/book.py)) | [Book risk](https://sachinms206.github.io/Sharp-Markets/#book-risk) |
+| **Carry and forwards** | Three-month carry and roll-down for every maturity, and the forward rates the curve prices, from the daily Nelson–Siegel fit. | [Curve lab](https://sachinms206.github.io/Sharp-Markets/#cl-carry) |
+| **Stock–bond correlation** | Rolling 3- and 12-month correlation of US equities and 10-year Treasuries since 1990, with regime spans. ([`pipeline/stockbond.py`](pipeline/stockbond.py)) | [Stock–bond](https://sachinms206.github.io/Sharp-Markets/#stock-bond) |
+| **Morning call** | A 60-second read before the European open, rewritten automatically each weekday morning from overnight news and the site's data. | [Morning call](https://sachinms206.github.io/Sharp-Markets/#morning-call) |
 
 ## Signals: what the professionals watch, live
 
