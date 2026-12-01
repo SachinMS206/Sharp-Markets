@@ -97,7 +97,15 @@ const SOURCES = {
  boe:["Bank of England, Monetary Policy Report, November 2026","https://www.bankofengland.co.uk/monetary-policy-report/2026/November-2026"],
  cbcal:["Central bank calendar, 30 Nov 2026","https://interestratedecision.com/calendar/"],
  kpmg:["KPMG central bank scanner, November 2026","https://kpmg.com/us/en/articles/2026/november-2026-central-bank-scanner.html"],
- fox:["Fox Business, stocks 30 Nov 2026","https://www.foxbusiness.com/markets/stocks-11-30-2026"]
+ fox:["Fox Business, stocks 30 Nov 2026","https://www.foxbusiness.com/markets/stocks-11-30-2026"],
+ piq:["PiQ / Reuters, Asian stocks mixed as Treasury yields rise, 1 Dec 2026","https://piqmarkets.com/story/asian-stocks-mixed-as-treasury-yields-rise-and-dollar-holds-near-20-month-high"],
+ reutersasia:["Reuters via Business Standard, Asian stocks pause, dollar supported, 1 Dec 2026","https://www.business-standard.com/amp/markets/news/asian-stocks-pause-dollar-supported-as-ai-and-us-fed-risks-in-focus-126120100098_1.html"],
+ finscans:["FinScans, Asian stocks mixed as Kospi gains, 1 Dec 2026","https://finscans.com/news/2026/12/01/asian-stocks-mixed-as-kospi-gains-2-and-china-manufacturing"],
+ saxo1dec:["Saxo, Asia market quick take, 1 Dec 2026","https://www.home.saxo/en-sg/content/articles/macro/asia-market-quick-take-1-december-2026-01122026"],
+ invcal:["Investing.com, manufacturing PMI, ISM and JOLTS due Tuesday, 30 Nov 2026","https://uk.investing.com/news/stock-market-news/manufacturing-pmi-ism-data-and-jolts-job-openings-due-tuesday-93CH-5009296"],
+ fxco:["FX.co, EUR/USD week preview: ISM, euro-area CPI and payrolls, 30 Nov 2026","https://www.fx.co/en/analysis/465113"],
+ admiral:["Admirals, week ahead 30 Nov to 4 Dec 2026","https://admiralmarkets.com/analytics/traders-blog/week-ahead-30-november-4-december-2026"],
+ traderfactor:["TraderFactor, dollar steadies as ISM, JOLTS and euro-area inflation take focus, 1 Dec 2026","https://traderfactor.com/dollar-steadies-ism-jolts-europe-inflation-focus/"]
 };
 
 /* Monthly paths: recorded anchor points [index, value]; everything between anchors is modelled */
@@ -293,19 +301,19 @@ const RW_TEXT = {
    bullets: 4–6 one-sentence points; today: [time, event, note]; levels: [market, level, why it matters];
    focus: {id: one of IDEAS, text}; sources: SOURCES keys. ===== */
 const MORNING = {
- date:"Tuesday 1 December 2026", asof:"prepared 02:45 London, before the Asian close",
- headline:"A rebound into month-end, with the Fed hike still to come",
+ date:"Tuesday 1 December 2026", asof:"06:50 London, before the European open",
+ headline:"Asia is mixed, yields edge up and euro-area inflation is the first test of December",
  bullets:[
-  "US stocks finished November with a bounce: the S&P 500 rose 0.65% to 7,344.73 and the Nasdaq 1.45% on Monday, but both fell over the month (−3.1% and −3.8%).",
-  "Futures still give a quarter-point Fed hike on 9 December roughly 85–89% odds; the 10-year sits at 4.94%, back where November started.",
-  "The dollar index is at 104.0, a 22-month high; gold is near $3,635 and Brent at $90.60 after its first monthly fall since June.",
-  "Bitcoin is near $59,400 after its worst month of 2026.",
-  "The week's tests are Thursday's jobless claims, Friday's November payrolls and the Reserve Bank of India's decision on Friday."],
- today:[["Thu 3 Dec, 08:30 ET","US initial jobless claims","about 195k expected"],["Fri 4 Dec, 08:30 ET","US jobs report, November","+90k and 4.1% expected"],["Fri 4 Dec, 10:00 IST","Reserve Bank of India decision","repo rate 5.50%"],["Wed 9 Dec, 14:00 ET","FOMC decision","hike priced"]],
- levels:[["S&P 500","7,344.73","November −3.1%; more than 10% off its record at the low"],["US 10-year","4.94%","4.93–5.12% range in November"],["Brent","$90.60","My short entry; stop $97"],["EUR/GBP","0.8385","My short entry; stop 0.8460"],["Dollar index","104.0","22-month high"]],
- focus:{id:"oil",text:"Brent is the book's biggest single risk on the book-risk page, so it is the position to watch into a week of US data: the pitch is wrong above $97."},
- method:"Compiled from the site's recorded closes and calendar for a 60-second read; rewritten automatically each weekday morning.",
- sources:["cnbc","fed","oil","pillows"]
+  "Asia was mixed on Tuesday morning: the Kospi rose 1.5% and MSCI's Asia-Pacific index outside Japan 0.4%, while the Hang Seng fell 1.1%, mainland blue chips 1% and the Nikkei 0.2%.",
+  "S&P 500 futures were up 0.1% after Monday's 0.65% rebound, and the 10-year Treasury yield rose as much as 3 bp to 4.97% in Asian trading, with the 2-year at 4.77%.",
+  "The dollar index was 104.39, just below Monday's 20-month high of 104.59; USD/JPY was flat at 159.59, close to the 160 level traders watch for intervention.",
+  "Brent was $90.76 (+32 cents) and WTI $82.61 as reports of tanker attacks near Hormuz kept a floor under crude; gold slipped 0.6% to about $3,605 and bitcoin held near $59,300.",
+  "A quarter-point Fed hike on 9 December is treated as certain, with about 8% odds of half a point; today brings euro-area flash inflation at 10:00 and the US ISM manufacturing index and JOLTS at 15:00 UK time."],
+ today:[["10:00 UK","Euro-area flash HICP, November","3.9% expected; 4.0% in October; core 2.6%"],["14:45 UK","US manufacturing PMI, November (final)","54.5 flash"],["15:00 UK","US ISM manufacturing, November","about 55.0–55.2 expected; 55.5 in October; prices 71.1 expected"],["15:00 UK","US JOLTS job openings, October","about 7.45–7.49m expected; 7.52m previously"],["Fri 4 Dec, 13:30 UK","US jobs report, November","+90k and 4.1% expected"]],
+ levels:[["Brent","$90.76","Short entry $90.60; stop $97, target $80"],["Gold","about $3,605","Long entry $3,635; stop $3,420"],["USD/JPY","159.59","Call spread strikes 160/163; 160 is the intervention line"],["US 10-year","4.97%","Breakeven pitch: entry 2.16%, stop 1.95% (10-year real yield was 2.81% on Monday)"],["EUR/GBP","about 0.835","Cross of EUR/USD 1.0889 and GBP/USD 1.3042; short entry 0.8385, stop 0.8460"],["Dollar index","104.39","Just below the 20-month high of 104.59"]],
+ focus:{id:"oil",text:"The Brent short carries about 70% of the book's risk, and today's Gulf headlines are the threat to it: Brent is 16 cents above the $90.60 entry, and the pitch is wrong above its $97 stop."},
+ method:"Compiled from overnight news and the site's data for a 60-second read; rewritten automatically each weekday morning.",
+ sources:["piq","reutersasia","finscans","saxo1dec","invcal","fxco","admiral","traderfactor","cnbc"]
 };
 
 /* ===== World economy table: [economy, policy rate, inflation, unemployment] ===== */
