@@ -13,7 +13,7 @@ function tv(box,type,cfg,fallback){if(!box)return;box.classList.add("tvbox");
  const w=document.createElement("div");w.className="tradingview-widget-container";w.style.cssText="height:100%;width:100%";w.innerHTML='<div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>';
  const s=document.createElement("script");s.src=`https://s3.tradingview.com/external-embedding/embed-widget-${type}.js`;s.async=true;
  s.textContent=JSON.stringify(Object.assign({colorTheme:tvTheme(),theme:tvTheme(),isTransparent:true,locale:"en",width:"100%",height:"100%"},cfg));
- const fb=()=>{if(box.querySelector("iframe"))return;box.classList.remove("tvbox");box.classList.add("tvfb");if(fallback){box.innerHTML=fallback.html();fallback.init&&fallback.init(box)}else box.remove()};
+ const fb=()=>{if(!box.isConnected||box.querySelector("iframe"))return;box.classList.remove("tvbox");box.classList.add("tvfb");if(fallback){box.innerHTML=fallback.html();fallback.init&&fallback.init(box)}else box.remove()};
  s.onerror=fb;w.appendChild(s);box.innerHTML="";box.appendChild(w);const tm=setTimeout(fb,8000);
  const mo=new MutationObserver(()=>{if(box.querySelector("iframe")){clearTimeout(tm);mo.disconnect();setLive("TradingView")}});mo.observe(box,{childList:true,subtree:true})}
 

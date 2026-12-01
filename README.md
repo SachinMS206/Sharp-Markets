@@ -18,7 +18,7 @@
 | **Signals** | 9 alternative-data readouts, each with a live figure, a plain-English reading and how funds use it |
 | **Quant tools** | 11 calculators and 9 simulators, built on a pure-function library covered by unit tests |
 | **Trade ideas** | 11 pitches across rates, credit, FX, commodities, equities and crypto, grouped into four macro themes, with a house view on 15 asset classes, views on all 11 US sectors and 9 deep dives; each pitch has entry, target, stop, catalysts, risks, sizing and live tracking |
-| **Research** | Deep dives, daily close note, chart of the day, central banks, recession watch, market history since 1929 |
+| **Research** | Deep dives, daily close note, chart of the day, 11 central banks with every rate gap, recession watch, market history since 1929 |
 | **Engineering** | JavaScript front end, Python reference library and build; JS–Python cross-checked tests; CI on every push; hosting cost £0 |
 | **Pipeline** | An automated job researches each close and commits the new data, which redeploys the site |
 
