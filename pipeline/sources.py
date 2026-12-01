@@ -77,11 +77,43 @@ def fetch_coingecko(coin: str, days: int) -> list[tuple[str, float]]:
     return parse_coingecko(_get(coingecko_url(coin, days)))
 
 
+# ---------- Coinbase Exchange (public candles, no key) ----------
+
+def coinbase_url(product: str, start: date, end: date) -> str:
+    return (f"https://api.exchange.coinbase.com/products/{product}/candles"
+            f"?granularity=86400&start={start.isoformat()}T00:00:00Z&end={end.isoformat()}T00:00:00Z")
+
+
+def parse_coinbase(payload: str | list) -> list[tuple[str, float]]:
+    """Candles are [time, low, high, open, close, volume], newest first.
+    Returns (date, close) oldest first, one per UTC day."""
+    rows = json.loads(payload) if isinstance(payload, str) else payload
+    if not isinstance(rows, list):
+        raise ValueError(f"unexpected Coinbase payload: {str(rows)[:120]}")
+    by_day = {datetime.fromtimestamp(r[0], tz=timezone.utc).date().isoformat(): float(r[4]) for r in rows}
+    return sorted(by_day.items())
+
+
+def fetch_coinbase(product: str, start: date, today: date | None = None) -> list[tuple[str, float]]:
+    """Coinbase returns at most 300 candles per call, so page through the range."""
+    today = today or date.today()
+    out: dict[str, float] = {}
+    lo = start
+    while lo <= today:
+        hi = min(lo + timedelta(days=299), today + timedelta(days=1))
+        out.update(parse_coinbase(_get(coinbase_url(product, lo, hi))))
+        lo = hi + timedelta(days=1)
+        time.sleep(0.5)
+    return sorted(out.items())
+
+
 def fetch(series, start: date):
     if series.source == "fred":
         return fetch_fred(series.sid, start)
-    if series.source == "coingecko":
-        days = max(2, (date.today() - start).days)
+    if series.source == "coinbase":
+        return fetch_coinbase(series.sid, start)
+    if series.source == "coingecko":  # free tier: at most 365 days
+        days = min(365, max(2, (date.today() - start).days))
         return fetch_coingecko(series.sid, days)
     raise ValueError(f"unknown source {series.source}")
 

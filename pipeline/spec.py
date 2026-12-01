@@ -14,7 +14,7 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class Series:
     key: str
-    source: str  # "fred" or "coingecko"
+    source: str  # "fred", "coinbase" or "coingecko"
     sid: str  # FRED series id or CoinGecko coin id
     label: str
     kind: str  # "level" or "rate"
@@ -27,6 +27,7 @@ class Series:
 
 FRED_URL = "https://fred.stlouisfed.org/series/{sid}"
 COINGECKO_URL = "https://www.coingecko.com/en/coins/{sid}"
+COINBASE_URL = "https://exchange.coinbase.com/trade/{sid}"
 
 SERIES = [
     # US equities (closing levels)
@@ -55,11 +56,11 @@ SERIES = [
     # Oil (spot, $/barrel; EIA via FRED, published with a lag)
     Series("brent", "fred", "DCOILBRENTEU", "Brent crude", "level", 10, 250, 25, stale_days=14, inst="brent"),
     Series("wti", "fred", "DCOILWTICO", "WTI crude", "level", 10, 250, 25, stale_days=14, inst="wti"),
-    # Crypto (CoinGecko daily close, 00:00 UTC)
-    Series("btc", "coingecko", "bitcoin", "Bitcoin", "level", 1000, 1_000_000, 30, stale_days=3, inst="btc"),
-    Series("eth", "coingecko", "ethereum", "Ether", "level", 50, 50_000, 35, stale_days=3, inst="eth"),
-    Series("sol", "coingecko", "solana", "Solana", "level", 1, 5000, 45, stale_days=3, inst="sol"),
-    Series("xrp", "coingecko", "ripple", "XRP", "level", 0.05, 100, 50, stale_days=3, inst="xrp"),
+    # Crypto (Coinbase daily candles, close at 00:00 UTC; BNB is not on Coinbase)
+    Series("btc", "coinbase", "BTC-USD", "Bitcoin", "level", 1000, 1_000_000, 30, stale_days=3, inst="btc"),
+    Series("eth", "coinbase", "ETH-USD", "Ether", "level", 50, 50_000, 35, stale_days=3, inst="eth"),
+    Series("sol", "coinbase", "SOL-USD", "Solana", "level", 1, 5000, 45, stale_days=3, inst="sol"),
+    Series("xrp", "coinbase", "XRP-USD", "XRP", "level", 0.05, 100, 50, stale_days=3, inst="xrp"),
     Series("bnb", "coingecko", "binancecoin", "BNB", "level", 10, 10000, 40, stale_days=3, inst="bnb"),
 ]
 
@@ -67,4 +68,4 @@ BY_KEY = {s.key: s for s in SERIES}
 
 
 def source_url(s: Series) -> str:
-    return (FRED_URL if s.source == "fred" else COINGECKO_URL).format(sid=s.sid)
+    return {"fred": FRED_URL, "coinbase": COINBASE_URL, "coingecko": COINGECKO_URL}[s.source].format(sid=s.sid)

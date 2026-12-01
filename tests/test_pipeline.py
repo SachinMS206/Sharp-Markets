@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from pipeline.checks import move, validate  # noqa: E402
-from pipeline.sources import parse_coingecko, parse_fred_csv  # noqa: E402
+from pipeline.sources import parse_coinbase, parse_coingecko, parse_fred_csv  # noqa: E402
 from pipeline.spec import BY_KEY, SERIES  # noqa: E402
 from pipeline.transform import compact, latest, month_to_date  # noqa: E402
 
@@ -48,6 +48,17 @@ class ParseCoinGecko(unittest.TestCase):
         payload = {"prices": [[t0 - day, 59000.0], [t0, 59404.0], [t0 + 3_600_000, 59500.0]]}
         obs = parse_coingecko(json.dumps(payload))
         self.assertEqual(obs, [("2026-11-30", 59000.0), ("2026-12-01", 59500.0)])
+
+
+class ParseCoinbase(unittest.TestCase):
+    def test_close_oldest_first(self):
+        t0 = 1_796_083_200  # 2026-12-01 00:00 UTC
+        rows = [[t0, 58000, 60000, 59404, 59800, 10], [t0 - 86400, 57000, 60000, 58000, 59404, 12]]
+        self.assertEqual(parse_coinbase(rows), [("2026-11-30", 59404.0), ("2026-12-01", 59800.0)])
+
+    def test_error_payload(self):
+        with self.assertRaises(ValueError):
+            parse_coinbase({"message": "NotFound"})
 
 
 class Validate(unittest.TestCase):
@@ -101,7 +112,7 @@ class Spec(unittest.TestCase):
         for s in SERIES:
             self.assertLess(s.lo, s.hi, s.key)
             self.assertIn(s.kind, ("level", "rate"))
-            self.assertIn(s.source, ("fred", "coingecko"))
+            self.assertIn(s.source, ("fred", "coinbase", "coingecko"))
 
     def test_feeds_real_site_instruments(self):
         data = (Path(__file__).resolve().parents[1] / "data.js").read_text()
