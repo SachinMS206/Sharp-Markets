@@ -91,7 +91,7 @@ class BuildName(unittest.TestCase):
         random.seed(1)
         prices, px = [], 20.0
         d0 = __import__("datetime").date(2024, 1, 1)
-        for i in range(500):
+        for i in range(1400):
             px *= math.exp(random.gauss(0, .025))
             prices.append({"date": (d0 + __import__("datetime").timedelta(days=i)).isoformat(),
                            "close": px, "adj": px, "split": 1.0})
