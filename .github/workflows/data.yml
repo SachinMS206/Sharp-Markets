@@ -19,9 +19,11 @@ jobs:
         with:
           python-version: "3.12"
       - name: Unit tests (offline)
-        run: python3 -m unittest tests.test_pipeline -v
+        run: python3 -m unittest tests.test_pipeline tests.test_research -v
       - name: Fetch, validate and write history
         run: python3 -m pipeline --out .
+      - name: Research layer (curve model, idea ledger, backtests, event study)
+        run: python3 -m pipeline.research --out .
       - name: Summary
         run: |
           python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
@@ -34,12 +36,14 @@ jobs:
               L, c = s["latest"], chk.get(k, {})
               note = "; ".join(c.get("errors", []) + c.get("warnings", [])) or "ok"
               print(f"| {s['label']} | {L['date']} | {L['value']} | {L['day']} | {note} |")
+          r = json.load(open("research.json"))
+          print("\n### Research layer: " + ", ".join(f"{k} {v}" for k, v in r["status"].items()))
           PY
       - name: Commit if the data changed
         run: |
           git config user.name "sharp-markets-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add history.json history.js
+          git add history.json history.js research.json research.js
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git commit -m "Data: refresh $(date -u +%Y-%m-%d) ($(python3 -c "import json;d=json.load(open('history.json'));print(f\"{d['series_ok']}/{d['series_total']} series\")"))"
           git pull --rebase --quiet

@@ -1,0 +1,218 @@
+{
+ "note": "Register of published trade pitches. The hash covers [id, direction, date, entry, target, stop]; tests fail if data.js no longer matches it.",
+ "ideas": [
+  {
+   "id": "breakevens",
+   "short": "Long 10Y breakeven",
+   "dir": "Long",
+   "date": "30 Nov 2026",
+   "entry": 2.16,
+   "target": 2.5,
+   "stop": 1.95,
+   "option": null,
+   "pnl_unit": "bp",
+   "expr": {
+    "a": "us10y",
+    "op": "-",
+    "b": "tips10",
+    "mult": 1
+   },
+   "first_commit": "d7ca448e05824c920da8feee6748ad5526e81a71",
+   "first_committed": "2026-11-30T23:26:28+00:00",
+   "unchanged_since_first_commit": true,
+   "hash": "9af6a2dc51442a4328f11490f68761f58db913c727b51675e5c401705d6b58c1"
+  },
+  {
+   "id": "steepener",
+   "short": "5s30s steepener",
+   "dir": "Steepener",
+   "date": "30 Nov 2026",
+   "entry": 58,
+   "target": 85,
+   "stop": 45,
+   "option": null,
+   "pnl_unit": "bp",
+   "expr": {
+    "a": "us30y",
+    "op": "-",
+    "b": "us5y",
+    "mult": 100
+   },
+   "first_commit": "d7ca448e05824c920da8feee6748ad5526e81a71",
+   "first_committed": "2026-11-30T23:26:28+00:00",
+   "unchanged_since_first_commit": true,
+   "hash": "b40c71236f24eabbf5ceba16c700ef45b07f55663fdc3b1658eeaf51d852d229"
+  },
+  {
+   "id": "gold",
+   "short": "Long gold",
+   "dir": "Long",
+   "date": "30 Nov 2026",
+   "entry": 3635.4,
+   "target": 3950,
+   "stop": 3420,
+   "option": null,
+   "pnl_unit": "%",
+   "expr": null,
+   "first_commit": "d7ca448e05824c920da8feee6748ad5526e81a71",
+   "first_committed": "2026-11-30T23:26:28+00:00",
+   "unchanged_since_first_commit": true,
+   "hash": "e960e6cc4ae0459eac647d5fbf09819b9b13edfbb9cab5c5e44ced6144ad459c"
+  },
+  {
+   "id": "usdjpy",
+   "short": "USD/JPY 160/163 call spread",
+   "dir": "Long (capped)",
+   "date": "30 Nov 2026",
+   "entry": 159.51,
+   "target": 163,
+   "stop": null,
+   "option": {
+    "K1": 160,
+    "K2": 163,
+    "T": 0.08333333333333333,
+    "vol": 10,
+    "rd": 1.25,
+    "rf": 3.9
+   },
+   "pnl_unit": "%",
+   "expr": {
+    "a": "usdjpy"
+   },
+   "first_commit": "d7ca448e05824c920da8feee6748ad5526e81a71",
+   "first_committed": "2026-11-30T23:26:28+00:00",
+   "unchanged_since_first_commit": true,
+   "hash": "cabf1df647a974bf42c6c625f910f6e1b109eea2726d314e2271f610b1c43a5f"
+  },
+  {
+   "id": "basis",
+   "short": "BTC basis carry",
+   "dir": "Market-neutral",
+   "date": "30 Nov 2026",
+   "entry": 11,
+   "target": null,
+   "stop": 4,
+   "option": null,
+   "pnl_unit": "",
+   "expr": null,
+   "first_commit": "d7ca448e05824c920da8feee6748ad5526e81a71",
+   "first_committed": "2026-11-30T23:26:28+00:00",
+   "unchanged_since_first_commit": true,
+   "hash": "ac58b4b2cc4e26547d336a32cbeb13c7fd789bfbdf7e39744baa83a0bbdaea31"
+  },
+  {
+   "id": "oil",
+   "short": "Short Brent",
+   "dir": "Short",
+   "date": "30 Nov 2026",
+   "entry": 90.6,
+   "target": 80,
+   "stop": 97,
+   "option": null,
+   "pnl_unit": "%",
+   "expr": {
+    "a": "brent"
+   },
+   "first_commit": "2a507fda170b43a13f2acbe5a1d9e037d0c358e3",
+   "first_committed": "2026-12-01T00:32:51+00:00",
+   "unchanged_since_first_commit": true,
+   "hash": "e63ec7bc6d1aa9d7da85d097b746c4695c19ace825e5a552dcb58cc8644ede50"
+  },
+  {
+   "id": "credit",
+   "short": "HY over IG decompression",
+   "dir": "Long spread",
+   "date": "30 Nov 2026",
+   "entry": 278,
+   "target": 340,
+   "stop": 250,
+   "option": null,
+   "pnl_unit": "bp",
+   "expr": {
+    "a": "hy",
+    "op": "-",
+    "b": "ig",
+    "mult": 100
+   },
+   "first_commit": "2a507fda170b43a13f2acbe5a1d9e037d0c358e3",
+   "first_committed": "2026-12-01T00:32:51+00:00",
+   "unchanged_since_first_commit": true,
+   "hash": "c41da2003e6eed70929495ce53629509e23b53f001c9fc6bf76ca6956e8a0433"
+  },
+  {
+   "id": "india",
+   "short": "Long Nifty 50",
+   "dir": "Long",
+   "date": "30 Nov 2026",
+   "entry": 26150.55,
+   "target": 28000,
+   "stop": 24900,
+   "option": null,
+   "pnl_unit": "%",
+   "expr": null,
+   "first_commit": "2a507fda170b43a13f2acbe5a1d9e037d0c358e3",
+   "first_committed": "2026-12-01T00:32:51+00:00",
+   "unchanged_since_first_commit": true,
+   "hash": "74d538ad62e312538a2086d5f1e60cd92899630de389aa6b2ad152921dad57f5"
+  },
+  {
+   "id": "japan",
+   "short": "Topix over Nikkei (short NT ratio)",
+   "dir": "Short ratio",
+   "date": "30 Nov 2026",
+   "entry": 15.49,
+   "target": 14.6,
+   "stop": 15.95,
+   "option": null,
+   "pnl_unit": "%",
+   "expr": null,
+   "first_commit": "2a507fda170b43a13f2acbe5a1d9e037d0c358e3",
+   "first_committed": "2026-12-01T00:32:51+00:00",
+   "unchanged_since_first_commit": true,
+   "hash": "f1fc2311a1855c76deba86266699ef3773c7195b97db7c896d1f6c3aa49c52a5"
+  },
+  {
+   "id": "eurgbp",
+   "short": "Short EUR/GBP",
+   "dir": "Short",
+   "date": "30 Nov 2026",
+   "entry": 0.8385,
+   "target": 0.825,
+   "stop": 0.846,
+   "option": null,
+   "pnl_unit": "%",
+   "expr": {
+    "a": "eurusd",
+    "op": "/",
+    "b": "gbpusd"
+   },
+   "first_commit": "2a507fda170b43a13f2acbe5a1d9e037d0c358e3",
+   "first_committed": "2026-12-01T00:32:51+00:00",
+   "unchanged_since_first_commit": true,
+   "hash": "9d632cb043d1d397f68d656a678a411344d5eed80762f9145d8f7968ccb7319c"
+  },
+  {
+   "id": "copper",
+   "short": "Copper 12,500/13,500 call spread",
+   "dir": "Long (capped)",
+   "date": "30 Nov 2026",
+   "entry": 12297,
+   "target": 13500,
+   "stop": null,
+   "option": {
+    "K1": 12500,
+    "K2": 13500,
+    "T": 0.16666666666666666,
+    "vol": 25,
+    "rd": 3.9,
+    "rf": 3.9
+   },
+   "pnl_unit": "%",
+   "expr": null,
+   "first_commit": "2a507fda170b43a13f2acbe5a1d9e037d0c358e3",
+   "first_committed": "2026-12-01T00:32:51+00:00",
+   "unchanged_since_first_commit": true,
+   "hash": "48479c537345c00c8c445348ab20b37d24406ce8aa7989f00feda36bbbb84cb7"
+  }
+ ]
+}
