@@ -29,6 +29,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from . import creditgrades as cg
+from . import fundamentals as fu
 
 UNIVERSE = [  # ticker, name, sector
     ("F", "Ford Motor", "Autos"), ("GM", "General Motors", "Autos"),
@@ -264,11 +265,18 @@ def main(argv=None) -> int:
         try:
             cik = ciks[tk]
             prices = tiingo_prices(tk, start, token)
-            fund = parse_fundamentals(companyfacts(cik))
+            doc_cf = companyfacts(cik)
+            fund = parse_fundamentals(doc_cf)
             names[tk] = {"name": nm, "sector": sector, "cik": cik, "captive": tk in CAPTIVE, **build_name(prices, fund, us5y)}
+            try:
+                names[tk]["fund"] = fu.metrics(doc_cf, names[tk]["date"])
+            except Exception as e:  # fundamentals are a bonus; never lose the name over them
+                names[tk]["fund"] = {"error": str(e)[:120]}
             status[tk] = "ok"
+            fd = names[tk].get("fund", {})
             print(f"ok   {tk:5} 5y {names[tk]['cds5_bp']:8.1f} bp  vol {names[tk]['eq_vol']:.2f}  "
-                  f"D/S {names[tk]['debt_ps']:.1f}/{names[tk]['price']:.1f}  filing {names[tk]['filing']['filed']}")
+                  f"D/S {names[tk]['debt_ps']:.1f}/{names[tk]['price']:.1f}  filing {names[tk]['filing']['filed']}  "
+                  f"debt {fd.get('debt_bn')}bn EBITDA {fd.get('ebitda_bn')}bn netlev {fd.get('net_lev')} cov {fd.get('coverage')}")
         except Exception as e:
             status[tk] = f"failed: {e}"
             print(f"FAIL {tk:5} {e}", file=sys.stderr)
