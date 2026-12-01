@@ -9,7 +9,7 @@ ROOT = pathlib.Path(__file__).parent
 SITE_URL = "https://sachinms206.github.io/Sharp-Markets/"   # change to your own domain once it is set up
 NAME = "Sharp Markets"
 DESC = "Markets, on the record. What moved, and why, every trading day after the New York close."
-JS = ["land.js", "core.js", "quant.js", "pages.js", "tools.js", "live.js", "realtime.js", "signals.js", "extras.js", "ideas.js", "deep.js", "realdata.js", "vol.js", "research.js"]
+JS = ["land.js", "core.js", "quant.js", "pages.js", "tools.js", "live.js", "realtime.js", "signals.js", "extras.js", "ideas.js", "deep.js", "realdata.js", "vol.js", "research.js", "paper.js"]
 
 css = (ROOT / "src/style.css").read_text()
 js = "\n".join((ROOT / "src" / f).read_text() for f in JS)

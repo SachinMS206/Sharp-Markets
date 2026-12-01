@@ -19,6 +19,7 @@
 | **Quant tools** | 11 calculators and 9 simulators, built on a pure-function library covered by unit tests |
 | **Trade ideas** | 11 pitches with a verifiable track record (hashed terms, first-commit proof, daily marks in R); across rates, credit, FX, commodities, equities and crypto, grouped into four macro themes, with a house view on 15 asset classes, views on all 11 US sectors and 9 deep dives; each pitch has entry, target, stop, catalysts, risks, sizing and live tracking |
 | **Research** | Deep dives, daily close note, chart of the day, 11 central banks with every rate gap, recession watch, market history since 1929 |
+| **Quality** | Zero axe-core accessibility violations (WCAG 2 A/AA) across all 101 pages in light and dark mode; Lighthouse desktop performance 99, accessibility 100, SEO 100; no horizontal overflow at 375 px |
 | **Engineering** | JavaScript front end, Python reference library and build; JS–Python cross-checked tests; CI on every push; hosting cost £0 |
 | **Data pipeline** | Python package (standard library only) that fetches 26 official daily series from FRED and Coinbase, validates them (order, range, future dates, jumps, staleness), derives changes and spreads, and is committed by GitHub Actions twice each weekday; 21 offline unit tests |
 
@@ -74,6 +75,8 @@ Not covered yet: the dollar index, gold, silver, copper and non-US indices, whic
 | **Curve model** | Nelson–Siegel fit of 11 Treasury maturities every day (Diebold–Li decay), rich/cheap residuals, and PCA of a year of daily changes with a hand-written Jacobi eigen-solver: level, slope and curvature explain about 95% of moves. | [Curve lab](https://sachinms206.github.io/Sharp-Markets/#curve-lab) |
 | **Backtests** | Systematic versions of the steepener and credit pitches on FRED data since 1990: next-day execution, costs, in- and out-of-sample split, drawdowns and the deflated Sharpe ratio. None of the four rules survives costs, and the hiking-cycle test shows the main risk to the steepener. | [Backtests](https://sachinms206.github.io/Sharp-Markets/#backtests) |
 | **Event study** | Every FOMC decision and CPI release since 2021 (official Fed and BLS dates): moves are 1.6–1.8× normal in the 2-year, and a 10 bp hawkish surprise has meant roughly a 0.5% fall in the S&P 500, while on ordinary days stocks and yields rise together. | [Event study](https://sachinms206.github.io/Sharp-Markets/#events) |
+
+**Working paper:** [When yields rise, stocks fall, but only on policy days](papers/policy-day-sign-flip.pdf), a three-page write-up of the event study with robustness checks by year, limitations and trading implications ([web version](https://sachinms206.github.io/Sharp-Markets/#paper), recomputed as new events arrive).
 
 Also new: a live **options volatility surface** from Deribit's full BTC and ETH chains (smiles, term structure, 25-delta risk reversals and butterflies, Breeden–Litzenberger risk-neutral density; maths tested in [`tests/vol.test.js`](tests/vol.test.js)), a **market-making game** against noise and informed traders, a **timed mental-maths and sequences trainer** in the style of trading-firm tests, and **one-page printable pitch sheets** with PDFs as pitched in [`pitches/`](pitches).
 
