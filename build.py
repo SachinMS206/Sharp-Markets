@@ -9,7 +9,7 @@ ROOT = pathlib.Path(__file__).parent
 SITE_URL = "https://sachinms206.github.io/Sharp-Markets/"   # change to your own domain once it is set up
 NAME = "Sharp Markets"
 DESC = "Markets, on the record. What moved, and why, every trading day after the New York close."
-JS = ["land.js", "core.js", "quant.js", "pages.js", "tools.js", "live.js", "realtime.js", "signals.js", "extras.js", "ideas.js", "deep.js", "realdata.js", "vol.js", "research.js", "paper.js", "desk.js"]
+JS = ["land.js", "core.js", "quant.js", "pages.js", "tools.js", "live.js", "realtime.js", "signals.js", "extras.js", "ideas.js", "deep.js", "realdata.js", "vol.js", "research.js", "paper.js", "desk.js", "creditdesk.js"]
 
 css = (ROOT / "src/style.css").read_text()
 js = "\n".join((ROOT / "src" / f).read_text() for f in JS)
@@ -50,7 +50,7 @@ def page(data_tag, app):
 # so the static first screen above paints while they download.
 (ROOT / "app.js").write_text(js)
 ver = hashlib.sha256(js.encode()).hexdigest()[:10]
-(ROOT / "index.html").write_text(page("".join(f'<script defer src="{f}"></script>' for f in ["contact.js", "data.js", "history.js", "research.js"]), f'<script defer src="app.js?v={ver}"></script>'))
+(ROOT / "index.html").write_text(page("".join(f'<script defer src="{f}"></script>' for f in ["contact.js", "data.js", "history.js", "research.js", "credit.js"]), f'<script defer src="app.js?v={ver}"></script>'))
 if "--test" in sys.argv:  # single self-contained file for local testing
-    (ROOT / "test.html").write_text(page("<script>" + (ROOT / "data.js").read_text() + "</script>" + (("<script>" + (ROOT / "history.js").read_text() + "</script>") if (ROOT / "history.js").exists() else "") + (("<script>" + (ROOT / "research.js").read_text() + "</script>") if (ROOT / "research.js").exists() else ""), "<script>" + js + "</script>"))
+    (ROOT / "test.html").write_text(page("<script>" + (ROOT / "data.js").read_text() + "</script>" + (("<script>" + (ROOT / "history.js").read_text() + "</script>") if (ROOT / "history.js").exists() else "") + (("<script>" + (ROOT / "research.js").read_text() + "</script>") if (ROOT / "research.js").exists() else "") + (("<script>" + (ROOT / "credit.js").read_text() + "</script>") if (ROOT / "credit.js").exists() else ""), "<script>" + js + "</script>"))
 print("built index.html")

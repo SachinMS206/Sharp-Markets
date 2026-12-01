@@ -14,8 +14,8 @@ import traceback
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import backtest, book, curve, events, ledger, stockbond
-from .sources import fetch_fred
+from . import backtest, book, credit_macro, curve, events, ledger, stockbond
+from .sources import _get, fetch_fred
 
 LONG = {"us5y": ("DGS5", "1990-01-01"), "us30y": ("DGS30", "1990-01-01"), "dff": ("DFF", "1990-01-01"),
         "baa": ("DBAA", "1990-01-01"), "aaa": ("DAAA", "1990-01-01"),
@@ -40,6 +40,17 @@ def main(argv=None) -> int:
             print(f"ok   {k:6} {sid:7} {len(long[k])} obs from {long[k][0][0]}")
         except Exception as e:
             print(f"FAIL {k:6} {sid:7} {e}", file=sys.stderr)
+    credit_data, ebp = {}, None
+    for sid in credit_macro.all_ids():
+        try:
+            credit_data[sid] = fetch_fred(sid, date(1986, 1, 1))
+        except Exception as e:
+            print(f"FAIL credit {sid} {e}", file=sys.stderr)
+    try:
+        ebp = credit_macro.parse_ebp(_get(credit_macro.EBP_URL))
+        print(f"ok   ebp {len(ebp)} months from {ebp[0]['date']}")
+    except Exception as e:
+        print(f"FAIL ebp {e}", file=sys.stderr)
     doc = {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "status": {}}
     jobs = {
         "curve": lambda: curve.build(hist),
@@ -48,6 +59,7 @@ def main(argv=None) -> int:
         "events": lambda: events.build(long["y2"], long["spx"]),
         "book": lambda: book.build(out / "ledger" / "ideas.json", hist),
         "stockbond": lambda: stockbond.build(long["ndq"], long["y10"]),
+        "credit_macro": lambda: credit_macro.build(credit_data, ebp),
     }
     for name, job in jobs.items():
         try:
