@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from pipeline.checks import move, validate  # noqa: E402
-from pipeline.sources import parse_coinbase, parse_coingecko, parse_fred_csv  # noqa: E402
+from pipeline.sources import parse_coinbase, parse_coingecko, parse_fred_csv, parse_stooq  # noqa: E402
 from pipeline.spec import BY_KEY, SERIES  # noqa: E402
 from pipeline.transform import compact, latest, month_to_date  # noqa: E402
 
@@ -48,6 +48,17 @@ class ParseCoinGecko(unittest.TestCase):
         payload = {"prices": [[t0 - day, 59000.0], [t0, 59404.0], [t0 + 3_600_000, 59500.0]]}
         obs = parse_coingecko(json.dumps(payload))
         self.assertEqual(obs, [("2026-11-30", 59000.0), ("2026-12-01", 59500.0)])
+
+
+class ParseStooq(unittest.TestCase):
+    def test_close_column(self):
+        txt = "Date,Open,High,Low,Close,Volume\n2026-11-27,3600,3650,3590,3644.05,0\n2026-11-30,3644,3660,3620,3635.4,0\n"
+        self.assertEqual(parse_stooq(txt), [("2026-11-27", 3644.05), ("2026-11-30", 3635.4)])
+
+    def test_rejects_html_or_no_data(self):
+        for bad in ("No data", "<html>captcha</html>", ""):
+            with self.assertRaises(ValueError):
+                parse_stooq(bad)
 
 
 class ParseCoinbase(unittest.TestCase):
@@ -116,7 +127,7 @@ class Spec(unittest.TestCase):
         for s in SERIES:
             self.assertLess(s.lo, s.hi, s.key)
             self.assertIn(s.kind, ("level", "rate"))
-            self.assertIn(s.source, ("fred", "coinbase", "coingecko"))
+            self.assertIn(s.source, ("fred", "stooq", "coinbase", "coingecko"))
 
     def test_feeds_real_site_instruments(self):
         data = (Path(__file__).resolve().parents[1] / "data.js").read_text()

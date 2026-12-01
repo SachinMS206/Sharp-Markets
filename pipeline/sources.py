@@ -77,6 +77,30 @@ def fetch_coingecko(coin: str, days: int) -> list[tuple[str, float]]:
     return parse_coingecko(_get(coingecko_url(coin, days)))
 
 
+# ---------- Stooq (daily CSV; used for series with no official free feed) ----------
+
+def stooq_url(sym: str) -> str:
+    return f"https://stooq.com/q/d/l/?s={sym}&i=d"
+
+
+def parse_stooq(text: str) -> list[tuple[str, float]]:
+    """Date,Open,High,Low,Close[,Volume]; returns (date, close)."""
+    rows = list(csv.reader(io.StringIO(text.strip())))
+    if not rows or not rows[0] or rows[0][0].lower() != "date" or "close" not in [c.lower() for c in rows[0]]:
+        raise ValueError(f"unexpected Stooq response: {text[:80]!r}")
+    ci = [c.lower() for c in rows[0]].index("close")
+    out = []
+    for r in rows[1:]:
+        if len(r) > ci and r[ci] not in ("", "null"):
+            datetime.strptime(r[0], "%Y-%m-%d")
+            out.append((r[0], float(r[ci])))
+    return out
+
+
+def fetch_stooq(sym: str, start: date) -> list[tuple[str, float]]:
+    return [(d, v) for d, v in parse_stooq(_get(stooq_url(sym))) if d >= start.isoformat()]
+
+
 # ---------- Coinbase Exchange (public candles, no key) ----------
 
 def coinbase_url(product: str, start: date, end: date) -> str:
@@ -108,14 +132,26 @@ def fetch_coinbase(product: str, start: date, today: date | None = None) -> list
 
 
 def fetch(series, start: date):
-    if series.source == "fred":
-        return fetch_fred(series.sid, start)
-    if series.source == "coinbase":
-        return fetch_coinbase(series.sid, start)
-    if series.source == "coingecko":  # free tier: at most 365 days
-        days = min(365, max(2, (date.today() - start).days))
-        return fetch_coingecko(series.sid, days)
-    raise ValueError(f"unknown source {series.source}")
+    """A source id may list fallbacks separated by '|': the first that works wins."""
+    errors = []
+    for sid in series.sid.split("|"):
+        try:
+            return _fetch_one(series.source, sid, start)
+        except Exception as e:
+            errors.append(f"{sid}: {e}")
+    raise RuntimeError("; ".join(errors))
+
+
+def _fetch_one(source: str, sid: str, start: date):
+    if source == "stooq":
+        return fetch_stooq(sid, start)
+    if source == "fred":
+        return fetch_fred(sid, start)
+    if source == "coinbase":
+        return fetch_coinbase(sid, start)
+    if source == "coingecko":  # free tier: at most 365 days
+        return fetch_coingecko(sid, min(365, max(2, (date.today() - start).days)))
+    raise ValueError(f"unknown source {source}")
 
 
 def default_start(today: date | None = None, days: int = 400) -> date:
