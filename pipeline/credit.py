@@ -46,7 +46,7 @@ UNIVERSE = [  # ticker, name, sector
 TENORS = (1, 3, 5, 7, 10)
 HIST_DAYS = 400          # price history fetched (vol window + a year of spreads)
 VOL_WINDOW = 252
-SEC_UA = os.environ.get("SEC_UA", "SharpMarkets research pipeline (github.com/SachinMS206/Sharp-Markets)")
+SEC_UA = os.environ.get("SEC_UA") or "SharpMarkets research SachinMS206@users.noreply.github.com"
 
 
 # ---------------------------------------------------------------- fetching
