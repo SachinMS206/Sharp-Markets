@@ -90,6 +90,11 @@ Also new: a live **options volatility surface** from Deribit's full BTC and ETH 
 | **Book risk** | The pitches run as one portfolio on a year of daily pipeline data: volatility, parametric and historical VaR, expected shortfall, correlation, each pitch's share of risk, and scenario P&L for a hawkish policy day (using event-day betas), an equity sell-off and an oil spike. ([`pipeline/book.py`](pipeline/book.py)) | [Book risk](https://sachinms206.github.io/Sharp-Markets/#book-risk) |
 | **Carry and forwards** | Three-month carry and roll-down for every maturity, and the forward rates the curve prices, from the daily Nelson–Siegel fit. | [Curve lab](https://sachinms206.github.io/Sharp-Markets/#cl-carry) |
 | **Stock–bond correlation** | Rolling 3- and 12-month correlation of US equities and 10-year Treasuries since 1990, with regime spans. ([`pipeline/stockbond.py`](pipeline/stockbond.py)) | [Stock–bond](https://sachinms206.github.io/Sharp-Markets/#stock-bond) |
+| **Credit** | ICE BofA rating ladder (AAA to CCC), spread curve by maturity, quality cliffs, US/Europe/EM, Fed excess bond premium, lending standards and delinquencies. ([`pipeline/credit_macro.py`](pipeline/credit_macro.py)) |
+| **Credit monitor** | Equity-implied (CreditGrades) 1–10y CDS curves for 28 names from Tiingo prices and point-in-time SEC filings, re-priced every 15 minutes in US hours; dated agency ratings, a spread-vs-rating mispricing screen and research ideas. Model-implied, not traded quotes. ([`pipeline/creditgrades.py`](pipeline/creditgrades.py), [`pipeline/credit.py`](pipeline/credit.py)) |
+| **Term premium** | Kim–Wright decomposition of Treasury yields into expected short rates and term premium (Federal Reserve Board via FRED). ([`pipeline/markets_extra.py`](pipeline/markets_extra.py)) |
+| **Volatility curve** | Cboe VIX9D, VIX, VIX3M, VIX6M; VIX/VIX3M inversion history. |
+| **Treasury auctions** | Latest 2–30y coupon auctions from TreasuryDirect: bid-to-cover and dealer/indirect shares against recent averages. |
 | **Morning call** | A 60-second read before the European open, rewritten automatically each weekday morning from overnight news and the site's data. | [Morning call](https://sachinms206.github.io/Sharp-Markets/#morning-call) |
 
 ## Signals: what the professionals watch, live

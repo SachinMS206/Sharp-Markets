@@ -30,6 +30,9 @@ route("markets",{title:"Markets",html:()=>head({t:"Markets",d:"Prices, rates and
   {t:"Fed & Rates",href:"fed-rates",links:[["Policy rate","fr-policy"],["What markets price","fr-pricing"],["Yield curve","fr-curve"],["Real rates","fr-real"]]},
   {t:"Calendar",href:"calendar",links:[["This week","cal-week"],["Central banks","cal-cb"],["Earnings","cal-earn"]]},
   {t:"World",href:"world",links:[["The Earth","w-earth"],["Each market","w-markets"],["Every figure","w-figures"]]},
+  {t:"Credit",href:"credit",links:[["Rating ladder","cr-ladder"],["Credit cycle","cr-cycle"],["Credit monitor","cds-monitor"],["Ideas and mispricings","cds-ideas"]]},
+  {t:"Volatility curve",href:"vix-curve",links:[["Now","vx-now"],["History","vx-hist"],["Inversions","vx-ep"]]},
+  {t:"Treasury auctions",href:"auctions",links:[["Latest by maturity","au-latest"],["Recent auctions","au-recent"]]},
   {t:"FX",href:"fx",links:[["Every pair","fx-pairs"],["Charts","fx-charts"]]},
   {t:"Companies",href:"companies",links:[["Technology","co-technology"],["Financials","co-financials"],["Health care","co-health-care"],["Energy","co-energy"]]},
   {t:"Curve lab",href:"curve-lab",links:[["The fit","cl-fit"],["Rich and cheap","cl-rich"],["What moves the curve","cl-pca"],["My steepener","cl-steep"]]},
@@ -163,6 +166,8 @@ route("research",{title:"Research",html:()=>head({t:"Research",d:"What happened,
   {t:"Event study",href:"events",links:[["How big","ev-size"],["Which way","ev-sign"],["Largest reactions","ev-largest"]]},
   {t:"Morning call",href:"morning-call",links:[["Today's call","morning-call"]]},
   {t:"Stock–bond correlation",href:"stock-bond",links:[["Now","sb-now"],["Since 1990","sb-hist"],["Regimes","sb-reg"]]},
+  {t:"Term premium",href:"term-premium",links:[["Now","tp-now"],["Since 1990","tp-hist"],["Across maturities","tp-curve"]]},
+  {t:"Credit research",href:"cds-ideas",links:[["Spread vs rating","ci-screen"],["Research ideas","ci-ideas"],["Credit monitor","cds-monitor"],["Credit overview","credit"]]},
   {t:"Working paper",href:"paper",links:[["Summary","p-sum"],["Results","p-res"],["Is it robust?","p-rob"],["What it means for trading","p-trade"]]}])}});
 
 route("daily-note",{title:"Daily note",top:"research",secs:["dn-archive"],html:()=>head({t:"Stocks end a bruising November higher",hub:["Research","research"]})+`<div class="band"><div class="wrap"><article class="note-body">
@@ -195,7 +200,7 @@ route("recession-watch",{title:"Recession watch",top:"research",secs:["rw-curve"
  <section class="part" id="rw-curve"><h2>Treasury curve</h2><p>${esc(RW_TEXT.curve)} ${srcLink(RW_TEXT.curveSrc)}</p></section>
  <section class="part" id="rw-sahm"><h2>Sahm rule</h2><p>${esc(RW_TEXT.sahm)} ${srcLink(RW_TEXT.sahmSrc)}</p><div class="bars" style="max-width:600px"><div class="row"><span>Now (approx.)</span><span class="trk"><i style="width:${Math.min(100,Math.max(0,RW_TEXT.sahmVal/0.5*100))}%;background:${RW_TEXT.sahmVal>=0.5?"var(--dn)":"var(--up)"}"></i></span><span class="n" style="text-align:right">${nf(RW_TEXT.sahmVal,2)}</span></div><div class="row"><span>Trigger</span><span class="trk"><i style="width:100%;background:var(--dn)"></i></span><span class="n" style="text-align:right">0.50</span></div></div></section>
  <section class="part" id="rw-claims"><h2>Jobless claims</h2><p>${esc(RW_TEXT.claims)} ${srcLink(RW_TEXT.claimsSrc)}</p></section>
- <section class="part" id="rw-credit"><h2>Credit spread and financial conditions</h2><p>${esc(RW_TEXT.credit)}</p></section></div></div>`});
+ <section class="part" id="rw-credit"><h2>Credit spread and financial conditions</h2><p>${esc(RW_TEXT.credit)}</p><p><a href="#cr-cycle">The credit cycle in detail</a> · <a href="#cds-monitor">Single-name credit monitor</a> · <a href="#vix-curve">Volatility curve</a></p></section></div></div>`});
 
 route("market-history",{title:"Market history",top:"research",secs:["mh-over","mh-tl"],html:()=>head({t:"Market history",hub:["Research","research"],d:"Every US bear market since 1929, and how November 2026 compares.",nav:[["Every bear market","mh-over"],["Every episode","mh-tl"]]})+`<div class="band"><div class="wrap">
  <section class="part" id="mh-over"><h2>Peak to trough</h2><div class="chart" id="mhC" style="min-height:360px"></div><p class="note">Price declines in the S&amp;P 500 (and its predecessor index), rounded. November 2026's correction, at a little over 10%, would be a short bar on this scale.</p></section>

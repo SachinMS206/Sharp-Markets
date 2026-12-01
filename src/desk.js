@@ -102,5 +102,6 @@ route("morning-call",{title:"Morning call",top:"research",html:()=>{const M=type
  <div><h2 style="margin-top:0">In 60 seconds</h2><ul class="mc">${M.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>
   <h2>Today</h2><table><tbody>${M.today.map(e=>`<tr><td style="white-space:nowrap"><b>${esc(e[0])}</b></td><td>${esc(e[1])}</td><td class="small mute">${esc(e[2]||"")}</td></tr>`).join("")}</tbody></table></div>
  <div><div class="card"><h3 style="margin-top:0">Levels that matter</h3><table><tbody>${M.levels.map(l=>`<tr><td>${esc(l[0])}</td><td class="n"><b>${esc(l[1])}</b></td><td class="small mute">${esc(l[2])}</td></tr>`).join("")}</tbody></table></div>
-  <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Pitch in focus: <a href="#idea-${M.focus.id}">${esc((IDEAS.find(x=>x.id===M.focus.id)||{}).short||M.focus.id)}</a></h3><p style="margin:0">${esc(M.focus.text)}</p></div></div></div>
+  <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Pitch in focus: <a href="#idea-${M.focus.id}">${esc((IDEAS.find(x=>x.id===M.focus.id)||{}).short||M.focus.id)}</a></h3><p style="margin:0">${esc(M.focus.text)}</p></div>
+  ${typeof deskStrip==="function"?deskStrip():""}</div></div>
  <p class="small mute" style="margin-top:20px">${esc(M.method)} Sources: ${(M.sources||[]).map(srcLink).filter(Boolean).join("; ")}.</p></div></div>`}});
