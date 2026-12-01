@@ -99,7 +99,7 @@ route("home",{title:SITE.name,html:()=>{const N=NOTES[0];return `
   tv($("#fpEC"),"events",{importanceFilter:"0,1",countryFilter:"us,eu,gb,jp,cn,in"},
    {html:()=>`<table class="stack"><thead><tr><th>Date</th><th>Event</th><th>Expected</th></tr></thead><tbody>${CALENDAR.map(e=>`<tr><td style="white-space:nowrap"><b>${esc(e.d)}</b><br><small class="mute">${esc(e.t)}</small></td><td>${esc(e.what)}</td><td>${esc(e.cons)}</td></tr>`).join("")}</tbody></table>`});
   const S=EXCH.map(x=>({...x,...sessionState(x)}));$("#fpW").innerHTML=earth(S.map(x=>({lat:x.lat,lon:x.lon,label:x.n+(x.open?" (open)":" (closed)"),color:x.open?"var(--up)":"var(--mute)",size:x.open?3.4:2.4,text:x.open?x.n.split(" (")[0]:""})),{label:"Exchanges open now"});
-  const bt=()=>{const h=LIVE.hist.btc;if(h&&h.length>2)chart($("#fpBT"),{x:h.map((_,i)=>i===h.length-1?"now":""),series:[{data:h,color:"#e08a1e"}],yf:v=>"$"+nf(v,0),endLabel:1});else chart($("#fpBT"),{x:CAL,series:[{data:SERIES.btc,color:"#e08a1e"}],yf:v=>"$"+nf(v/1000,0)+"k"})};bt();
+  const bt=()=>{const h=LIVE.hist.btc;if(h&&h.length>2)chart($("#fpBT"),{x:h.map((_,i)=>i===h.length-1?"now":""),series:[{data:h,color:"#e08a1e"}],yf:v=>"$"+nf(v,0),endLabel:1});else chart($("#fpBT"),{x:PATHS.btc.x,series:[{data:SERIES.btc,color:"#e08a1e"}],yf:v=>"$"+nf(v/1000,0)+"k"})};bt();
   const t=Date.parse(FED.nextISO),tick=()=>{const ms=t-Date.now(),el=$("#fpCD");if(!el)return;if(!(ms>0)){el.innerHTML="";return}el.innerHTML=stat("Days",Math.floor(ms/864e5))+stat("Hours",Math.floor(ms%864e5/36e5))+stat("Minutes",Math.floor(ms%36e5/6e4))};tick();
   const iv=setInterval(()=>{tick();bt()},5000);window.__cleanup=()=>clearInterval(iv);liveRender()}});
 

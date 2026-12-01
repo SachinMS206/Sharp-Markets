@@ -20,7 +20,7 @@
 | **Trade ideas** | 11 pitches across rates, credit, FX, commodities, equities and crypto, grouped into four macro themes, with a house view on 15 asset classes, views on all 11 US sectors and 9 deep dives; each pitch has entry, target, stop, catalysts, risks, sizing and live tracking |
 | **Research** | Deep dives, daily close note, chart of the day, 11 central banks with every rate gap, recession watch, market history since 1929 |
 | **Engineering** | JavaScript front end, Python reference library and build; JS–Python cross-checked tests; CI on every push; hosting cost £0 |
-| **Pipeline** | An automated job researches each close and commits the new data, which redeploys the site |
+| **Data pipeline** | Python package (standard library only) that fetches 26 official daily series from FRED and Coinbase, validates them (order, range, future dates, jumps, staleness), derives changes and spreads, and is committed by GitHub Actions twice each weekday; 21 offline unit tests |
 
 ## Trade ideas: what I think is mispriced
 
@@ -39,6 +39,30 @@
 | Copper 12,500/13,500 call spread | November's AI-demand scare pushed copper below what physical tightness in China supports | Option spread priced with Black-76 (low conviction) |
 
 The book sits under a house view across 15 asset classes and overweight/neutral/underweight calls on every US sector. Each pitch states what would prove it wrong, is sized to a stated risk, and links to the deep-dive research behind it. P&L is tracked from the pitch date.
+
+## Data pipeline
+
+[![Data pipeline](https://github.com/SachinMS206/Sharp-Markets/actions/workflows/data.yml/badge.svg)](https://github.com/SachinMS206/Sharp-Markets/actions/workflows/data.yml)
+
+`pipeline/` is a small Python package that keeps the site's market data honest:
+
+```
+fetch (FRED CSV, Coinbase candles) -> validate -> derive -> write history.json / history.js -> commit
+```
+
+- **26 series**: S&P 500, Nasdaq, Dow, VIX; the Treasury curve (3M to 30Y), 10-year TIPS and breakevens; ICE BofA high-yield and investment-grade spreads; EUR, GBP, JPY and INR against the dollar; Brent and WTI; bitcoin, ether, Solana, XRP and BNB. About 7,700 observations a run.
+- **Validation before publishing**: dates strictly increasing, values inside a plausible band, no future-dated observations, one-day jumps and stale feeds flagged. A series that fails keeps its last good copy, so one bad feed never blanks the site.
+- **Derived figures**: daily and month-to-date changes (per cent for prices, points for yields), the yield curve, 10Y−2Y, 10Y−3M and breakeven inflation.
+- **Scheduled** in [`.github/workflows/data.yml`](.github/workflows/data.yml) at 06:40 and 22:40 UTC on weekdays. It runs its own tests first and commits only when the data changed. Each run writes a summary table to the Actions page.
+- **On the site**, real daily closes replace the modelled chart paths, the yield curve and spreads are computed from the latest Treasury data, and any recorded figure older than the pipeline's observation is replaced. The [Data pipeline page](https://sachinms206.github.io/Sharp-Markets/#data) shows every series, its source, its latest date and whether it passed.
+
+```bash
+python -m pipeline --out .        # fetch, validate and write history.json / history.js
+python -m pipeline --check-only   # fetch and validate only
+python -m unittest tests.test_pipeline -v
+```
+
+Not covered yet: the dollar index, gold, silver, copper and non-US indices, which have no free official daily feed. They are recorded from dated news sources and shown with their date.
 
 ## Signals: what the professionals watch, live
 
@@ -80,6 +104,7 @@ All maths lives in [`src/quant.js`](src/quant.js): pure functions with no DOM, t
 - **JavaScript** (browser): the site, charts, live data feeds and the quant library behind the tools
 - **Python**: a reference implementation of the quant library ([`python/quant.py`](python/quant.py)), the build script, and tests that cross-check the Python and JavaScript maths against each other
 - **GitHub Actions** for CI, **GitHub Pages** for hosting
+- **Python data pipeline**: fetching, validation and scheduling of the market data (see above)
 - **LLM-assisted development**: I used Claude (Anthropic) as a coding and research assistant. I directed the project, and the trade ideas are published as my own views
 
 ## Architecture
@@ -92,8 +117,10 @@ flowchart LR
     SG[signals.js<br/>9 live feeds, 60 s refresh]
   end
   D[(data.js<br/>dated closes, notes, sources)] --> UI
+  H[(history.js<br/>26 validated daily series)] --> UI
   APIs[(Public APIs)] --> RT & SG
-  J[Daily job after NY close] -- research, verify, commit data.js --> G[GitHub]
+  P[Python pipeline<br/>GitHub Actions, twice a weekday] -- fetch FRED + Coinbase, validate, commit --> G[GitHub]
+  J[Daily research job] -- notes, central banks, dated figures --> G
   G -- Pages deploy --> D
   G -- CI: build check, syntax, tests --> G
 ```
@@ -104,13 +131,16 @@ Key decisions:
 - **Real-time at zero cost.** All live data is fetched by the visitor's browser from public endpoints. There is no server or API key to run. Every endpoint was checked for browser (CORS) access, and feeds that failed, such as Binance and Yahoo, were replaced.
 - **Graceful degradation.** Every live panel has a fallback that shows the last recorded close, so the page is never blank when a feed is blocked.
 - **No framework.** Plain HTML, CSS and JavaScript, about 1,100 lines of source in `src/`. Charts, the router and the dot-matrix world map are hand-written; the build is one Python script.
-- **Honest charts.** Recorded closes are drawn as circles; any path between them is modelled and says so.
+- **Real data first.** Charts use the pipeline's real daily closes. The few series without a free official feed show recorded closes as circles, and any path between them is labelled as modelled.
+- **Fail safe.** A pipeline series that fails validation keeps its last good copy; a recorded figure is only replaced by a newer official observation.
 
 ## Project layout
 
 ```
 src/           source: core (router, charts, map), quant, pages, tools, signals, ideas, realtime
 data.js        recorded figures, notes and sources (updated daily)
+pipeline/      Python data pipeline: spec, sources, checks, transform, CLI
+history.js     pipeline output loaded by the site (history.json: same data, raw)
 index.html     built site (generated by build.py)
 python/        Python quant library (reference implementation)
 tests/         JavaScript and Python unit tests, JS–Python cross-check, data integrity tests

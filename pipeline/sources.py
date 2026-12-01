@@ -104,7 +104,7 @@ def fetch_coinbase(product: str, start: date, today: date | None = None) -> list
         out.update(parse_coinbase(_get(coinbase_url(product, lo, hi))))
         lo = hi + timedelta(days=1)
         time.sleep(0.5)
-    return sorted(out.items())
+    return sorted((d, v) for d, v in out.items() if d <= today.isoformat())  # never trust a future-dated candle
 
 
 def fetch(series, start: date):

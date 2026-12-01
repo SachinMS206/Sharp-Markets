@@ -81,6 +81,10 @@ class Validate(unittest.TestCase):
         self.assertTrue(rep.ok)
         self.assertEqual(len(rep.warnings), 2)
 
+    def test_future_date_is_an_error(self):
+        rep = validate(BY_KEY["btc"], [("2026-12-02", 59000.0)], today=date(2026, 12, 1))
+        self.assertFalse(rep.ok)
+
     def test_empty_is_an_error(self):
         self.assertFalse(validate(BY_KEY["spx"], []).ok)
 

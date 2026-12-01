@@ -7,11 +7,11 @@ ROOT = pathlib.Path(__file__).parent
 SITE_URL = "https://sachinms206.github.io/Sharp-Markets/"   # change to your own domain once it is set up
 NAME = "Sharp Markets"
 DESC = "Markets, on the record. What moved, and why, every trading day after the New York close."
-JS = ["land.js", "core.js", "quant.js", "pages.js", "tools.js", "live.js", "realtime.js", "signals.js", "extras.js", "ideas.js","deep.js"]
+JS = ["land.js", "core.js", "quant.js", "pages.js", "tools.js", "live.js", "realtime.js", "signals.js", "extras.js", "ideas.js", "deep.js", "realdata.js"]
 
 css = (ROOT / "src/style.css").read_text()
 js = "\n".join((ROOT / "src" / f).read_text() for f in JS)
-js += '\nshell();liveHeader();addEventListener("hashchange",()=>go());go();cryptoFeed();\n'
+js += '\napplyHistory();shell();liveHeader();addEventListener("hashchange",()=>go());go();cryptoFeed();\n'
 
 stack = ("new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;"
          "while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}})"
@@ -39,7 +39,7 @@ def page(data_tag):
 {js}
 </script></body></html>'''
 
-(ROOT / "index.html").write_text(page('<script src="contact.js"></script><script src="data.js"></script>'))
+(ROOT / "index.html").write_text(page('<script src="contact.js"></script><script src="data.js"></script><script src="history.js"></script>'))
 if "--test" in sys.argv:  # single self-contained file for local testing
-    (ROOT / "test.html").write_text(page("<script>" + (ROOT / "data.js").read_text() + "</script>"))
+    (ROOT / "test.html").write_text(page("<script>" + (ROOT / "data.js").read_text() + "</script>" + (("<script>" + (ROOT / "history.js").read_text() + "</script>") if (ROOT / "history.js").exists() else "")))
 print("built index.html")
