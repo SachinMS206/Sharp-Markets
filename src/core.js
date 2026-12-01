@@ -24,7 +24,7 @@ function observe(el,fn){const ro=new ResizeObserver(()=>fn());ro.observe(el);OBS
 function nice(lo,hi,n=5){const sp=(hi-lo)/n,p=Math.pow(10,Math.floor(Math.log10(sp))),m=sp/p,st=(m<1.5?1:m<3?2:m<7?5:10)*p,out=[];
  for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st)out.push(+v.toFixed(10));return out}
 /* line / bar chart. o={x,series:[{name,data,color,dash,fill}],yf,hatch,marks,zero,kind,minY,maxY,ref} */
-function chart(el,o){el.classList.add("chart");el.innerHTML='<svg role="img"></svg><div class="tip"></div>';const s=el.firstChild,tip=el.lastChild;
+function chart(el,o){el.classList.add("chart");el.innerHTML='<svg role="img"></svg><div class="tip"></div>';el.firstChild.setAttribute("aria-label",(o.label||(o.series||[]).map(q=>q.name).filter(Boolean).join(", ")||"Data")+" chart");const s=el.firstChild,tip=el.lastChild;
  if(o.label)s.setAttribute("aria-label",o.label);
  const yf=o.yf||(v=>nf(v,2));let geo=null;
  const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;const sm=W<520,n=o.x.length;
@@ -76,7 +76,7 @@ function xy(el,o){el.classList.add("chart");el.innerHTML="<svg></svg>";const s=e
   s.innerHTML=h};observe(el,draw)}
 function spark(data,color="currentColor",w=120,h=32){const lo=Math.min(...data),hi=Math.max(...data),n=data.length;
  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${data.map((v,i)=>(i?"L":"M")+(i*w/(n-1)).toFixed(1)+" "+(h-2-(v-lo)/(hi-lo||1)*(h-4)).toFixed(1)).join("")}" fill="none" stroke="${color}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`}
-const heatC=(v,scale=3)=>{if(v==null)return"#77777a";const t=Math.min(1,Math.abs(v)/scale);return v>=0?`rgb(${Math.round(40-20*t)},${Math.round(120+20*t)},${Math.round(80-10*t)})`:`rgb(${Math.round(150+60*t)},${Math.round(60-25*t)},${Math.round(64-20*t)})`};
+const heatC=(v,scale=3)=>{if(v==null)return"#77777a";const t=Math.min(1,Math.abs(v)/scale);return v>=0?`rgb(${Math.round(36-18*t)},${Math.round(116-4*t)},${Math.round(70-12*t)})`:`rgb(${Math.round(150+60*t)},${Math.round(60-25*t)},${Math.round(64-20*t)})`};
 
 /* ===== dot-matrix Earth ===== */
 let LANDPATH=null;
@@ -111,19 +111,21 @@ function shell(){
  <div class="tape" aria-label="Closing levels"><div class="run">${tape}${tape}</div></div></header><main id="main" tabindex="-1"></main>
  <footer class="foot band"><div class="wrap"><div class="fcols">
  <div><a class="logo" href="#home">${LOGO}${SITE.name}</a><p class="mute small" style="margin-top:10px">Live markets, real hedge-fund signals and plain-English research, built for people who want to understand the market.</p><a class="btn" href="#contact">Contact us</a></div>
- <div><h4>Markets</h4><a href="#markets">All markets</a><a href="#live-markets">Live Markets</a><a href="#fed-rates">Fed &amp; Rates</a><a href="#curve-lab">Curve lab</a><a href="#calendar">Calendar</a><h4 style="margin-top:14px">Research</h4><a href="#research">All research</a><a href="#daily-note">Daily note</a><a href="#backtests">Backtests</a><a href="#events">Event study</a></div>
- <div><h4>Signals</h4><a href="#signals">All nine signals</a><a href="#sig-positioning">Positioning</a><a href="#sig-predictions">Prediction markets</a><h4 style="margin-top:14px">Tools</h4><a href="#tools">All tools</a><a href="#lab">Lab</a><a href="#simulators">Simulators</a><a href="#t-market-maker">Market maker</a><a href="#t-mental-maths">Mental maths</a></div>
- <div><h4>Crypto</h4><a href="#crypto-exchanges">Where it trades</a><a href="#crypto-prices">Prices</a><a href="#crypto-bitcoin">Bitcoin</a><a href="#crypto-derivatives">Derivatives</a><a href="#vol-surface">Options surface</a><a href="#crypto-network">Network</a><a href="#crypto-stablecoins">Stablecoins &amp; DeFi</a></div>
- <div><h4>Trade ideas</h4><a href="#ideas">All ideas</a><a href="#iv-record">Track record</a><a href="#deep-dives">Deep dives</a><h4 style="margin-top:14px">${SITE.name}</h4><a href="#methodology">Methodology</a><a href="#data">Data pipeline</a><a href="#sources">Data sources</a><a href="#legal">Legal notice</a><a href="#privacy">Privacy and cookies</a></div></div>
+ <div><h2 class="fh">Markets</h2><a href="#markets">All markets</a><a href="#live-markets">Live Markets</a><a href="#fed-rates">Fed &amp; Rates</a><a href="#curve-lab">Curve lab</a><a href="#calendar">Calendar</a><h2 class="fh" style="margin-top:14px">Research</h2><a href="#research">All research</a><a href="#daily-note">Daily note</a><a href="#backtests">Backtests</a><a href="#events">Event study</a></div>
+ <div><h2 class="fh">Signals</h2><a href="#signals">All nine signals</a><a href="#sig-positioning">Positioning</a><a href="#sig-predictions">Prediction markets</a><h2 class="fh" style="margin-top:14px">Tools</h2><a href="#tools">All tools</a><a href="#lab">Lab</a><a href="#simulators">Simulators</a><a href="#t-market-maker">Market maker</a><a href="#t-mental-maths">Mental maths</a></div>
+ <div><h2 class="fh">Crypto</h2><a href="#crypto-exchanges">Where it trades</a><a href="#crypto-prices">Prices</a><a href="#crypto-bitcoin">Bitcoin</a><a href="#crypto-derivatives">Derivatives</a><a href="#vol-surface">Options surface</a><a href="#crypto-network">Network</a><a href="#crypto-stablecoins">Stablecoins &amp; DeFi</a></div>
+ <div><h2 class="fh">Trade ideas</h2><a href="#ideas">All ideas</a><a href="#iv-record">Track record</a><a href="#deep-dives">Deep dives</a><h2 class="fh" style="margin-top:14px">${SITE.name}</h2><a href="#methodology">Methodology</a><a href="#data">Data pipeline</a><a href="#sources">Data sources</a><a href="#legal">Legal notice</a><a href="#privacy">Privacy and cookies</a></div></div>
  <div class="legalline"><span>© 2026 ${SITE.name}</span><span><a href="#legal">For information only. Not investment advice.</a></span></div></div></footer>`);
  const mb=$(".menu"),nv=$("#mainnav");mb.onclick=()=>{const o=nv.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
  $("#skiplink").onclick=e=>{e.preventDefault();$("#main").focus()};
 }
 let CUR="";
-function go(){const h=(location.hash||"#home").slice(1)||"home";let name=ROUTES[h]?h:SECMAP[h];if(!name){name="home"}
+/* Keep the heading outline valid for screen readers without changing the look: a heading that skips a level is announced one level below the previous one. */
+function fixHeadings(m){let prev=1;for(const h of m.querySelectorAll("h1,h2,h3,h4")){const l=+h.tagName[1];if(l>prev+1){h.setAttribute("aria-level",prev+1);prev=prev+1}else{h.removeAttribute("aria-level");prev=l}}}
+function go(){const pre=document.getElementById("pre");if(pre)pre.remove();const h=(location.hash||"#home").slice(1)||"home";let name=ROUTES[h]?h:SECMAP[h];if(!name){name="home"}
  $("#mainnav").classList.remove("open");
  if(name!==CUR){OBS.splice(0).forEach(o=>o.disconnect());if(window.__cleanup){window.__cleanup();window.__cleanup=null}
   const r=ROUTES[name],m=$("#main");m.innerHTML=r.html();document.title=name==="home"?SITE.name:(r.title+": "+SITE.name);
   $$("#mainnav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+(r.top||name)));
-  try{r.init&&r.init(m)}catch(e){console.error(e)}CUR=name}
+  try{r.init&&r.init(m)}catch(e){console.error(e)}CUR=name;fixHeadings(m);setTimeout(()=>fixHeadings(m),1500)}
  if(h!==name){const t=document.getElementById(h);if(t)setTimeout(()=>t.scrollIntoView({behavior:"smooth",block:"start"}),30)}else window.scrollTo(0,0)}

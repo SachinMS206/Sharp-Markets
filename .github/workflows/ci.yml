@@ -16,7 +16,7 @@ jobs:
       - name: Build is up to date with src/
         run: |
           python3 build.py
-          git diff --exit-code index.html
+          git diff --exit-code index.html app.js
       - name: Syntax check
         run: |
           node --check data.js
