@@ -51,15 +51,26 @@ SEC_UA = os.environ.get("SEC_UA") or "SharpMarkets research SachinMS206@users.no
 
 # ---------------------------------------------------------------- fetching
 def _get_json(url: str, headers: dict | None = None, retries: int = 3):
+    import gzip
+    import urllib.error
     last = None
     for i in range(retries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": SEC_UA, "Accept": "application/json", **(headers or {})})
+            h = {"User-Agent": SEC_UA, "Accept": "application/json", "Accept-Encoding": "gzip, deflate", **(headers or {})}
+            req = urllib.request.Request(url, headers=h)
             with urllib.request.urlopen(req, timeout=40) as r:
-                return json.loads(r.read().decode("utf-8"))
+                raw = r.read()
+                if r.headers.get("Content-Encoding") == "gzip":
+                    raw = gzip.decompress(raw)
+                return json.loads(raw.decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            body = e.read()[:160]
+            last = f"HTTP {e.code}: {body!r}"
+            if e.code in (401, 404):
+                break
         except Exception as e:
             last = e
-            time.sleep(1.5 * (i + 1))
+        time.sleep(1.5 * (i + 1))
     raise RuntimeError(f"GET failed: {url.split('token=')[0]}: {last}")
 
 
