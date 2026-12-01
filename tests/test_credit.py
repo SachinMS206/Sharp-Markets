@@ -177,3 +177,32 @@ class Live(unittest.TestCase):
         self.assertIn("X", doc["names"])
         self.assertAlmostEqual(doc["etfs"]["HYG"]["chg_pct"], -1.25)
         self.assertEqual(doc["quotes_asof"], "2026-12-01T15:00:01Z")
+
+
+class Fundamentals_TTM(unittest.TestCase):
+    def test_ttm_and_leverage(self):
+        from pipeline import fundamentals as fu
+        def d(val, start, end, filed, form="10-Q"):
+            return {"val": val, "start": start, "end": end, "filed": filed, "form": form}
+        def i(val, end, filed, form="10-Q"):
+            return {"val": val, "end": end, "filed": filed, "form": form}
+        doc = {"facts": {"us-gaap": {
+            "OperatingIncomeLoss": {"units": {"USD": [
+                d(100e9, "2024-01-01", "2024-12-31", "2025-02-10", "10-K"),
+                d(60e9, "2024-01-01", "2024-06-30", "2024-08-01"),
+                d(70e9, "2025-01-01", "2025-06-30", "2025-08-01")]}},
+            "DepreciationDepletionAndAmortization": {"units": {"USD": [
+                d(20e9, "2024-01-01", "2024-12-31", "2025-02-10", "10-K"),
+                d(10e9, "2024-01-01", "2024-06-30", "2024-08-01"),
+                d(10e9, "2025-01-01", "2025-06-30", "2025-08-01")]}},
+            "InterestExpense": {"units": {"USD": [d(6e9, "2024-01-01", "2024-12-31", "2025-02-10", "10-K")]}},
+            "LongTermDebt": {"units": {"USD": [i(300e9, "2025-06-30", "2025-08-01"), i(280e9, "2024-12-31", "2025-02-10", "10-K")]}},
+            "CashAndCashEquivalentsAtCarryingValue": {"units": {"USD": [i(40e9, "2025-06-30", "2025-08-01")]}}}}}
+        m = fu.metrics(doc, "2025-09-01")
+        self.assertEqual(m["ebitda_bn"], 130.0)        # (100 + 70 - 60) + (20 + 10 - 10)
+        self.assertEqual(m["debt_bn"], 300.0)
+        self.assertEqual(m["net_lev"], 2.0)             # (300 - 40) / 130
+        self.assertEqual(m["coverage"], 21.7)           # 130 / 6 (FY only)
+        before = fu.metrics(doc, "2025-03-01")          # before the Q2 filing was public
+        self.assertEqual(before["ebitda_bn"], 120.0)
+        self.assertEqual(before["debt_bn"], 280.0)
