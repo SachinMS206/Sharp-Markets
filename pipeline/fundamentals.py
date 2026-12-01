@@ -130,7 +130,7 @@ def metrics(doc: dict, on: str, liabilities: float | None = None) -> dict:
         if -3 <= net <= 25:
             out["gross_lev"] = round(debt / ebitda, 2)
             out["net_lev"] = round(net, 2)
-    if ebitda and intx and intx > 0 and debt and intx >= 0.005 * debt:
+    if ebitda and ebitda > 0 and intx and intx > 0 and debt and intx >= 0.005 * debt:
         cov = ebitda / intx
         if cov <= 100:
             out["coverage"] = round(cov, 1)
