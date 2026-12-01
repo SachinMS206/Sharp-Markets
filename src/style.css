@@ -237,3 +237,4 @@ table.board .chg{display:inline-block;min-width:64px;text-align:right;padding:2p
 .tour{margin:0}.tour video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);background:#fbfbf8;box-shadow:0 12px 34px rgba(0,0,0,.12)}.tour figcaption{margin-top:8px}
 @media(max-width:760px){.fp-hero{grid-template-columns:1fr}}
 @media(max-width:760px){.tour{order:-1}}
+.tour{position:relative}.tour-sound{position:absolute;left:14px;top:14px;z-index:2;background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:8px 14px;font:600 14px var(--sans);box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}.tour-sound:hover{opacity:.9}

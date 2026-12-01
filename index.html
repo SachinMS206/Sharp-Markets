@@ -249,6 +249,7 @@ table.board .chg{display:inline-block;min-width:64px;text-align:right;padding:2p
 .tour{margin:0}.tour video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);background:#fbfbf8;box-shadow:0 12px 34px rgba(0,0,0,.12)}.tour figcaption{margin-top:8px}
 @media(max-width:760px){.fp-hero{grid-template-columns:1fr}}
 @media(max-width:760px){.tour{order:-1}}
+.tour{position:relative}.tour-sound{position:absolute;left:14px;top:14px;z-index:2;background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:8px 14px;font:600 14px var(--sans);box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}.tour-sound:hover{opacity:.9}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -256,5 +257,5 @@ table.board .chg{display:inline-block;min-width:64px;text-align:right;padding:2p
 <div id="pre"><div class="pre-top"><div class="wrap"><b>Sharp Markets</b></div></div><div class="band fp"><div class="wrap"><div class="fp-hero"><div><h1>Every market, explained as it moves.</h1><p class="lede">Live prices, real hedge-fund signals and plain-English research, all in one place.</p></div><div class="tour"><img src="media/tour-poster.jpg" alt="" width="1280" height="720" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line)"></div></div></div></div></div>
 <noscript><p style="padding:20px">Sharp Markets needs JavaScript to draw its charts and tools.</p></noscript>
 <script defer src="contact.js"></script><script defer src="data.js"></script><script defer src="history.js"></script><script defer src="research.js"></script>
-<script defer src="app.js?v=9c75a38fb0"></script>
+<script defer src="app.js?v=1744e15455"></script>
 </body></html>
