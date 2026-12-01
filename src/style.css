@@ -232,3 +232,8 @@ table.board .chg{display:inline-block;min-width:64px;text-align:right;padding:2p
 .ticket{margin:4px 0 22px}.corr td{font-size:13px;min-width:64px}.corr th{font-weight:500}
 .mc{padding-left:18px}.mc li{margin-bottom:10px}
 .mcbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 18px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-decoration:none;color:var(--ink)}.mcbar:hover{border-color:var(--ink)}
+.fp-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);align-items:center;border-bottom:1px solid var(--ink);padding-bottom:22px;margin-bottom:20px}
+.fp-hero h1{font-size:clamp(36px,4.6vw,60px);margin:0}.fp-hero .lede{margin:10px 0 0}.fp-hero .fp-meta{display:flex;gap:10px;flex-wrap:wrap}
+.tour{margin:0}.tour video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);background:#fbfbf8;box-shadow:0 12px 34px rgba(0,0,0,.12)}.tour figcaption{margin-top:8px}
+@media(max-width:760px){.fp-hero{grid-template-columns:1fr}}
+@media(max-width:760px){.tour{order:-1}}

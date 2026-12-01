@@ -40,7 +40,7 @@ def page(data_tag, app):
 <script>{stack}</script>
 </head><body>
 <script>if(location.hash&&!/^#(home)?$/.test(location.hash))document.documentElement.classList.add("deep")</script>
-<div id="pre"><div class="pre-top"><div class="wrap"><b>{NAME}</b></div></div><div class="band fp"><div class="wrap"><div class="fp-top"><div><h1>{TAGLINE}</h1><p class="lede">Live prices, real hedge-fund signals and plain-English research, all in one place.</p></div></div></div></div></div>
+<div id="pre"><div class="pre-top"><div class="wrap"><b>{NAME}</b></div></div><div class="band fp"><div class="wrap"><div class="fp-hero"><div><h1>{TAGLINE}</h1><p class="lede">Live prices, real hedge-fund signals and plain-English research, all in one place.</p></div><div class="tour"><img src="media/tour-poster.jpg" alt="" width="1280" height="720" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line)"></div></div></div></div></div>
 <noscript><p style="padding:20px">{NAME} needs JavaScript to draw its charts and tools.</p></noscript>
 {data_tag}
 {app}
