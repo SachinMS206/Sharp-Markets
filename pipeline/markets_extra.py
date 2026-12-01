@@ -138,29 +138,36 @@ def _num(x):
 
 
 def parse_auctions(rows: list[dict]) -> list[dict]:
+    """TreasuryDirect auctioned-securities JSON. Shares are of competitive awards (dealers, direct
+    bidders, indirect bidders such as foreign central banks via the New York Fed)."""
     out = []
     for r in rows:
-        term = (r.get("securityTerm") or r.get("originalSecurityTerm") or "").strip()
-        orig = (r.get("originalSecurityTerm") or term).strip()
-        if r.get("securityType") not in ("Note", "Bond") or (r.get("tips") or "No") == "Yes" or (r.get("floatingRate") or "No") == "Yes":
+        orig = (r.get("originalSecurityTerm") or r.get("securityTerm") or "").strip()
+        if (r.get("securityType") or r.get("type")) not in ("Note", "Bond") or orig not in TERMS:
             continue
-        if orig not in TERMS:
+        if (r.get("inflationProtected") or r.get("tips") or "No") == "Yes" or (r.get("floatingRate") or "No") == "Yes":
             continue
-        hy = _num(r.get("highYield"))
-        btc = _num(r.get("bidToCoverRatio"))
-        tot = _num(r.get("totalAccepted"))
-        if hy is None or btc is None or not tot:
-            continue
-        pd_, di, ind = (_num(r.get(k)) for k in ("primaryDealerAccepted", "directBidderAccepted", "indirectBidderAccepted"))
+        hy, btc = _num(r.get("highYield")), _num(r.get("bidToCoverRatio"))
+        pd_ = _num(r.get("primaryDealersCompetitiveParAwarded", r.get("primaryDealerAccepted")))
+        di = _num(r.get("directBiddersCompetitiveParAwarded", r.get("directBidderAccepted")))
+        ind = _num(r.get("indirectBiddersCompetitiveParAwarded", r.get("indirectBidderAccepted")))
         comp = sum(v for v in (pd_, di, ind) if v) or None
-        out.append({"date": (r.get("auctionDate") or "")[:10], "term": orig, "cusip": r.get("cusip"),
+        when = (r.get("competitiveAuctionCloseDate") or r.get("auctionDate") or "")[:10]
+        if hy is None or btc is None or not comp or not when:
+            continue
+        out.append({"date": when, "term": orig, "cusip": r.get("cusip"),
                     "reopening": (r.get("reopening") or "No") == "Yes", "high_yield": hy, "btc": btc,
-                    "size_bn": round(tot / 1e9, 1),
-                    "dealer": round(pd_ / comp, 3) if comp and pd_ is not None else None,
-                    "direct": round(di / comp, 3) if comp and di is not None else None,
-                    "indirect": round(ind / comp, 3) if comp and ind is not None else None})
-    out.sort(key=lambda x: x["date"])
-    return out
+                    "size_bn": round(comp / 1e9, 1),
+                    "dealer": round(pd_ / comp, 3) if pd_ is not None else None,
+                    "direct": round(di / comp, 3) if di is not None else None,
+                    "indirect": round(ind / comp, 3) if ind is not None else None})
+    seen, uniq = set(), []
+    for x in sorted(out, key=lambda x: x["date"]):
+        k = (x["date"], x["term"], x["cusip"])
+        if k not in seen:
+            seen.add(k)
+            uniq.append(x)
+    return uniq
 
 
 def auctions(rows: list[dict], lookback: int = 6) -> dict:

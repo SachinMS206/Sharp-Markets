@@ -38,12 +38,14 @@ class Auctions(unittest.TestCase):
         rows = []
         for i in range(8):
             rows.append({"securityType": "Note", "securityTerm": "10-Year", "originalSecurityTerm": "10-Year",
-                         "auctionDate": f"2026-{i + 1:02d}-10T00:00:00", "highYield": f"{4.0 + i * 0.05:.3f}",
-                         "bidToCoverRatio": "2.50" if i < 7 else "2.20", "totalAccepted": "42000000000",
-                         "primaryDealerAccepted": "6000000000" if i < 7 else "12000000000",
-                         "directBidderAccepted": "8000000000", "indirectBidderAccepted": "28000000000" if i < 7 else "22000000000",
-                         "reopening": "No", "tips": "No", "floatingRate": "No", "cusip": f"X{i}"})
-        rows.append({"securityType": "Note", "securityTerm": "2-Year", "tips": "Yes", "highYield": "1", "bidToCoverRatio": "2", "totalAccepted": "1"})
+                         "competitiveAuctionCloseDate": f"2026-{i + 1:02d}-10T00:00:00", "highYield": f"{4.0 + i * 0.05:.3f}",
+                         "bidToCoverRatio": "2.50" if i < 7 else "2.20",
+                         "primaryDealersCompetitiveParAwarded": "6000000000" if i < 7 else "12000000000",
+                         "directBiddersCompetitiveParAwarded": "8000000000",
+                         "indirectBiddersCompetitiveParAwarded": "28000000000" if i < 7 else "22000000000",
+                         "reopening": "No", "inflationProtected": "No", "floatingRate": "No", "cusip": f"X{i}"})
+        rows.append({"securityType": "Note", "originalSecurityTerm": "10-Year", "inflationProtected": "Yes", "highYield": "1",
+                     "bidToCoverRatio": "2", "competitiveAuctionCloseDate": "2026-12-01", "primaryDealersCompetitiveParAwarded": "1"})
         r = mx.auctions(rows)
         last = r["latest"][0]
         self.assertEqual(last["term"], "10-Year")
