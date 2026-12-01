@@ -1,0 +1,36 @@
+name: Credit monitor intraday
+# Every 15 minutes in US trading hours (13:00-21:59 UTC covers 09:30-16:00 New York in both
+# winter and summer time). Re-prices the single-name spreads from live share prices and
+# force-pushes one small JSON file to the `live-data` branch, so main's history stays clean
+# and the site does not rebuild. The site reads it from raw.githubusercontent.com.
+on:
+  schedule:
+    - cron: "*/15 13-21 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: credit-live
+  cancel-in-progress: true
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Re-price from live share prices
+        env:
+          TIINGO_TOKEN: ${{ secrets.TIINGO_TOKEN }}
+        run: python3 -m pipeline.credit_live --out live
+      - name: Publish to the live-data branch
+        run: |
+          cd live
+          git init -q -b live-data
+          git config user.name "sharp-markets-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add credit_live.json
+          git commit -qm "Intraday credit $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" live-data

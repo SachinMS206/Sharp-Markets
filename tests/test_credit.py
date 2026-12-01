@@ -156,3 +156,24 @@ class DerivedLiabilities(unittest.TestCase):
         self.assertEqual([x["filed"] for x in f], ["2017-02-18", "2026-10-29"])
         self.assertEqual(f[-1]["liabilities"], 60e9)
         self.assertEqual(f[0]["liabilities"], 50e9)   # reported tag kept where present
+
+
+class Live(unittest.TestCase):
+    def test_reprice_moves_with_price_and_matches_close_at_close_price(self):
+        from datetime import datetime, timezone
+        from pipeline import credit_live as cl
+        f = cg.Firm(20, .45, 60, .04)
+        name = {"price": 20, "eq_vol": .45, "debt_ps": 60, "rate": .04, "cds5_bp": round(cg.cds_spread(f) * 1e4, 1),
+                "date": "2026-11-30"}
+        same = cl.reprice(name, 20)
+        self.assertAlmostEqual(same["chg_bp"], 0, places=0)
+        down = cl.reprice(name, 16)
+        self.assertGreater(down["chg_bp"], 0)
+        self.assertAlmostEqual(down["px_chg_pct"], -20.0)
+        q = cl.parse_iex([{"ticker": "x", "tngoLast": 16, "prevClose": 20, "timestamp": "2026-12-01T15:00:00Z"},
+                          {"ticker": "HYG", "last": 79.0, "prevClose": 80.0, "timestamp": "2026-12-01T15:00:01Z"},
+                          {"ticker": "BAD", "tngoLast": None, "prevClose": 1}])
+        doc = cl.build({"names": {"X": name}}, q, datetime(2026, 12, 1, 15, 5, tzinfo=timezone.utc))
+        self.assertIn("X", doc["names"])
+        self.assertAlmostEqual(doc["etfs"]["HYG"]["chg_pct"], -1.25)
+        self.assertEqual(doc["quotes_asof"], "2026-12-01T15:00:01Z")
