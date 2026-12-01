@@ -1566,7 +1566,7 @@ const CM=()=>HAS_RES&&RESEARCH.credit_macro?RESEARCH.credit_macro:null;
 const HAS_CDS=typeof CREDIT!=="undefined"&&CREDIT&&CREDIT.names&&Object.keys(CREDIT.names).length>0;
 const CDS=()=>HAS_CDS?Object.entries(CREDIT.names).map(([tk,v])=>({tk,...v})):[];
 const bp=(v,d=0)=>v==null||!isFinite(v)?"—":nf(v,d)+" bp",bpc=(v,d=0)=>v==null?"—":`<span class="${v>0?"dn":v<0?"up":""}">${sg(v,d," bp")}</span>`;
-const pctl=p=>p==null?"—":nf(p*100,0)+"th";
+const pctl=p=>{if(p==null)return"—";const n=Math.round(p*100),t=n%100,u=n%10;return n+(t>=11&&t<=13?"th":u===1?"st":u===2?"nd":u===3?"rd":"th")};
 const tone=p=>p==null?"":p>=.8?"wide":p<=.2?"tight":"middling";
 const ym=d=>d.slice(0,7);
 
