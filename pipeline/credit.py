@@ -6,7 +6,8 @@ For each name:
   * share prices and split factors from Tiingo (daily, end of day)
   * total liabilities and shares outstanding from SEC EDGAR company facts, used only from the
     date each filing was made public (no look-ahead)
-  * equity volatility: 252-day realised volatility of daily log returns (adjusted closes)
+  * equity volatility: 1,000-day realised volatility of daily log returns (adjusted closes), as in
+    the CreditGrades technical document; the 1-year figure is reported alongside
   * risk-free rate: 5-year Treasury from history.json
   -> CreditGrades 1-10y CDS curve, default probabilities, equity-shock sensitivity.
 
@@ -44,8 +45,9 @@ UNIVERSE = [  # ticker, name, sector
     ("XOM", "Exxon Mobil", "Energy"),
 ]
 TENORS = (1, 3, 5, 7, 10)
-HIST_DAYS = 400          # price history fetched (vol window + a year of spreads)
-VOL_WINDOW = 252
+VOL_WINDOW = 1000        # trading days: the CreditGrades technical document's choice; long windows stop a
+                         # one-off rally or crash dominating the asset-volatility estimate
+HIST_DAYS = VOL_WINDOW + 270
 MAX_FILING_AGE = 200     # days; quarterly filers file every ~90
 CAPTIVE = {"F", "GM"}  # liabilities include a captive finance arm's debt
 SEC_UA = os.environ.get("SEC_UA") or "SharpMarkets research SachinMS206@users.noreply.github.com"
@@ -219,6 +221,7 @@ def build_name(prices: list[dict], fund: list[dict], us5y, days: int = 260) -> d
         raise ValueError(f"latest usable filing is {age} days old ({filing['filed']})")
     f = cg.Firm(prices[-1]["close"], vol, D, rate_on(us5y, on))
     snap = cg.summary(f)
+    vol1y = realised_vol([p["adj"] for p in prices], 252)
 
     def chg(n):
         return round(hist[-1][1] - hist[-1 - n][1], 1) if len(hist) > n else None
@@ -227,7 +230,8 @@ def build_name(prices: list[dict], fund: list[dict], us5y, days: int = 260) -> d
     mu = sum(vals) / len(vals)
     sd = math.sqrt(sum((v - mu) ** 2 for v in vals) / max(1, len(vals) - 1))
     return {
-        "date": on, "price": prices[-1]["close"], "eq_vol": round(vol, 4), "debt_ps": round(D, 2),
+        "date": on, "price": prices[-1]["close"], "eq_vol": round(vol, 4), "eq_vol_1y": round(vol1y, 4) if vol1y else None,
+        "rate": round(rate_on(us5y, on), 5), "debt_ps": round(D, 2),
         "filing_age_days": age, "filing": {"form": filing["form"], "period_end": filing["end"], "filed": filing["filed"],
                    "liabilities_bn": round(filing["liabilities"] / 1e9, 1)},
         **snap,
@@ -254,7 +258,7 @@ def main(argv=None) -> int:
         return 0
     us5y = [(o[0], o[1]) for o in json.loads((out / "history.json").read_text())["series"]["us5y"]["obs"]]
     ciks = cik_map()
-    start = date.today() - timedelta(days=int(HIST_DAYS * 1.5))
+    start = date.today() - timedelta(days=int(HIST_DAYS * 1.47))
     names, status = {}, {}
     for tk, nm, sector in UNIVERSE:
         try:
