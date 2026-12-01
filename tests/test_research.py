@@ -92,6 +92,10 @@ class Backtest(unittest.TestCase):
         # day1: +10 (pos0=1); day2: +5 (pos1=1), no change before; day3: pos2=0 earns 0, cost on change 1->0
         self.assertEqual(pnl, [0.0, 10.0, 5.0, -1.0])
 
+    def test_gap_earns_nothing(self):
+        pnl = backtest.run(["2002-02-01", "2006-02-09", "2006-02-10"], [50, 90, 95], [1, 1, 1], cost_bp=0)
+        self.assertEqual(pnl, [0.0, 0.0, 5.0])
+
     def test_rolling_z(self):
         z = backtest.rolling_z([1, 2, 3, 4, 5], 3)
         self.assertIsNone(z[1])

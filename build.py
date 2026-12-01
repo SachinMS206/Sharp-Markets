@@ -7,7 +7,7 @@ ROOT = pathlib.Path(__file__).parent
 SITE_URL = "https://sachinms206.github.io/Sharp-Markets/"   # change to your own domain once it is set up
 NAME = "Sharp Markets"
 DESC = "Markets, on the record. What moved, and why, every trading day after the New York close."
-JS = ["land.js", "core.js", "quant.js", "pages.js", "tools.js", "live.js", "realtime.js", "signals.js", "extras.js", "ideas.js", "deep.js", "realdata.js"]
+JS = ["land.js", "core.js", "quant.js", "pages.js", "tools.js", "live.js", "realtime.js", "signals.js", "extras.js", "ideas.js", "deep.js", "realdata.js", "vol.js", "research.js"]
 
 css = (ROOT / "src/style.css").read_text()
 js = "\n".join((ROOT / "src" / f).read_text() for f in JS)
@@ -39,7 +39,7 @@ def page(data_tag):
 {js}
 </script></body></html>'''
 
-(ROOT / "index.html").write_text(page('<script src="contact.js"></script><script src="data.js"></script><script src="history.js"></script>'))
+(ROOT / "index.html").write_text(page('<script src="contact.js"></script><script src="data.js"></script><script src="history.js"></script><script src="research.js"></script>'))
 if "--test" in sys.argv:  # single self-contained file for local testing
-    (ROOT / "test.html").write_text(page("<script>" + (ROOT / "data.js").read_text() + "</script>" + (("<script>" + (ROOT / "history.js").read_text() + "</script>") if (ROOT / "history.js").exists() else "")))
+    (ROOT / "test.html").write_text(page("<script>" + (ROOT / "data.js").read_text() + "</script>" + (("<script>" + (ROOT / "history.js").read_text() + "</script>") if (ROOT / "history.js").exists() else "") + (("<script>" + (ROOT / "research.js").read_text() + "</script>") if (ROOT / "research.js").exists() else "")))
 print("built index.html")
