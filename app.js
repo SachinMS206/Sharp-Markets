@@ -761,7 +761,7 @@ route("home",{title:SITE.name,html:()=>{const N=NOTES[0];return `
    <div class="fp-meta" style="margin-top:16px"><a class="btn pri" href="#live-markets">Live Markets</a><a class="btn" href="#morning-call">Morning call</a><a class="btn" href="#ideas">Trade ideas</a></div><p id="livePill2" class="small mute" style="margin-top:12px">${esc(ASOF)}</p></div>
    <figure class="tour"><video id="tourV" src="media/tour.mp4" poster="media/tour-poster.jpg" muted loop playsinline preload="metadata" controls aria-label="A quick video tour of Sharp Markets: the home page, morning call, trade ideas, an execution ticket, book risk, the curve lab, backtests, research, the data pipeline and the tools"></video>
    <button class="tour-sound" id="tourS" type="button" aria-label="Play the tour from the start with sound">🔊 Play with sound</button>
-   <figcaption class="small mute">A narrated tour of the site, 1 min 47 s.</figcaption></figure></div>
+   <figcaption class="small mute">A narrated tour of the site, 1 min 40 s.</figcaption></figure></div>
   ${typeof MORNING!=="undefined"&&MORNING?`<a class="mcbar" href="#morning-call"><span class="tag">Morning call · ${esc(MORNING.date.split(" ").slice(0,3).join(" "))}</span> <b>${esc(MORNING.headline)}</b> <span aria-hidden="true">→</span></a>`:""}<div class="fp-grid">
    <article class="fp-lead"><span class="tag">Daily note · ${esc(N.date)}</span><h2><a href="#daily-note" style="text-decoration:none">${esc(N.title)}</a></h2>
     ${N.points.map(p=>`<h3>${esc(p[0])}</h3><p class="mute">${esc(p[1])}</p>`).join("")}<p><a href="#daily-note">Read the note →</a></p></article>
