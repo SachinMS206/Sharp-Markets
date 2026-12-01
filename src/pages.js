@@ -32,6 +32,7 @@ route("markets",{title:"Markets",html:()=>head({t:"Markets",d:"Prices, rates and
   {t:"World",href:"world",links:[["The Earth","w-earth"],["Each market","w-markets"],["Every figure","w-figures"]]},
   {t:"FX",href:"fx",links:[["Every pair","fx-pairs"],["Charts","fx-charts"]]},
   {t:"Companies",href:"companies",links:[["Technology","co-technology"],["Financials","co-financials"],["Health care","co-health-care"],["Energy","co-energy"]]},
+  {t:"Curve lab",href:"curve-lab",links:[["The fit","cl-fit"],["Rich and cheap","cl-rich"],["What moves the curve","cl-pca"],["My steepener","cl-steep"]]},
   {t:"Data pipeline",href:"data",links:[["Every series","dp-series"],["How it works","dp-how"],["Checks","dp-checks"]]}])}});
 
 /* Live Markets */
@@ -152,12 +153,14 @@ route("research",{title:"Research",html:()=>head({t:"Research",d:"What happened,
  init(){hubMap($("#hm"),"research",{t:"Research",href:"daily-note",d:"Six desks: the note, the library, the chart, central banks, recession watch and history."},[
   {t:"Daily note",href:"daily-note",links:[["Latest note","daily-note"],["Every note","dn-archive"]]},
   {t:"Deep dives",href:"deep-dives",links:DEEP.map(d=>[d.t,"dd-"+d.id])},
-  {t:"Trade ideas",href:"ideas",links:IDEAS.map(x=>[x.title,"idea-"+x.id])},
+  {t:"Trade ideas",href:"ideas",links:[["Track record","iv-record"],...IDEAS.map(x=>[x.title,"idea-"+x.id])]},
   {t:"Research Library",href:"library",links:[["Equities","lib-equities"],["Rates","lib-rates"],["FX","lib-fx"],["Macro","lib-macro"],["Credit","lib-credit"]]},
   {t:"Chart of the day",href:"chart-of-the-day",links:[["Today's chart","chart-of-the-day"],["Every chart","cotd-every"]]},
   {t:"Central banks",href:"central-banks",links:[["Policy rates now","cb-now"],["Every rate","cb-rates"],["Every central bank","cb-world"]]},
   {t:"Recession watch",href:"recession-watch",links:[["Treasury curve","rw-curve"],["Sahm rule","rw-sahm"],["Jobless claims","rw-claims"],["Credit and conditions","rw-credit"]]},
-  {t:"Market history",href:"market-history",links:[["Every bear market","mh-over"],["Every episode","mh-tl"]]}])}});
+  {t:"Market history",href:"market-history",links:[["Every bear market","mh-over"],["Every episode","mh-tl"]]},
+  {t:"Backtests",href:"backtests",links:[["The verdict","bt-verdict"],["Each strategy","bt-strats"],["Method","bt-method"]]},
+  {t:"Event study",href:"events",links:[["How big","ev-size"],["Which way","ev-sign"],["Largest reactions","ev-largest"]]}])}});
 
 route("daily-note",{title:"Daily note",top:"research",secs:["dn-archive"],html:()=>head({t:"Stocks end a bruising November higher",hub:["Research","research"]})+`<div class="band"><div class="wrap"><article class="note-body">
  <div class="dateline">Daily note · ${ASOF} · 5 minute read</div>

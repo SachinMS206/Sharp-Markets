@@ -43,10 +43,18 @@ def rolling_z(x: list[float], n: int) -> list[float | None]:
     return out
 
 
+MAX_GAP_DAYS = 7  # e.g. the 30-year was not issued from 2002 to 2006: never book a gap as one day
+
+
 def run(dates, spread_bp, pos, cost_bp):
-    """Daily P&L: yesterday's position times today's change, minus costs on changes."""
+    """Daily P&L: yesterday's position times today's change, minus costs on changes.
+    A move across a data gap longer than MAX_GAP_DAYS earns nothing."""
+    from datetime import date as _d
     pnl = [0.0]
     for i in range(1, len(spread_bp)):
+        if dates and (_d.fromisoformat(dates[i]) - _d.fromisoformat(dates[i - 1])).days > MAX_GAP_DAYS:
+            pnl.append(0.0)
+            continue
         p = pos[i - 1] * (spread_bp[i] - spread_bp[i - 1])
         if i >= 2:
             p -= cost_bp * abs(pos[i - 1] - pos[i - 2])
@@ -140,6 +148,7 @@ def build(data: dict) -> dict:
     S = strategies(data)
     for s in S:
         s["pnl"] = run(s["dates"], s["spread"], s["pos"], s["cost_bp"])
+        s["gross"] = run(s["dates"], s["spread"], s["pos"], 0.0)
     trial_sr = [moments(s["pnl"])[0] / (moments(s["pnl"])[1] or 1) for s in S]
     res = []
     for s in S:
@@ -152,7 +161,7 @@ def build(data: dict) -> dict:
                 curve.append([dt, round(eq, 1)])
         res.append({
             "id": s["id"], "idea": s["idea"], "name": s["name"], "rule": s["rule"], "cost_bp": s["cost_bp"],
-            "full": stats(d, p, q), "in_sample": stats(d[:k], p[:k], q[:k]) if k > 300 else None,
+            "full": stats(d, p, q), "gross": stats(d, s["gross"], q), "in_sample": stats(d[:k], p[:k], q[:k]) if k > 300 else None,
             "out_sample": stats(d[k:], p[k:], q[k:]) if len(d) - k > 300 else None,
             "deflated": deflated_sharpe(p, trial_sr), "equity": curve,
             "position_now": q[-1], "spread_now_bp": s["spread"][-1],
