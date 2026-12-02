@@ -105,7 +105,17 @@ const SOURCES = {
  invcal:["Investing.com, manufacturing PMI, ISM and JOLTS due Tuesday, 30 Nov 2026","https://uk.investing.com/news/stock-market-news/manufacturing-pmi-ism-data-and-jolts-job-openings-due-tuesday-93CH-5009296"],
  fxco:["FX.co, EUR/USD week preview: ISM, euro-area CPI and payrolls, 30 Nov 2026","https://www.fx.co/en/analysis/465113"],
  admiral:["Admirals, week ahead 30 Nov to 4 Dec 2026","https://admiralmarkets.com/analytics/traders-blog/week-ahead-30-november-4-december-2026"],
- traderfactor:["TraderFactor, dollar steadies as ISM, JOLTS and euro-area inflation take focus, 1 Dec 2026","https://traderfactor.com/dollar-steadies-ism-jolts-europe-inflation-focus/"]
+ traderfactor:["TraderFactor, dollar steadies as ISM, JOLTS and euro-area inflation take focus, 1 Dec 2026","https://traderfactor.com/dollar-steadies-ism-jolts-europe-inflation-focus/"],
+ reuters2dec:["Reuters via Global Banking & Finance, Asian stocks bounce while dollar climbs on hawkish Fed bets, 2 Dec 2026","https://www.globalbankingandfinance.com/asian-stocks-bounce-while-dollar-climbs-hawkish-fed-bets/"],
+ reutersfx2dec:["Reuters via Global Banking & Finance, dollar holds near 21-month high as yen faces intervention risk, 2 Dec 2026","https://www.globalbankingandfinance.com/dollar-holds-near-21-month-high-yen-faces-rising/"],
+ piq2dec:["PiQ / Reuters, Asian stocks rise, dollar near 21-month high on Fed rate bets, 2 Dec 2026","https://piqmarkets.com/story/asian-stocks-rise-dollar-near-21-month-high-on-fed-rate-bets"],
+ fxempire2dec:["FXEmpire, Brent eyes $96.51 as Hormuz mines lift oil, 2 Dec 2026","https://www.fxempire.com/forecasts/article/natural-gas-and-oil-forecast-brent-eyes-96-51-as-hormuz-mines-lift-oil-1649034"],
+ fool1dec:["Motley Fool, stock market today, 1 Dec 2026","https://www.fool.com/coverage/stock-market-today/2026/12/01/stock-market-today-dec-1-stocks-roar-back-after-a-brutal-november-is-wall-street-setting-up-for-a-december-rally/"],
+ longbridge2dec:["Longbridge, Nikkei closes morning session at 61,357, 2 Dec 2026","https://longbridge.com/en/news/307426389"],
+ brecorder2dec:["Reuters via Business Recorder, Indian shares set for a muted start, 2 Dec 2026","https://www.brecorder.com/news/40451701/indian-shares-set-for-a-muted-start-as-higher-crude-us-yields-weigh"],
+ actionforex2dec:["ActionForex, economic data calendar, 2 Dec 2026","https://www.actionforex.com/economic-calendar/662321-eco-data-12-2-26/"],
+ finscans1dec:["FinScans, euro-area inflation cools to 3.7% in November, 1 Dec 2026","https://finscans.com/news/2026/12/01/eurusd-rallies-to-10923-as-eurozone-inflation-cools-to-37"],
+ sguardian2dec:["Sunday Guardian, bitcoin price today, 2 Dec 2026","https://sundayguardianlive.com/business/bitcoin-price-today-december-2-2026-btc-trades-at-60147-check-latest-bitcoin-price-in-india-in-inr-market-trends-price-snapshot-updates-330646/"]
 };
 
 /* Monthly paths: recorded anchor points [index, value]; everything between anchors is modelled */
@@ -301,19 +311,20 @@ const RW_TEXT = {
    bullets: 4–6 one-sentence points; today: [time, event, note]; levels: [market, level, why it matters];
    focus: {id: one of IDEAS, text}; sources: SOURCES keys. ===== */
 const MORNING = {
- date:"Tuesday 1 December 2026", asof:"06:50 London, before the European open",
- headline:"Asia is mixed, yields edge up and euro-area inflation is the first test of December",
+ date:"Wednesday 2 December 2026", asof:"06:50 London, before the European open",
+ headline:"Mines in Hormuz lift Brent to $95 and strong US data push the 10-year above 5%",
  bullets:[
-  "Asia was mixed on Tuesday morning: the Kospi rose 1.5% and MSCI's Asia-Pacific index outside Japan 0.4%, while the Hang Seng fell 1.1%, mainland blue chips 1% and the Nikkei 0.2%.",
-  "S&P 500 futures were up 0.1% after Monday's 0.65% rebound, and the 10-year Treasury yield rose as much as 3 bp to 4.97% in Asian trading, with the 2-year at 4.77%.",
-  "The dollar index was 104.39, just below Monday's 20-month high of 104.59; USD/JPY was flat at 159.59, close to the 160 level traders watch for intervention.",
-  "Brent was $90.76 (+32 cents) and WTI $82.61 as reports of tanker attacks near Hormuz kept a floor under crude; gold slipped 0.6% to about $3,605 and bitcoin held near $59,300.",
-  "A quarter-point Fed hike on 9 December is treated as certain, with about 8% odds of half a point; today brings euro-area flash inflation at 10:00 and the US ISM manufacturing index and JOLTS at 15:00 UK time."],
- today:[["10:00 UK","Euro-area flash HICP, November","3.9% expected; 4.0% in October; core 2.6%"],["14:45 UK","US manufacturing PMI, November (final)","54.5 flash"],["15:00 UK","US ISM manufacturing, November","about 55.0–55.2 expected; 55.5 in October; prices 71.1 expected"],["15:00 UK","US JOLTS job openings, October","about 7.45–7.49m expected; 7.52m previously"],["Fri 4 Dec, 13:30 UK","US jobs report, November","+90k and 4.1% expected"]],
- levels:[["Brent","$90.76","Short entry $90.60; stop $97, target $80"],["Gold","about $3,605","Long entry $3,635; stop $3,420"],["USD/JPY","159.59","Call spread strikes 160/163; 160 is the intervention line"],["US 10-year","4.97%","Breakeven pitch: entry 2.16%, stop 1.95% (10-year real yield was 2.81% on Monday)"],["EUR/GBP","about 0.835","Cross of EUR/USD 1.0889 and GBP/USD 1.3042; short entry 0.8385, stop 0.8460"],["Dollar index","104.39","Just below the 20-month high of 104.59"]],
- focus:{id:"oil",text:"The Brent short carries about 70% of the book's risk, and today's Gulf headlines are the threat to it: Brent is 16 cents above the $90.60 entry, and the pitch is wrong above its $97 stop."},
+  "Iran's Revolutionary Guards said three tankers struck mines leaving the Strait of Hormuz on Tuesday; Brent jumped more than $4 and was $95.08 at 04:14 GMT, with WTI at $86.74.",
+  "US data ran hot on Tuesday (ISM manufacturing 55.4 against 55.0 expected, job openings 7.74m, the most since May 2024), and the 10-year Treasury yield reached 5.08% in Asia, a two-week high.",
+  "A quarter-point Fed hike on 9 December is seen as near certain, and the odds of half a point rose to 11.6% from 4.7% a day earlier.",
+  "Wall Street rose on Tuesday (S&P 500 +0.83% to 7,405, Nasdaq +1.31% to 24,800), but this morning S&P 500 futures are 0.1% lower, Nasdaq futures 0.4% lower and FTSE futures 0.2% lower.",
+  "Asia is split: the Nikkei was up 1.66% at 61,357 at the Tokyo lunch break and the Kospi rose more than 3% early, while the Hang Seng fell 1.1% and the CSI 300 0.15%.",
+  "The dollar index reached 104.74, its strongest since March 2025, the yen weakened to 160.85 as Japan's finance minister repeated her warning, gold fell 0.7% to $3,580 and bitcoin was near $60,150."],
+ today:[["07:30 UK","Swiss CPI, November","-0.3% m/m expected; 1.5% y/y in October; SNB decides on 10 Dec"],["10:00 UK","Euro-area unemployment, October","6.5% expected and previously; Tuesday's flash inflation was 3.7%, below the 3.9% expected"],["13:15 UK","US ADP private payrolls, November","80k expected; 86k previously"],["15:30 UK","US EIA weekly crude inventories","+1.1m barrels previously; read against the Hormuz supply scare"],["Fri 4 Dec, 13:30 UK","US jobs report, November","+90k and 4.1% expected; RBI decides at 04:30 UK, a 25 bp hike expected"]],
+ levels:[["Brent","$95.08 (04:14 GMT)","Short entry $90.60; $1.92 below the $97 stop, target $80"],["US 10-year","5.08% (Asia high)","Two-week high; breakeven pitch entry 2.16%, stop 1.95%"],["USD/JPY","160.85 (Asia low for the yen)","Inside the 160/163 call spread; Tokyo repeats its intervention warning"],["Gold","$3,580","Long entry $3,635; stop $3,420"],["EUR/GBP","about 0.834","Cross of EUR/USD 1.0853 and GBP/USD 1.3015; short entry 0.8385, stop 0.8460, target 0.825"],["GIFT Nifty","25,879 (07:58 IST)","Long entry 26,150.55; stop 24,900; Nifty fell 1% on Tuesday"]],
+ focus:{id:"oil",text:"The Brent short carries nearly 70% of the book's risk, and Hormuz is now testing it: Brent was $95.08 early on Wednesday, $4.48 above the $90.60 entry and $1.92 below the $97 stop where the pitch is wrong."},
  method:"Compiled from overnight news and the site's data for a 60-second read; rewritten automatically each weekday morning.",
- sources:["piq","reutersasia","finscans","saxo1dec","invcal","fxco","admiral","traderfactor","cnbc"]
+ sources:["reuters2dec","reutersfx2dec","piq2dec","fxempire2dec","fool1dec","longbridge2dec","brecorder2dec","actionforex2dec","finscans1dec","sguardian2dec"]
 };
 
 /* ===== World economy table: [economy, policy rate, inflation, unemployment] ===== */
