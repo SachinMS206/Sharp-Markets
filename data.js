@@ -115,7 +115,16 @@ const SOURCES = {
  brecorder2dec:["Reuters via Business Recorder, Indian shares set for a muted start, 2 Dec 2026","https://www.brecorder.com/news/40451701/indian-shares-set-for-a-muted-start-as-higher-crude-us-yields-weigh"],
  actionforex2dec:["ActionForex, economic data calendar, 2 Dec 2026","https://www.actionforex.com/economic-calendar/662321-eco-data-12-2-26/"],
  finscans1dec:["FinScans, euro-area inflation cools to 3.7% in November, 1 Dec 2026","https://finscans.com/news/2026/12/01/eurusd-rallies-to-10923-as-eurozone-inflation-cools-to-37"],
- sguardian2dec:["Sunday Guardian, bitcoin price today, 2 Dec 2026","https://sundayguardianlive.com/business/bitcoin-price-today-december-2-2026-btc-trades-at-60147-check-latest-bitcoin-price-in-india-in-inr-market-trends-price-snapshot-updates-330646/"]
+ sguardian2dec:["Sunday Guardian, bitcoin price today, 2 Dec 2026","https://sundayguardianlive.com/business/bitcoin-price-today-december-2-2026-btc-trades-at-60147-check-latest-bitcoin-price-in-india-in-inr-market-trends-price-snapshot-updates-330646/"],
+ ap3dec:["AP via KIRO 7, Asian stocks are mixed as the Nvidia inquiry widens in the US, 3 Dec 2026","https://www.kiro7.com/news/business/asian-stocks-are/VCTBEGWUXI4AHE74XYPTAW6UI4/"],
+ binance3dec:["Binance Square, Asia midday moves: Kospi jumps 3.1%, Nikkei gains 1.8%, 3 Dec 2026","https://www.binance.com/en/square/post/12-03-2026-asia-midday-moves-kospi-jumps-3-1-nikkei-gains-1-8-on-chip-buying-hang-seng-slips-394777024842028"],
+ yahoo2dec:["AP via Yahoo Finance, how major US stock indexes fared, 2 Dec 2026","https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212554240.html"],
+ journalarta2dec:["JournalArta, S&P 500 closes at 7,401 as five-session range holds, 2 Dec 2026","https://journalarta.com/en/2026/12/03/sp-500-closes-at-7401-as-five-session-range-holds/"],
+ angelone3dec:["Angel One, crude extends three-day rally on US-Iran clashes near Hormuz, 3 Dec 2026","https://www.angelone.in/news/commodities/crude-oil-prices-extend-three-day-rally-as-us-iran-clashes-raise-strait-of-hormuz-supply-concerns-december-3-2026"],
+ mitrade3dec:["Mitrade, gold rebounds after ADP miss, 3 Dec 2026","https://www.mitrade.com/insights/commodity-analysis/gold/gold-rebounds-adp-miss-hawkish-fed"],
+ piqfx3dec:["PiQ Markets, dollar hits 21-month high; yen touches 160.90, 3 Dec 2026","https://piqmarkets.com/story/dollar-hits-21-month-high-yen-touches-160-90-per-dollar"],
+ traderfactor3dec:["TraderFactor, gold rebounds as dollar holds firm, ISM services and payrolls in focus, 3 Dec 2026","https://traderfactor.com/dollar-holds-firm-ism-services-and-nfp-in-focus/"],
+ riotimes2dec:["Rio Times, global economy briefing, 2 Dec 2026","https://www.riotimesonline.com/global-economy-briefing-december-2-2026/"]
 };
 
 /* Monthly paths: recorded anchor points [index, value]; everything between anchors is modelled */
@@ -311,20 +320,20 @@ const RW_TEXT = {
    bullets: 4–6 one-sentence points; today: [time, event, note]; levels: [market, level, why it matters];
    focus: {id: one of IDEAS, text}; sources: SOURCES keys. ===== */
 const MORNING = {
- date:"Wednesday 2 December 2026", asof:"06:50 London, before the European open",
- headline:"Mines in Hormuz lift Brent to $95 and strong US data push the 10-year above 5%",
+ date:"Thursday 3 December 2026", asof:"06:50 London, before the European open",
+ headline:"Brent holds near $95, within $2 of the oil short's stop, as Asia's chipmakers rally despite a widening Nvidia inquiry",
  bullets:[
-  "Iran's Revolutionary Guards said three tankers struck mines leaving the Strait of Hormuz on Tuesday; Brent jumped more than $4 and was $95.08 at 04:14 GMT, with WTI at $86.74.",
-  "US data ran hot on Tuesday (ISM manufacturing 55.4 against 55.0 expected, job openings 7.74m, the most since May 2024), and the 10-year Treasury yield reached 5.08% in Asia, a two-week high.",
-  "A quarter-point Fed hike on 9 December is seen as near certain, and the odds of half a point rose to 11.6% from 4.7% a day earlier.",
-  "Wall Street rose on Tuesday (S&P 500 +0.83% to 7,405, Nasdaq +1.31% to 24,800), but this morning S&P 500 futures are 0.1% lower, Nasdaq futures 0.4% lower and FTSE futures 0.2% lower.",
-  "Asia is split: the Nikkei was up 1.66% at 61,357 at the Tokyo lunch break and the Kospi rose more than 3% early, while the Hang Seng fell 1.1% and the CSI 300 0.15%.",
-  "The dollar index reached 104.74, its strongest since March 2025, the yen weakened to 160.85 as Japan's finance minister repeated her warning, gold fell 0.7% to $3,580 and bitcoin was near $60,150."],
- today:[["07:30 UK","Swiss CPI, November","-0.3% m/m expected; 1.5% y/y in October; SNB decides on 10 Dec"],["10:00 UK","Euro-area unemployment, October","6.5% expected and previously; Tuesday's flash inflation was 3.7%, below the 3.9% expected"],["13:15 UK","US ADP private payrolls, November","80k expected; 86k previously"],["15:30 UK","US EIA weekly crude inventories","+1.1m barrels previously; read against the Hormuz supply scare"],["Fri 4 Dec, 13:30 UK","US jobs report, November","+90k and 4.1% expected; RBI decides at 04:30 UK, a 25 bp hike expected"]],
- levels:[["Brent","$95.08 (04:14 GMT)","Short entry $90.60; $1.92 below the $97 stop, target $80"],["US 10-year","5.08% (Asia high)","Two-week high; breakeven pitch entry 2.16%, stop 1.95%"],["USD/JPY","160.85 (Asia low for the yen)","Inside the 160/163 call spread; Tokyo repeats its intervention warning"],["Gold","$3,580","Long entry $3,635; stop $3,420"],["EUR/GBP","about 0.834","Cross of EUR/USD 1.0853 and GBP/USD 1.3015; short entry 0.8385, stop 0.8460, target 0.825"],["GIFT Nifty","25,879 (07:58 IST)","Long entry 26,150.55; stop 24,900; Nifty fell 1% on Tuesday"]],
- focus:{id:"oil",text:"The Brent short carries nearly 70% of the book's risk, and Hormuz is now testing it: Brent was $95.08 early on Wednesday, $4.48 above the $90.60 entry and $1.92 below the $97 stop where the pitch is wrong."},
+  "Brent was $95.10 in early Asian trade, 0.2% lower after a third daily gain took it to $95.82 overnight, as mine strikes on tankers and fresh US-Iran clashes near Hormuz offset a 3.3m-barrel rise in US crude stocks to 422.2m.",
+  "Wall Street was flat on Wednesday (S&P 500 −0.04% to 7,401.26, Dow +0.6% to 51,257.32, Nasdaq −0.4% to 24,689.01) as Nvidia fell 3% when the US inquiry widened to Jensen Huang, who faces a public Senate hearing today; US futures were mixed in Asia.",
+  "Asia's chip stocks shrugged it off: at 04:21 GMT the Nikkei was up 1.8% at 61,729 and the Kospi 3.1% at 5,514, while the Hang Seng fell 0.8% to 22,472 and Shanghai was flat at 3,668.",
+  "ADP private payrolls rose 76,000 in November against 80,000 expected, with October cut to 67,000, but the 10-year Treasury yield still closed near 5.08% and a quarter-point Fed hike on 9 December remains close to fully priced.",
+  "The dollar index is near 104.85, around a 21-month high, and the yen was at 160.94 per dollar in Asia ahead of a call between Japan's finance minister Katayama and Treasury Secretary Bessent at about 14:00 GMT.",
+  "Gold rose 1.5% on Wednesday to $3,660 and was near $3,644 this morning, silver jumped to about $44–45, and bitcoin is near $59,300–59,500."],
+ today:[["12:30 UK","US Challenger job cuts, November","Read ahead of Friday's payrolls"],["13:30 UK","US initial jobless claims, week to 28 Nov","About 190,000–200,000 expected; 189,000 previously"],["14:00 UK","Katayama–Bessent online meeting","Yen near 161; raises intervention risk"],["14:45 UK","US S&P Global services PMI, November final","No consensus published"],["15:00 UK","US ISM services PMI, November","54.5–54.6 expected; 54.5 previously, prices paid 73.0"],["US session","Nvidia's Jensen Huang at a public Senate hearing","Chip stocks' main risk today"],["Fri 4 Dec, 13:30 UK","US jobs report, November","+90,000 and 4.1% expected; RBI decides at 04:30 UK"]],
+ levels:[["Brent","$95.10 (early Asia)","Short entry $90.60; $1.90 below the $97 stop, target $80"],["US 10-year","about 5.08% (Wednesday close)","Above 5%; breakeven pitch entry 2.16%, stop 1.95%"],["USD/JPY","160.94 (Asia)","Inside the 160/163 call spread; Katayama–Bessent call at 14:00 GMT"],["Gold","$3,644 (this morning)","Just above the $3,635 long entry; stop $3,420, target $3,950"],["EUR/GBP","about 0.833","Cross of EUR/USD 1.0854 and GBP/USD 1.3024; short entry 0.8385, stop 0.8460, target 0.825"],["Nifty 50","about 25,670 (Wednesday close)","Long entry 26,150.55; stop 24,900; Sensex up 0.3% early Thursday"]],
+ focus:{id:"oil",text:"The Brent short still carries about 70% of the book's risk, and Hormuz keeps it under pressure: Brent was $95.10 early on Thursday after touching $95.82 overnight, $4.50 above the $90.60 entry and $1.90 below the $97 stop where the pitch is wrong."},
  method:"Compiled from overnight news and the site's data for a 60-second read; rewritten automatically each weekday morning.",
- sources:["reuters2dec","reutersfx2dec","piq2dec","fxempire2dec","fool1dec","longbridge2dec","brecorder2dec","actionforex2dec","finscans1dec","sguardian2dec"]
+ sources:["ap3dec","binance3dec","yahoo2dec","journalarta2dec","riotimes2dec","angelone3dec","mitrade3dec","piqfx3dec","traderfactor3dec"]
 };
 
 /* ===== World economy table: [economy, policy rate, inflation, unemployment] ===== */
