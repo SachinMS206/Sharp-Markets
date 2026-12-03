@@ -118,7 +118,7 @@ const SOURCES = {
  sguardian2dec:["Sunday Guardian, bitcoin price today, 2 Dec 2026","https://sundayguardianlive.com/business/bitcoin-price-today-december-2-2026-btc-trades-at-60147-check-latest-bitcoin-price-in-india-in-inr-market-trends-price-snapshot-updates-330646/"],
  ap3dec:["AP via KIRO 7, Asian stocks are mixed as the Nvidia inquiry widens in the US, 3 Dec 2026","https://www.kiro7.com/news/business/asian-stocks-are/VCTBEGWUXI4AHE74XYPTAW6UI4/"],
  binance3dec:["Binance Square, Asia midday moves: Kospi jumps 3.1%, Nikkei gains 1.8%, 3 Dec 2026","https://www.binance.com/en/square/post/12-03-2026-asia-midday-moves-kospi-jumps-3-1-nikkei-gains-1-8-on-chip-buying-hang-seng-slips-394777024842028"],
- yahoo2dec:["AP via Yahoo Finance, how major US stock indexes fared, 2 Dec 2026","https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212554240.html"],
+ yahooidx2dec:["AP via Yahoo Finance, how major US stock indexes fared, 2 Dec 2026","https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212554240.html"],
  journalarta2dec:["JournalArta, S&P 500 closes at 7,401 as five-session range holds, 2 Dec 2026","https://journalarta.com/en/2026/12/03/sp-500-closes-at-7401-as-five-session-range-holds/"],
  angelone3dec:["Angel One, crude extends three-day rally on US-Iran clashes near Hormuz, 3 Dec 2026","https://www.angelone.in/news/commodities/crude-oil-prices-extend-three-day-rally-as-us-iran-clashes-raise-strait-of-hormuz-supply-concerns-december-3-2026"],
  mitrade3dec:["Mitrade, gold rebounds after ADP miss, 3 Dec 2026","https://www.mitrade.com/insights/commodity-analysis/gold/gold-rebounds-adp-miss-hawkish-fed"],
@@ -333,7 +333,7 @@ const MORNING = {
  levels:[["Brent","$95.10 (early Asia)","Short entry $90.60; $1.90 below the $97 stop, target $80"],["US 10-year","about 5.08% (Wednesday close)","Above 5%; breakeven pitch entry 2.16%, stop 1.95%"],["USD/JPY","160.94 (Asia)","Inside the 160/163 call spread; Katayama–Bessent call at 14:00 GMT"],["Gold","$3,644 (this morning)","Just above the $3,635 long entry; stop $3,420, target $3,950"],["EUR/GBP","about 0.833","Cross of EUR/USD 1.0854 and GBP/USD 1.3024; short entry 0.8385, stop 0.8460, target 0.825"],["Nifty 50","about 25,670 (Wednesday close)","Long entry 26,150.55; stop 24,900; Sensex up 0.3% early Thursday"]],
  focus:{id:"oil",text:"The Brent short still carries about 70% of the book's risk, and Hormuz keeps it under pressure: Brent was $95.10 early on Thursday after touching $95.82 overnight, $4.50 above the $90.60 entry and $1.90 below the $97 stop where the pitch is wrong."},
  method:"Compiled from overnight news and the site's data for a 60-second read; rewritten automatically each weekday morning.",
- sources:["ap3dec","binance3dec","yahoo2dec","journalarta2dec","riotimes2dec","angelone3dec","mitrade3dec","piqfx3dec","traderfactor3dec"]
+ sources:["ap3dec","binance3dec","yahooidx2dec","journalarta2dec","riotimes2dec","angelone3dec","mitrade3dec","piqfx3dec","traderfactor3dec"]
 };
 
 /* ===== World economy table: [economy, policy rate, inflation, unemployment] ===== */
