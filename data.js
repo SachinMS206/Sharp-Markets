@@ -124,7 +124,16 @@ const SOURCES = {
  mitrade3dec:["Mitrade, gold rebounds after ADP miss, 3 Dec 2026","https://www.mitrade.com/insights/commodity-analysis/gold/gold-rebounds-adp-miss-hawkish-fed"],
  piqfx3dec:["PiQ Markets, dollar hits 21-month high; yen touches 160.90, 3 Dec 2026","https://piqmarkets.com/story/dollar-hits-21-month-high-yen-touches-160-90-per-dollar"],
  traderfactor3dec:["TraderFactor, gold rebounds as dollar holds firm, ISM services and payrolls in focus, 3 Dec 2026","https://traderfactor.com/dollar-holds-firm-ism-services-and-nfp-in-focus/"],
- riotimes2dec:["Rio Times, global economy briefing, 2 Dec 2026","https://www.riotimesonline.com/global-economy-briefing-december-2-2026/"]
+ riotimes2dec:["Rio Times, global economy briefing, 2 Dec 2026","https://www.riotimesonline.com/global-economy-briefing-december-2-2026/"],
+ star7dec:["Reuters via The Star, Asia shares edge down, with wary eye on Nvidia, 7 Dec 2026","https://www.thestar.com.my/business/business-news/2026/12/07/asia-shares-edge-down-with-wary-eye-on-nvidia"],
+ piq7dec:["PiQ Markets, Asian shares edge lower as Nvidia filing deadline and Fed meeting loom, 7 Dec 2026","https://piqmarkets.com/story/asian-shares-edge-lower-as-nvidia-filing-deadline-and-fed-meeting-loom"],
+ biggo7dec:["BigGo Finance, Asian stocks waver as Nvidia crisis tests AI trade ahead of Fed decision, 7 Dec 2026","https://finance.biggo.com/news/f03fa787-f961-45e8-b202-92010b65ac4b"],
+ lanacion4dec:["AP via La Nación, how major US stock indexes fared Friday, 4 Dec 2026","https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/"],
+ adn4dec:["AP via Anchorage Daily News, Nvidia and other AI stocks drag down Wall Street, 4 Dec 2026","https://www.adn.com/business-economy/2026/12/04/nvidia-other-ai-stocks-drag-down-wall-street-even-as-most-stocks-rise/"],
+ stockanalysis4dec:["StockAnalysis, US economy unexpectedly loses 6,000 jobs in November, 4 Dec 2026","https://stockanalysis.com/news/us-jobs-report-november-2026/"],
+ morningstar4dec:["Dow Jones via Morningstar, oil prices extend losses as supply concerns ease, 4 Dec 2026","https://www.morningstar.com/news/dow-jones/20261204932/oil-prices-extend-losses-as-global-supply-concerns-ease"],
+ newsquawk7dec:["Newsquawk, Week in Focus 7–11 December 2026, 4 Dec 2026","https://www.newsquawk.com/headlines/week-in-focus-december-7-11th-2026---highlights-include-fomc-us-cpi-rba-rbnz-snb-boc-and-uk-gdp"],
+ te7dec:["Trading Economics, week ahead from 7 Dec 2026, 4 Dec 2026","https://tradingeconomics.com/articles/12042026175734.htm"]
 };
 
 /* Monthly paths: recorded anchor points [index, value]; everything between anchors is modelled */
@@ -320,20 +329,20 @@ const RW_TEXT = {
    bullets: 4–6 one-sentence points; today: [time, event, note]; levels: [market, level, why it matters];
    focus: {id: one of IDEAS, text}; sources: SOURCES keys. ===== */
 const MORNING = {
- date:"Thursday 3 December 2026", asof:"06:50 London, before the European open",
- headline:"Brent holds near $95, within $2 of the oil short's stop, as Asia's chipmakers rally despite a widening Nvidia inquiry",
+ date:"Monday 7 December 2026", asof:"06:45 London, before the European open",
+ headline:"A Fed hike on Wednesday is still fully priced despite November's surprise job losses, while Nvidia's filing deadline keeps the AI sell-off in focus",
  bullets:[
-  "Brent was $95.10 in early Asian trade, 0.2% lower after a third daily gain took it to $95.82 overnight, as mine strikes on tankers and fresh US-Iran clashes near Hormuz offset a 3.3m-barrel rise in US crude stocks to 422.2m.",
-  "Wall Street was flat on Wednesday (S&P 500 −0.04% to 7,401.26, Dow +0.6% to 51,257.32, Nasdaq −0.4% to 24,689.01) as Nvidia fell 3% when the US inquiry widened to Jensen Huang, who faces a public Senate hearing today; US futures were mixed in Asia.",
-  "Asia's chip stocks shrugged it off: at 04:21 GMT the Nikkei was up 1.8% at 61,729 and the Kospi 3.1% at 5,514, while the Hang Seng fell 0.8% to 22,472 and Shanghai was flat at 3,668.",
-  "ADP private payrolls rose 76,000 in November against 80,000 expected, with October cut to 67,000, but the 10-year Treasury yield still closed near 5.08% and a quarter-point Fed hike on 9 December remains close to fully priced.",
-  "The dollar index is near 104.85, around a 21-month high, and the yen was at 160.94 per dollar in Asia ahead of a call between Japan's finance minister Katayama and Treasury Secretary Bessent at about 14:00 GMT.",
-  "Gold rose 1.5% on Wednesday to $3,660 and was near $3,644 this morning, silver jumped to about $44–45, and bitcoin is near $59,300–59,500."],
- today:[["12:30 UK","US Challenger job cuts, November","Read ahead of Friday's payrolls"],["13:30 UK","US initial jobless claims, week to 28 Nov","About 190,000–200,000 expected; 189,000 previously"],["14:00 UK","Katayama–Bessent online meeting","Yen near 161; raises intervention risk"],["14:45 UK","US S&P Global services PMI, November final","No consensus published"],["15:00 UK","US ISM services PMI, November","54.5–54.6 expected; 54.5 previously, prices paid 73.0"],["US session","Nvidia's Jensen Huang at a public Senate hearing","Chip stocks' main risk today"],["Fri 4 Dec, 13:30 UK","US jobs report, November","+90,000 and 4.1% expected; RBI decides at 04:30 UK"]],
- levels:[["Brent","$95.10 (early Asia)","Short entry $90.60; $1.90 below the $97 stop, target $80"],["US 10-year","about 5.08% (Wednesday close)","Above 5%; breakeven pitch entry 2.16%, stop 1.95%"],["USD/JPY","160.94 (Asia)","Inside the 160/163 call spread; Katayama–Bessent call at 14:00 GMT"],["Gold","$3,644 (this morning)","Just above the $3,635 long entry; stop $3,420, target $3,950"],["EUR/GBP","about 0.833","Cross of EUR/USD 1.0854 and GBP/USD 1.3024; short entry 0.8385, stop 0.8460, target 0.825"],["Nifty 50","about 25,670 (Wednesday close)","Long entry 26,150.55; stop 24,900; Sensex up 0.3% early Thursday"]],
- focus:{id:"oil",text:"The Brent short still carries about 70% of the book's risk, and Hormuz keeps it under pressure: Brent was $95.10 early on Thursday after touching $95.82 overnight, $4.50 above the $90.60 entry and $1.90 below the $97 stop where the pitch is wrong."},
+  "Wall Street fell on Friday (S&P 500 −1.5% to 7,297.07, Nasdaq −2.4% to 24,186.78, Dow −0.8% to 50,760.79) as Nvidia dropped more than 11%, leaving the S&P 500 flat for the week.",
+  "US payrolls fell by 6,000 in November against about +86,000 expected, with unemployment down to 4.0% and 78,000 cut from the prior two months, yet a quarter-point Fed hike on 9 December is still fully priced and markets see 89 bp of tightening by July.",
+  "Asia was softer early on Monday: the Nikkei was down 0.3%, the Kospi 1.4% and MSCI Asia ex-Japan 0.3%, while EURO STOXX 50 futures were down 0.4%, DAX futures 0.5% and S&P 500 futures 0.2%.",
+  "Nvidia must file its delayed quarterly report, held up by material weaknesses in internal controls, by Wednesday, and Jensen Huang testifies in closed session to the House Intelligence Committee on Thursday.",
+  "The 10-year Treasury yield is 5.016% after a 5 bp fall on Friday; the dollar is at 160.80 yen, below last week's four-month peak of 161.475 as intervention risk caps it, and the euro is at $1.0821, near a 19-month low.",
+  "Brent is up 0.3% at $91.95 after Friday's 2.3% fall to $90.82 on record US output and rising stocks, gold is flat at $3,788 and bitcoin is near $46,070 after losing almost 22% last week."],
+ today:[["07:00 UK","German factory orders, October","About +1% m/m expected"],["10:00 UK","Euro-area GDP, Q3 third estimate, and employment","No consensus published"],["US session","US stocks begin 23-hour trading","Analysts warn it may draw liquidity from Asian hours"],["Tue 8 Dec, 03:30 UK","Reserve Bank of Australia decision","Hold at 4.85% about 99.6% priced"],["Wed 9 Dec","Nvidia 10-Q filing deadline","Delayed over material weaknesses in internal controls"],["Wed 9 Dec, 19:00 UK","FOMC decision and projections; Chair Warsh speaks 19:30","+25 bp to 4.00–4.25% expected; Bank of Canada (14:45 UK) and RBNZ (01:00 UK) also seen hiking"],["Thu 10 Dec, 13:30 UK","US CPI, November","0.0% m/m and 3.7% y/y expected; core +0.2% m/m. SNB decides at 08:30 UK, hold at 0% expected"],["Fri 11 Dec, 07:00 UK","UK GDP, October","+0.1% m/m expected; +0.2% previously"]],
+ levels:[["Gold","$3,788 (flat, Asia)","Long entry $3,635.40; about +0.7R, stop $3,420, target $3,950"],["Brent","$91.95 (early Asia)","Short entry $90.60, stop $97; the site's ledger records the pitch stopped at the 1 Dec close of $98.28 (−1.2R)"],["US 10-year","5.016% (Asia)","Just above 5% before Wednesday's Fed and Thursday's CPI; breakeven pitch entry 2.16%, stop 1.95%"],["USD/JPY","160.80 (Asia)","Inside the 160/163 call spread; 161.475 four-month high last week, intervention risk"],["EUR/USD","$1.0821 (Asia)","Near the 19-month low of $1.0789; dollar index up 0.9% last week"],["S&P 500","7,297.07 (Friday close)","Down 1.5% on Friday; futures 0.2% lower in Asia"]],
+ focus:{id:"gold",text:"Gold now carries the largest share of book risk among the pitches still open, and it was flat at $3,788 in Asia: $153 above the $3,635.40 entry (about +0.7R) and well clear of the $3,420 stop. Wednesday's expected Fed hike and Thursday's US CPI are this week's tests, with the $3,950 target $162 away."},
  method:"Compiled from overnight news and the site's data for a 60-second read; rewritten automatically each weekday morning.",
- sources:["ap3dec","binance3dec","yahooidx2dec","journalarta2dec","riotimes2dec","angelone3dec","mitrade3dec","piqfx3dec","traderfactor3dec"]
+ sources:["star7dec","piq7dec","biggo7dec","lanacion4dec","adn4dec","stockanalysis4dec","morningstar4dec","newsquawk7dec","te7dec"]
 };
 
 /* ===== World economy table: [economy, policy rate, inflation, unemployment] ===== */
