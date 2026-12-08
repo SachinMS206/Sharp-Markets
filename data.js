@@ -136,7 +136,7 @@ const SOURCES = {
  te7dec:["Trading Economics, week ahead from 7 Dec 2026, 4 Dec 2026","https://tradingeconomics.com/articles/12042026175734.htm"],
  ap8dec:["AP via WSLS, Asian stocks are mixed after Nvidia and other AI stocks drag Wall St lower, 8 Dec 2026","https://www.wsls.com/business/2026/12/08/asian-stocks-are-mixed-after-nvidia-and-other-ai-stocks-drag-wall-st-lower/"],
  saxo8dec:["Saxo, Asia Market Quick Take, 8 Dec 2026","https://www.home.saxo/en-sg/content/articles/macro/asia-market-quick-take-08-december-2026-08122026"],
- fool7dec:["Motley Fool, Stock market today, 7 Dec 2026: Nvidia falls after delayed 10-Q filing","https://www.fool.com/coverage/stock-market-today/2026/12/07/stock-market-today-dec-7-nvidia-falls-after-delayed-10-q-filing-discloses-material-internal-control-weaknesses/"],
+ foolnvda7dec:["Motley Fool, Stock market today, 7 Dec 2026: Nvidia falls after delayed 10-Q filing","https://www.fool.com/coverage/stock-market-today/2026/12/07/stock-market-today-dec-7-nvidia-falls-after-delayed-10-q-filing-discloses-material-internal-control-weaknesses/"],
  rba8dec:["Reserve Bank of Australia, monetary policy decision, 8 Dec 2026","https://www.rba.gov.au/media-releases/2026/mr-26-33.html"],
  fxbt8dec:["FXBrokerTrust, Dec 8 market wrap: gold eases off two-week high, oil falls over 2%, 8 Dec 2026","https://www.fxbrokertrust.com/insights/dec-8-market-wrap-gold-eases-off-twoweek-high-oil-falls-over-2-ahead-of-fed-hike"],
  mitrade8dec:["Mitrade, Market news today Australia, 8 Dec 2026","https://www.mitrade.com/au/insights/daily-market-outlook/news-today/market-news-today-australia-2026-12-08"]
@@ -347,7 +347,7 @@ const MORNING = {
  levels:[["Gold","$3,793 (early Asia)","Long entry $3,635.40; about +0.7R, stop $3,420, target $3,950"],["US 10-year","5.00% (Asia)","At the 5% line before the Fed and Thursday's CPI; breakeven pitch entry 2.16%, stop 1.95%, last marked 2.13% on 3 Dec"],["USD/JPY","160.54 (Asia)","Inside the 160/163 call spread; intervention risk flagged around 161–162"],["Brent","$89.51 (Asia)","Below the $90.60 short entry, but the site's ledger records that pitch stopped on 1 Dec at $98.28 (−1.2R)"],["EUR/USD","$1.0865 (Asia)","Up from last week's 19-month low near $1.08 as the dollar eases"],["S&P 500","7,222.54 (Monday close)","Down 2.5% over two sessions; VIX near 24"]],
  focus:{id:"gold",text:"Gold carries the largest share of book risk among the open pitches and was $3,793 early in Asia, about +0.7R from the $3,635.40 entry and $373 above the $3,420 stop. Monday's three-week high of $3,823 faded into profit-taking before Wednesday's expected Fed hike, which with Thursday's CPI is the week's test; the $3,950 target is $157 away."},
  method:"Compiled from overnight news and the site's data for a 60-second read; rewritten automatically each weekday morning.",
- sources:["ap8dec","saxo8dec","fool7dec","rba8dec","fxbt8dec","mitrade8dec"]
+ sources:["ap8dec","saxo8dec","foolnvda7dec","rba8dec","fxbt8dec","mitrade8dec"]
 };
 
 /* ===== World economy table: [economy, policy rate, inflation, unemployment] ===== */
