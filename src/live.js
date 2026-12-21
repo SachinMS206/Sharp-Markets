@@ -4,7 +4,7 @@ const recMarks=k=>PATHS[k].anch.map(a=>a[0]);
 route("home",{title:SITE.name,html:()=>{const k=["spx","us10y","dxy","btc"].map(instById),N=lastNote(),sp=instById("spx");
  return `<div class="band"><div class="wrap hero"><div><h1>${esc(SITE.tagline)}</h1><p class="lede">Live prices, real hedge-fund signals and plain-English research.</p>
  <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn pri" href="#live-markets">Live Markets</a><a class="btn" href="#daily-note">Read today's note</a></p>
- <p class="small mute" style="margin-top:18px">${esc(ASOF)}</p></div>
+ <p class="small mute" style="margin-top:18px">${esc(ASOF_NOW)}</p></div>
  <figure style="margin:0"><div class="fig" id="heroC"></div><figcaption class="small mute">S&amp;P 500 since ${esc(PATHS.spx.x[0])}: last close ${fmtInst(sp)} (${sg(sp.day)} on the day). ${MODELLED}</figcaption></figure></div></div>
  <div class="band" style="padding-top:0"><div class="wrap"><div class="kpis">${k.map(i=>`<div><small>${esc(i.name)}</small><b>${fmtInst(i)}</b><small class="${cl(i.day??i.mon)}">${i.day!=null?sg(i.day)+" today":""}${i.mon!=null?(i.day!=null?" · ":"")+(i.bp?sg(i.mon*100,1," bp"):sg(i.mon))+" in "+MONTH_LABEL:""}</small></div>`).join("")}</div>
  <div class="grid g3" style="margin-top:28px">${N.points.map(p=>`<div><h3>${esc(p[0])}</h3><p class="mute">${esc(p[1])}</p></div>`).join("")}</div>

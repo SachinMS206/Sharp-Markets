@@ -99,7 +99,7 @@ function hubMap(el,key,root,nodes){el.innerHTML=`<div class="desk">${nodes.map((
 const ROUTES={},SECMAP={};
 function route(name,o){ROUTES[name]=o;(o.secs||[]).forEach(s=>SECMAP[s]=name)}
 function head(o){return `<div class="band phead"><div class="wrap"><div class="crumbs"><a href="#home">${SITE.name}</a>${o.hub?` / <a href="#${o.hub[1]}">${esc(o.hub[0])}</a>`:""}</div><h1>${esc(o.t)}</h1>${o.d?`<p class="lede">${esc(o.d)}</p>`:""}${o.nav?`<nav class="secnav" aria-label="On this page">${o.nav.map(n=>`<a href="#${n[1]}">${esc(n[0])}</a>`).join("")}</nav>`:""}</div></div>`}
-const asofLine=(extra="")=>`<p class="note">Last recorded close: ${ASOF}.${extra?" "+extra:""}</p>`;
+const asofLine=(extra="")=>`<p class="note">Last recorded close: ${ASOF_NOW}.${extra?" "+extra:""}</p>`;
 let MODELLED="Circles are recorded closes; the path between them is modelled.";
 
 const NAV=[["Markets","markets"],["Credit","credit"],["Research","research"],["Trade ideas","ideas"],["Signals","signals"],["Tools","tools"],["Crypto","crypto"]];
@@ -179,7 +179,7 @@ const HUBS=[
 route("home",{title:SITE.name,html:()=>{const k=["spx","us10y","dxy","btc"].map(instById);
  return `<div class="band"><div class="wrap hero"><div><h1>${esc(SITE.tagline)}</h1><p class="lede">What moved, and why. Every trading day, after the New York close.</p>
  <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn pri" href="#live-markets">Live Markets</a><a class="btn" href="#daily-note">Read today's note</a></p>
- <p class="small mute" style="margin-top:18px">${ASOF}</p></div>
+ <p class="small mute" style="margin-top:18px">${esc(ASOF_NOW)}</p></div>
  <figure style="margin:0"><div class="fig" id="heroC"></div><figcaption class="small mute">S&amp;P 500 through November: −3.1% on the month, +0.65% on its last day to 7,344.73. ${MODELLED}</figcaption></figure></div></div>
  <div class="band" style="padding-top:0"><div class="wrap"><div class="kpis">${k.map(i=>`<div><small>${esc(i.name)}</small><b>${fmtInst(i)}</b><small class="${cl(i.day??i.mon)}">${i.day!=null?sg(i.day)+" today":""}${i.mon!=null?(i.day!=null?" · ":"")+(i.bp?sg(i.mon*100,1," bp"):sg(i.mon))+" in "+MONTH_LABEL:""}</small></div>`).join("")}</div>
  <div class="grid g3" style="margin-top:28px">
@@ -624,7 +624,7 @@ const RECQ=[
  {d:"Autumn 2022",ctx:"The curve is the most inverted since the early 1980s, inflation near 8%, the Fed hiking 75 bp at a time. Unemployment 3.7%.",a:false,n:"No. The most widely predicted recession that never came."},
  {d:"Summer 2011",ctx:"US credit rating downgraded, euro-area debt crisis, stocks down nearly 20%. The curve is steep, not inverted.",a:false,n:"No. Growth stayed slow but positive."}];
 tool("recession-call","Recession call","Simulators","Strategy games","Given what forecasters saw, would a recession start within about a year?",()=>`<div class="game"><div class="stats" id="rcS2"></div><span class="tag" id="rcD"></span><p id="rcQ" style="font:500 21px/1.4 var(--ser);margin:12px 0"></p><div class="choices" id="rcA"><button data-v="1">Recession within a year</button><button data-v="0">No recession</button></div><p id="rcR"></p><button class="pri" id="rcN" hidden>Next</button>
- <div class="card" style="margin-top:20px"><h3>And now, ${ASOF_SHORT}?</h3><p class="mute" style="margin:0">${RW.map(r=>esc(r[0])+": "+esc(r[1])).join(" · ")}. The record will tell. See <a href="#recession-watch">Recession watch</a>.</p></div></div>`,
+ <div class="card" style="margin-top:20px"><h3>And now, ${ASOF_NOW_SHORT}?</h3><p class="mute" style="margin:0">${RW.map(r=>esc(r[0])+": "+esc(r[1])).join(" · ")}. The record will tell. See <a href="#recession-watch">Recession watch</a>.</p></div></div>`,
  ()=>{let k=0,s=0,n=0;const ask=()=>{const q=RECQ[k%RECQ.length];$("#rcD").textContent=q.d;$("#rcQ").textContent=q.ctx;$("#rcR").textContent="";$("#rcN").hidden=true;$$("#rcA button").forEach(b=>{b.disabled=false;b.className=""})};
   $$("#rcA button").forEach(b=>b.onclick=()=>{const q=RECQ[k%RECQ.length],ok=(b.dataset.v==="1")===q.a;n++;if(ok)s++;$$("#rcA button").forEach(x=>{x.disabled=true;if((x.dataset.v==="1")===q.a)x.classList.add("right");else x.classList.add("wrong")});$("#rcR").textContent=(ok?"Right. ":"Not this time. ")+q.n;$("#rcN").hidden=false;$("#rcS2").innerHTML=stat("Score",s+" / "+n)});
   $("#rcN").onclick=()=>{k++;ask()};$("#rcS2").innerHTML=stat("Score","0 / 0");ask()});
@@ -660,7 +660,7 @@ const recMarks=k=>PATHS[k].anch.map(a=>a[0]);
 route("home",{title:SITE.name,html:()=>{const k=["spx","us10y","dxy","btc"].map(instById),N=lastNote(),sp=instById("spx");
  return `<div class="band"><div class="wrap hero"><div><h1>${esc(SITE.tagline)}</h1><p class="lede">Live prices, real hedge-fund signals and plain-English research.</p>
  <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn pri" href="#live-markets">Live Markets</a><a class="btn" href="#daily-note">Read today's note</a></p>
- <p class="small mute" style="margin-top:18px">${esc(ASOF)}</p></div>
+ <p class="small mute" style="margin-top:18px">${esc(ASOF_NOW)}</p></div>
  <figure style="margin:0"><div class="fig" id="heroC"></div><figcaption class="small mute">S&amp;P 500 since ${esc(PATHS.spx.x[0])}: last close ${fmtInst(sp)} (${sg(sp.day)} on the day). ${MODELLED}</figcaption></figure></div></div>
  <div class="band" style="padding-top:0"><div class="wrap"><div class="kpis">${k.map(i=>`<div><small>${esc(i.name)}</small><b>${fmtInst(i)}</b><small class="${cl(i.day??i.mon)}">${i.day!=null?sg(i.day)+" today":""}${i.mon!=null?(i.day!=null?" · ":"")+(i.bp?sg(i.mon*100,1," bp"):sg(i.mon))+" in "+MONTH_LABEL:""}</small></div>`).join("")}</div>
  <div class="grid g3" style="margin-top:28px">${N.points.map(p=>`<div><h3>${esc(p[0])}</h3><p class="mute">${esc(p[1])}</p></div>`).join("")}</div>
@@ -719,7 +719,7 @@ function tv(box,type,cfg,fallback){if(!box)return;box.classList.add("tvbox");
 
 /* Live status pill */
 function setLive(src){LIVE.on=true;LIVE.t=new Date();if(src&&!LIVE.src.includes(src))LIVE.src=LIVE.src?LIVE.src+" + "+src:src;pill()}
-function pill(){const p=$("#livePill");if(!p)return;if(LIVE.on){p.className="pill on";p.innerHTML=`<i></i>Live · ${LIVE.t.toLocaleTimeString("en-GB")}`;p.title="Streaming from "+LIVE.src}else{p.className="pill";p.innerHTML=`Close · ${esc(ASOF_SHORT)}`;p.title=ASOF}}
+function pill(){const p=$("#livePill");if(!p)return;if(LIVE.on){p.className="pill on";p.innerHTML=`<i></i>Live · ${LIVE.t.toLocaleTimeString("en-GB")}`;p.title="Streaming from "+LIVE.src}else{p.className="pill";p.innerHTML=`Close · ${esc(ASOF_NOW_SHORT)}`;p.title=ASOF_NOW}}
 
 /* Write live values into every bound element: data-q = instrument id, data-f = last | day */
 let renderQueued=false;
@@ -747,7 +747,7 @@ function openQuote(id){const i=instById(id);if(!i)return;let m=$("#qm");if(!m){d
  const sym=TV_SYM[id];
  $("#qmB").innerHTML=`<span class="tag">${esc(i.cls)}</span><h2 id="qmT" style="margin:8px 0 4px">${esc(i.name)}</h2>
  <div style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap"><span class="big" data-q="${id}" data-f="last">${fmtInst(i)}</span><b data-q="${id}" data-f="day" class="${cl(i.day)}">${sg(i.day)}</b>${i.live?`<span class="pill on"><i></i>Live via ${esc(i.live)}</span>`:""}</div>
- <div class="stats">${stat("Day",sg(i.day))}${stat(MONTH_LABEL+" to date",i.bp?sg(i.mon*100,1," bp"):sg(i.mon))}${stat("Asset class",esc(i.cls))}${stat("Recorded close",esc(ASOF_SHORT))}</div>
+ <div class="stats">${stat("Day",sg(i.day))}${stat(MONTH_LABEL+" to date",i.bp?sg(i.mon*100,1," bp"):sg(i.mon))}${stat("Asset class",esc(i.cls))}${stat("Recorded close",esc(i.piped?dLab(i.piped):ASOF_SHORT))}</div>
  ${i.note?`<p>${esc(i.note)}</p>`:""}${typeof INFO!=="undefined"&&INFO[id]?explainHTML(INFO[id]):""}<div id="qmTV" style="height:340px"></div>${PATHS[id]?`<div class="chart" id="qmC" style="min-height:240px"></div>`:""}
  <p class="small mute">Record: ${srcLink(i.src)}${sym?` · <a href="https://www.tradingview.com/symbols/${encodeURIComponent(sym.replace(":","-"))}/" target="_blank" rel="noopener">Full chart on TradingView</a>`:""}</p>`;
  m.classList.add("open");$("#qmX").focus();
@@ -763,7 +763,7 @@ route("home",{title:SITE.name,html:()=>{const N=NOTES[0];return `
  <div class="band fp"><div class="wrap">
   <div class="fp-hero"><div><h1>${esc(SITE.tagline)}</h1><p class="lede">Live prices, real hedge-fund signals and plain-English research, all in one place.</p>
    <p class="small mute" style="margin:14px 0 0">New here? The narrated video shows where everything is in under two minutes.</p>
-   <div class="fp-meta" style="margin-top:16px"><a class="btn pri" href="#live-markets">Live Markets</a><a class="btn" href="#morning-call">Morning call</a><a class="btn" href="#ideas">Trade ideas</a></div><p id="livePill2" class="small mute" style="margin-top:12px">${esc(ASOF)}</p></div>
+   <div class="fp-meta" style="margin-top:16px"><a class="btn pri" href="#live-markets">Live Markets</a><a class="btn" href="#morning-call">Morning call</a><a class="btn" href="#ideas">Trade ideas</a></div><p id="livePill2" class="small mute" style="margin-top:12px">${esc(ASOF_NOW)}</p></div>
    <figure class="tour"><video id="tourV" src="media/tour.mp4" poster="media/tour-poster.jpg" muted loop playsinline preload="metadata" controls aria-label="A quick video tour of Sharp Markets: the home page, morning call, trade ideas, an execution ticket, book risk, the curve lab, backtests, research, the data pipeline and the tools"></video>
    <button class="tour-sound" id="tourS" type="button" aria-label="Play the tour from the start with sound">🔊 Play with sound</button>
    <figcaption class="small mute">A narrated tour of the site, 1 min 40 s.</figcaption></figure></div>
@@ -1153,13 +1153,20 @@ const ASOF_ISO=(()=>{const m=/(\d{1,2}) ([A-Z][a-z]+) (\d{4})/.exec(ASOF);return
 /* the date a recorded INST value refers to: "(27 Nov)" in its name, else the ASOF date */
 function recISO(i){const m=/\((\d{1,2}) ([A-Z][a-z]{2})\)/.exec(i.name);if(!m)return ASOF_ISO;const mo=MON3.indexOf(m[2])+1,y=+ASOF_ISO.slice(0,4)-(mo>+ASOF_ISO.slice(5,7)?1:0);return `${y}-${String(mo).padStart(2,"0")}-${m[1].padStart(2,"0")}`}
 const HIST_USED={};
+/* the date shown as "the close": the newest US trading-day close the pipeline has (stocks and Treasuries),
+   so it moves forward with every refresh; falls back to the recorded ASOF without history.js */
+let ASOF_NOW=ASOF,ASOF_NOW_SHORT=ASOF_SHORT,NEWEST_ISO=ASOF_ISO;
+(()=>{if(!HAS_HIST)return;const ds=["spx","ccmp","indu","us10y"].map(k=>HIST.series[k]&&HIST.series[k].latest&&HIST.series[k].latest.date).filter(Boolean).sort();
+ const d=ds.pop();if(!d||d<=ASOF_ISO)return;NEWEST_ISO=d;const t=new Date(d+"T12:00:00Z");
+ const day=t.toLocaleDateString("en-GB",{weekday:"long",timeZone:"UTC"}),mon=t.toLocaleDateString("en-GB",{month:"long",timeZone:"UTC"});
+ ASOF_NOW=`${day} ${+d.slice(8)} ${mon} ${d.slice(0,4)}, after the New York close`;ASOF_NOW_SHORT=`${+d.slice(8)} ${MON3[+d.slice(5,7)-1]} ${d.slice(0,4)}`})();
 function applyHistory(){if(!HAS_HIST)return;
  const S=HIST.series,monthNo=MON3.indexOf(MONTH_LABEL)+1;
  /* 1. latest values */
  for(const k in S){const s=S[k],L=s.latest;if(!s.inst||!L)continue;const i=instById(s.inst);if(!i)continue;
   const was=recISO(i);if(L.date<was)continue;
   const src="hist_"+k;SOURCES[src]=[`${s.label}: ${s.source==="fred"?"FRED "+s.id:s.source==="coinbase"?"Coinbase "+s.id:"CoinGecko "+s.id}, ${dLab(L.date)} (data pipeline)`,s.url];
-  i.last=+L.value.toFixed(i.dp??2);i.src=src;i.name=i.name.replace(/\s*\([^)]*\)\s*$/,"")+(L.date<ASOF_ISO?` (${dLab(L.date)})`:"");
+  i.last=+L.value.toFixed(i.dp??2);i.src=src;i.name=i.name.replace(/\s*\([^)]*\)\s*$/,"")+(L.date<NEWEST_ISO?` (${dLab(L.date)})`:"");
   i.day=s.kind==="rate"||i.bp?null:(L.day==null?null:+L.day.toFixed(2));
   i.mon=+L.date.slice(5,7)===monthNo&&L.mtd!=null?+L.mtd.toFixed(s.kind==="rate"?3:2):i.mon;
   i.piped=L.date;HIST_USED[s.inst]=L.date}

@@ -97,7 +97,7 @@ function hubMap(el,key,root,nodes){el.innerHTML=`<div class="desk">${nodes.map((
 const ROUTES={},SECMAP={};
 function route(name,o){ROUTES[name]=o;(o.secs||[]).forEach(s=>SECMAP[s]=name)}
 function head(o){return `<div class="band phead"><div class="wrap"><div class="crumbs"><a href="#home">${SITE.name}</a>${o.hub?` / <a href="#${o.hub[1]}">${esc(o.hub[0])}</a>`:""}</div><h1>${esc(o.t)}</h1>${o.d?`<p class="lede">${esc(o.d)}</p>`:""}${o.nav?`<nav class="secnav" aria-label="On this page">${o.nav.map(n=>`<a href="#${n[1]}">${esc(n[0])}</a>`).join("")}</nav>`:""}</div></div>`}
-const asofLine=(extra="")=>`<p class="note">Last recorded close: ${ASOF}.${extra?" "+extra:""}</p>`;
+const asofLine=(extra="")=>`<p class="note">Last recorded close: ${ASOF_NOW}.${extra?" "+extra:""}</p>`;
 let MODELLED="Circles are recorded closes; the path between them is modelled.";
 
 const NAV=[["Markets","markets"],["Credit","credit"],["Research","research"],["Trade ideas","ideas"],["Signals","signals"],["Tools","tools"],["Crypto","crypto"]];

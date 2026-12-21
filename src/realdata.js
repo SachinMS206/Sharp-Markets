@@ -8,13 +8,20 @@ const ASOF_ISO=(()=>{const m=/(\d{1,2}) ([A-Z][a-z]+) (\d{4})/.exec(ASOF);return
 /* the date a recorded INST value refers to: "(27 Nov)" in its name, else the ASOF date */
 function recISO(i){const m=/\((\d{1,2}) ([A-Z][a-z]{2})\)/.exec(i.name);if(!m)return ASOF_ISO;const mo=MON3.indexOf(m[2])+1,y=+ASOF_ISO.slice(0,4)-(mo>+ASOF_ISO.slice(5,7)?1:0);return `${y}-${String(mo).padStart(2,"0")}-${m[1].padStart(2,"0")}`}
 const HIST_USED={};
+/* the date shown as "the close": the newest US trading-day close the pipeline has (stocks and Treasuries),
+   so it moves forward with every refresh; falls back to the recorded ASOF without history.js */
+let ASOF_NOW=ASOF,ASOF_NOW_SHORT=ASOF_SHORT,NEWEST_ISO=ASOF_ISO;
+(()=>{if(!HAS_HIST)return;const ds=["spx","ccmp","indu","us10y"].map(k=>HIST.series[k]&&HIST.series[k].latest&&HIST.series[k].latest.date).filter(Boolean).sort();
+ const d=ds.pop();if(!d||d<=ASOF_ISO)return;NEWEST_ISO=d;const t=new Date(d+"T12:00:00Z");
+ const day=t.toLocaleDateString("en-GB",{weekday:"long",timeZone:"UTC"}),mon=t.toLocaleDateString("en-GB",{month:"long",timeZone:"UTC"});
+ ASOF_NOW=`${day} ${+d.slice(8)} ${mon} ${d.slice(0,4)}, after the New York close`;ASOF_NOW_SHORT=`${+d.slice(8)} ${MON3[+d.slice(5,7)-1]} ${d.slice(0,4)}`})();
 function applyHistory(){if(!HAS_HIST)return;
  const S=HIST.series,monthNo=MON3.indexOf(MONTH_LABEL)+1;
  /* 1. latest values */
  for(const k in S){const s=S[k],L=s.latest;if(!s.inst||!L)continue;const i=instById(s.inst);if(!i)continue;
   const was=recISO(i);if(L.date<was)continue;
   const src="hist_"+k;SOURCES[src]=[`${s.label}: ${s.source==="fred"?"FRED "+s.id:s.source==="coinbase"?"Coinbase "+s.id:"CoinGecko "+s.id}, ${dLab(L.date)} (data pipeline)`,s.url];
-  i.last=+L.value.toFixed(i.dp??2);i.src=src;i.name=i.name.replace(/\s*\([^)]*\)\s*$/,"")+(L.date<ASOF_ISO?` (${dLab(L.date)})`:"");
+  i.last=+L.value.toFixed(i.dp??2);i.src=src;i.name=i.name.replace(/\s*\([^)]*\)\s*$/,"")+(L.date<NEWEST_ISO?` (${dLab(L.date)})`:"");
   i.day=s.kind==="rate"||i.bp?null:(L.day==null?null:+L.day.toFixed(2));
   i.mon=+L.date.slice(5,7)===monthNo&&L.mtd!=null?+L.mtd.toFixed(s.kind==="rate"?3:2):i.mon;
   i.piped=L.date;HIST_USED[s.inst]=L.date}

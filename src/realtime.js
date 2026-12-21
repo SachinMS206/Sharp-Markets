@@ -19,7 +19,7 @@ function tv(box,type,cfg,fallback){if(!box)return;box.classList.add("tvbox");
 
 /* Live status pill */
 function setLive(src){LIVE.on=true;LIVE.t=new Date();if(src&&!LIVE.src.includes(src))LIVE.src=LIVE.src?LIVE.src+" + "+src:src;pill()}
-function pill(){const p=$("#livePill");if(!p)return;if(LIVE.on){p.className="pill on";p.innerHTML=`<i></i>Live · ${LIVE.t.toLocaleTimeString("en-GB")}`;p.title="Streaming from "+LIVE.src}else{p.className="pill";p.innerHTML=`Close · ${esc(ASOF_SHORT)}`;p.title=ASOF}}
+function pill(){const p=$("#livePill");if(!p)return;if(LIVE.on){p.className="pill on";p.innerHTML=`<i></i>Live · ${LIVE.t.toLocaleTimeString("en-GB")}`;p.title="Streaming from "+LIVE.src}else{p.className="pill";p.innerHTML=`Close · ${esc(ASOF_NOW_SHORT)}`;p.title=ASOF_NOW}}
 
 /* Write live values into every bound element: data-q = instrument id, data-f = last | day */
 let renderQueued=false;
@@ -47,7 +47,7 @@ function openQuote(id){const i=instById(id);if(!i)return;let m=$("#qm");if(!m){d
  const sym=TV_SYM[id];
  $("#qmB").innerHTML=`<span class="tag">${esc(i.cls)}</span><h2 id="qmT" style="margin:8px 0 4px">${esc(i.name)}</h2>
  <div style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap"><span class="big" data-q="${id}" data-f="last">${fmtInst(i)}</span><b data-q="${id}" data-f="day" class="${cl(i.day)}">${sg(i.day)}</b>${i.live?`<span class="pill on"><i></i>Live via ${esc(i.live)}</span>`:""}</div>
- <div class="stats">${stat("Day",sg(i.day))}${stat(MONTH_LABEL+" to date",i.bp?sg(i.mon*100,1," bp"):sg(i.mon))}${stat("Asset class",esc(i.cls))}${stat("Recorded close",esc(ASOF_SHORT))}</div>
+ <div class="stats">${stat("Day",sg(i.day))}${stat(MONTH_LABEL+" to date",i.bp?sg(i.mon*100,1," bp"):sg(i.mon))}${stat("Asset class",esc(i.cls))}${stat("Recorded close",esc(i.piped?dLab(i.piped):ASOF_SHORT))}</div>
  ${i.note?`<p>${esc(i.note)}</p>`:""}${typeof INFO!=="undefined"&&INFO[id]?explainHTML(INFO[id]):""}<div id="qmTV" style="height:340px"></div>${PATHS[id]?`<div class="chart" id="qmC" style="min-height:240px"></div>`:""}
  <p class="small mute">Record: ${srcLink(i.src)}${sym?` · <a href="https://www.tradingview.com/symbols/${encodeURIComponent(sym.replace(":","-"))}/" target="_blank" rel="noopener">Full chart on TradingView</a>`:""}</p>`;
  m.classList.add("open");$("#qmX").focus();
@@ -63,7 +63,7 @@ route("home",{title:SITE.name,html:()=>{const N=NOTES[0];return `
  <div class="band fp"><div class="wrap">
   <div class="fp-hero"><div><h1>${esc(SITE.tagline)}</h1><p class="lede">Live prices, real hedge-fund signals and plain-English research, all in one place.</p>
    <p class="small mute" style="margin:14px 0 0">New here? The narrated video shows where everything is in under two minutes.</p>
-   <div class="fp-meta" style="margin-top:16px"><a class="btn pri" href="#live-markets">Live Markets</a><a class="btn" href="#morning-call">Morning call</a><a class="btn" href="#ideas">Trade ideas</a></div><p id="livePill2" class="small mute" style="margin-top:12px">${esc(ASOF)}</p></div>
+   <div class="fp-meta" style="margin-top:16px"><a class="btn pri" href="#live-markets">Live Markets</a><a class="btn" href="#morning-call">Morning call</a><a class="btn" href="#ideas">Trade ideas</a></div><p id="livePill2" class="small mute" style="margin-top:12px">${esc(ASOF_NOW)}</p></div>
    <figure class="tour"><video id="tourV" src="media/tour.mp4" poster="media/tour-poster.jpg" muted loop playsinline preload="metadata" controls aria-label="A quick video tour of Sharp Markets: the home page, morning call, trade ideas, an execution ticket, book risk, the curve lab, backtests, research, the data pipeline and the tools"></video>
    <button class="tour-sound" id="tourS" type="button" aria-label="Play the tour from the start with sound">🔊 Play with sound</button>
    <figcaption class="small mute">A narrated tour of the site, 1 min 40 s.</figcaption></figure></div>
