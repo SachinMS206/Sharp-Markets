@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from pipeline.checks import move, validate  # noqa: E402
-from pipeline.sources import parse_coinbase, parse_coingecko, parse_fred_csv  # noqa: E402
+from pipeline.sources import parse_coinbase, parse_coingecko, parse_fred_csv, parse_fred_json  # noqa: E402
 from pipeline.spec import BY_KEY, SERIES  # noqa: E402
 from pipeline.transform import compact, latest, month_to_date  # noqa: E402
 
@@ -39,6 +39,13 @@ class ParseFred(unittest.TestCase):
     def test_bad_date(self):
         with self.assertRaises(ValueError):
             parse_fred_csv("DATE,X\n30/11/2026,1\n")
+
+
+class ParseFredJson(unittest.TestCase):
+    def test_api_payload(self):
+        js = {"observations": [{"date": "2026-12-17", "value": "4.12"},
+                               {"date": "2026-12-18", "value": "."}]}
+        self.assertEqual(parse_fred_json(js), [("2026-12-17", 4.12)])
 
 
 class ParseCoinGecko(unittest.TestCase):

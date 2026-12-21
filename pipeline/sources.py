@@ -6,6 +6,7 @@ Parsing is separated from fetching so it can be unit-tested offline.
 import csv
 import io
 import json
+import os
 import time
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -24,7 +25,8 @@ def _get(url: str, retries: int = 3, pause: float = 2.0) -> str:
         except Exception as e:  # network errors, 429s, 5xx
             last = e
             time.sleep(pause * (attempt + 1))
-    raise RuntimeError(f"GET failed after {retries} tries: {url}: {last}")
+    safe = url.split("api_key=")[0]  # never print the FRED key
+    raise RuntimeError(f"GET failed after {retries} tries: {safe}: {last}")
 
 
 # ---------- FRED ----------
@@ -51,7 +53,30 @@ def parse_fred_csv(text: str) -> list[tuple[str, float]]:
     return out
 
 
+def fred_api_url(sid: str, start: date, key: str) -> str:
+    return ("https://api.stlouisfed.org/fred/series/observations"
+            f"?series_id={sid}&observation_start={start.isoformat()}&file_type=json&api_key={key}")
+
+
+def parse_fred_json(payload: str | dict) -> list[tuple[str, float]]:
+    """The official API's {"observations": [{"date", "value"}, ...]}; '.' means missing."""
+    data = json.loads(payload) if isinstance(payload, str) else payload
+    out = []
+    for o in data["observations"]:
+        d, v = o["date"], str(o["value"]).strip()
+        if v in ("", "."):
+            continue
+        datetime.strptime(d, "%Y-%m-%d")
+        out.append((d, float(v)))
+    return out
+
+
 def fetch_fred(sid: str, start: date) -> list[tuple[str, float]]:
+    """Official API when FRED_API_KEY is set (FRED began refusing the keyless CSV
+    link from GitHub's runners in Dec 2026); otherwise the CSV link."""
+    key = os.environ.get("FRED_API_KEY", "").strip()
+    if key:
+        return parse_fred_json(_get(fred_api_url(sid, start, key)))
     return parse_fred_csv(_get(fred_url(sid, start)))
 
 

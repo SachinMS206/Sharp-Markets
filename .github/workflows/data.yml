@@ -26,8 +26,12 @@ jobs:
       - name: Unit tests (offline)
         run: python3 -m unittest tests.test_pipeline tests.test_research tests.test_credit tests.test_markets_extra -v
       - name: Fetch, validate and write history
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python3 -m pipeline --out .
       - name: Research layer (curve model, idea ledger, backtests, event study)
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python3 -m pipeline.research --out .
       - name: Single-name credit (equity-implied CDS)
         if: github.event_name != 'workflow_dispatch' || inputs.credit
