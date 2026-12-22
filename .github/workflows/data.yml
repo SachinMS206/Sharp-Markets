@@ -65,8 +65,8 @@ jobs:
           PY
       - name: Commit if the data changed
         run: |
-          git config user.name "sharp-markets-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "SachinMS206"
+          git config user.email "317124550+SachinMS206@users.noreply.github.com"
           git add history.json history.js research.json research.js $(ls credit.json credit.js 2>/dev/null)
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git commit -m "Data: refresh $(date -u +%Y-%m-%d) ($(python3 -c "import json;d=json.load(open('history.json'));print(f\"{d['series_ok']}/{d['series_total']} series\")"))"
