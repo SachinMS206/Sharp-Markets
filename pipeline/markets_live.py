@@ -57,7 +57,7 @@ def _get(url: str, retries: int = 2, pause: float = 1.5) -> str:
 
 
 def yahoo_url(sym: str) -> str:
-    return f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=10d&interval=1d"
+    return f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=1d&interval=1d"
 
 
 def parse_yahoo(payload: str | dict) -> dict | None:
