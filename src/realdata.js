@@ -25,7 +25,7 @@ function applyHistory(){if(!HAS_HIST)return;
   i.day=s.kind==="rate"||i.bp?null:(L.day==null?null:+L.day.toFixed(2));
   i.mon=+L.date.slice(5,7)===monthNo&&L.mtd!=null?+L.mtd.toFixed(s.kind==="rate"?3:2):i.mon;
   i.piped=L.date;HIST_USED[s.inst]=L.date}
- const hy=instById("hy"),rw=RW.find(r=>/High-yield/.test(r[0]));if(hy&&hy.piped&&rw){rw[1]=nf(hy.last*100,0)+" bp";rw[2]=`${dLab(hy.piped)}; 377 bp on 26 Nov was the widest since May 2025`}
+ const hy=instById("hy"),rw=RW.find(r=>/High-yield/.test(r[0]));if(hy&&hy.piped&&rw){rw[1]=nf(hy.last*100,0)+" bp";rw[2]=`${dLab(hy.piped)}${COPY.hyNote?"; "+COPY.hyNote:""}`}
  /* 2. yield curve and the spreads derived from it */
  const C={"3M":"us3m","1Y":"us1y","2Y":"us2y","5Y":"us5y","10Y":"us10y","30Y":"us30y"},last=k=>S[k]&&S[k].latest;
  const cd=last("us10y");if(cd&&Object.values(C).every(k=>last(k)&&last(k).date===cd.date)){

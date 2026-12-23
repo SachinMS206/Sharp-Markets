@@ -1,45 +1,45 @@
-/* ===== On-the-record snapshot: close of Monday 30 November 2026 (New York) ===== */
-const ASOF = "Monday 30 November 2026, after the New York close";
-const ASOF_SHORT = "30 Nov 2026";
+/* ===== On-the-record snapshot: close of Tuesday 22 December 2026 (New York). Rewritten each weekday morning. ===== */
+const ASOF = "Tuesday 22 December 2026, after the New York close";
+const ASOF_SHORT = "22 Dec 2026";
 
-/* Instruments. day/mon are % changes (mon = November); null = not recorded. src keys refer to SOURCES */
+/* Instruments. day/mon are % changes (mon = month to date, MONTH_LABEL); null = not recorded. A date in brackets in a name means that value is older than ASOF. src keys refer to SOURCES */
 const INST = [
- {id:"spx",name:"S&P 500",cls:"Equities",last:7344.73,day:0.65,mon:-3.1,dp:2,src:"cnbc",note:"Closed the month in the red after a correction during November."},
- {id:"ccmp",name:"Nasdaq Composite",cls:"Equities",last:24479.21,day:1.45,mon:-3.8,dp:2,src:"cnbc",note:"Second monthly loss in a row."},
- {id:"indu",name:"Dow Jones Industrial",cls:"Equities",last:50823.73,day:0.10,mon:-1.8,dp:2,src:"cnbc"},
- {id:"ndx",name:"Nasdaq-100 (27 Nov)",cls:"Equities",last:26726.39,day:2.61,mon:null,dp:2,src:"recap"},
- {id:"sox",name:"Philadelphia Semis (27 Nov)",cls:"Equities",last:9186.71,day:4.69,mon:null,dp:2,src:"recap"},
- {id:"vix",name:"VIX (27 Nov)",cls:"Equities",last:23.81,day:null,mon:null,dp:2,src:"recap"},
- {id:"sensex",name:"BSE Sensex",cls:"Equities",last:85021,day:2.0,mon:null,dp:0,src:"nifty"},
- {id:"nifty",name:"Nifty 50",cls:"Equities",last:26150.55,day:2.1,mon:13,dp:2,src:"nifty",note:"Best month in over six years on record foreign buying; back above 26,000."},
- {id:"nikkei",name:"Nikkei 225",cls:"Equities",last:60070.75,day:2.32,mon:null,dp:2,src:"cnbc",note:"Price-weighted, so a few AI-chip names dominate; record 72,354 in June."},
- {id:"topix",name:"Topix",cls:"Equities",last:3878.66,day:1.66,mon:null,dp:2,src:"cnbc"},
- {id:"stoxx",name:"STOXX Europe 600",cls:"Equities",last:643.92,day:0.01,mon:-0.4,dp:2,src:"stoxx",note:"Fell far less than Wall Street in November: less AI exposure."},
- {id:"dax",name:"DAX",cls:"Equities",last:25373.68,day:-0.27,mon:null,dp:2,src:"stoxx"},
- {id:"cac",name:"CAC 40",cls:"Equities",last:8150.11,day:-0.07,mon:null,dp:2,src:"stoxx"},
- {id:"rut",name:"Russell 2000 (27 Nov)",cls:"Equities",last:2750.30,day:null,mon:null,dp:2,src:"rut",note:"Up 6.5% in Thanksgiving week; Citi flags crowded, profitable shorts."},
- {id:"us2y",name:"US 2-year (27 Nov)",cls:"Rates",last:4.69,unit:"%",day:null,mon:null,dp:2,src:"etft"},
- {id:"us10y",name:"US 10-year (27 Nov)",cls:"Rates",last:4.94,unit:"%",day:null,mon:0.005,bp:true,dp:2,src:"etft",note:"Round trip: 4.934% on 30 Oct, 5.12% on 16 Nov, 4.939% on 27 Nov."},
- {id:"us30y",name:"US 30-year (27 Nov)",cls:"Rates",last:5.33,unit:"%",day:null,mon:null,dp:2,src:"street"},
- {id:"uk10y",name:"UK 10-year gilt (27 Nov)",cls:"Rates",last:5.18,unit:"%",day:null,mon:null,dp:2,src:"gilt"},
- {id:"hy",name:"US high-yield spread (26 Nov)",cls:"Credit",last:3.77,unit:"%",day:null,mon:null,dp:2,src:"hy",note:"On 26 Nov it hit 3.77%, the widest since May 2025, with CCC spreads at 14.17%."},
- {id:"ig",name:"US investment-grade spread (26 Nov)",cls:"Credit",last:0.99,unit:"%",day:null,mon:null,dp:2,src:"hy2"},
- {id:"tips10",name:"US 10-year real (TIPS)",cls:"Rates",last:2.78,unit:"%",day:null,mon:0.118,bp:true,dp:2,src:"miyano"},
- {id:"dxy",name:"Dollar index (27 Nov)",cls:"FX",last:104.006,day:null,mon:2.09,dp:2,src:"miyano",note:"Highest in about 22 months; fifth weekly gain."},
- {id:"eurusd",name:"EUR/USD (27 Nov)",cls:"FX",last:1.09358,day:null,mon:-1.99,dp:4,src:"miyano"},
- {id:"usdjpy",name:"USD/JPY (27 Nov)",cls:"FX",last:159.513,day:null,mon:1.24,dp:2,src:"miyano"},
- {id:"usdinr",name:"USD/INR",cls:"FX",last:92.42,day:null,mon:null,dp:2,src:"goodret",note:"Rupee up 2.8% in November, its best month since 2018."},
- {id:"gbpusd",name:"GBP/USD",cls:"FX",last:1.3043,day:null,mon:null,dp:4,src:"tvq"},
- {id:"gold",name:"Gold, spot",cls:"Commodities",last:3635.40,day:-0.48,mon:-6.2,dp:2,unit:"$",src:"kitco"},
- {id:"silver",name:"Silver (27 Nov)",cls:"Commodities",last:43.738,day:null,mon:-10.56,dp:2,unit:"$",src:"miyano"},
- {id:"copper",name:"Copper, LME 3-month (27 Nov)",cls:"Commodities",last:12297,day:null,mon:-14.56,dp:0,unit:"$",src:"copper",note:"Fell about 17% to an 11-month low of $11,571 on 25 Nov before rebounding."},
- {id:"brent",name:"Brent crude",cls:"Commodities",last:90.60,day:-0.14,mon:null,dp:2,unit:"$",src:"oil",note:"First monthly fall since June as Gulf exports recover; peaked at $117.64 in early November."},
- {id:"wti",name:"WTI crude",cls:"Commodities",last:82.51,day:-0.98,mon:null,dp:2,unit:"$",src:"oil"},
- {id:"btc",name:"Bitcoin",cls:"Crypto",last:59404,day:0.6,mon:-23.5,dp:0,unit:"$",src:"pillows",note:"Eighth straight weekly loss; worst month of 2026."},
- {id:"eth",name:"Ether",cls:"Crypto",last:1655.57,day:1.38,mon:-25.36,dp:2,unit:"$",src:"fortune"},
- {id:"sol",name:"Solana (26 Nov)",cls:"Crypto",last:71.2,day:null,mon:null,dp:2,unit:"$",src:"toobit"},
- {id:"xrp",name:"XRP (26 Nov)",cls:"Crypto",last:0.945,day:null,mon:null,dp:3,unit:"$",src:"toobit"},
- {id:"bnb",name:"BNB (26 Nov)",cls:"Crypto",last:555,day:null,mon:null,dp:0,unit:"$",src:"toobit"}
+ {id:"spx",name:"S&P 500",cls:"Equities",last:7318.07,day:-0.42,mon:-0.36,dp:2,src:"xin23dec",note:"Ended a four-day winning run on 22 December as chip stocks fell on US export curbs; up about 6.9% in 2026."},
+ {id:"ccmp",name:"Nasdaq Composite",cls:"Equities",last:24745.98,day:-1.08,mon:1.09,dp:2,src:"xin23dec",note:"Fell 1.08% on 22 December as Nvidia lost 4.6% after a credit-rating downgrade; up about 6.5% in 2026."},
+ {id:"indu",name:"Dow Jones Industrial",cls:"Equities",last:49781.23,day:-0.04,mon:-2.05,dp:2,src:"xin23dec"},
+ {id:"ndx",name:"Nasdaq-100",cls:"Equities",last:27528.26,day:-1.33,mon:null,dp:2,src:"mit23dec"},
+ {id:"sox",name:"Philadelphia Semis",cls:"Equities",last:9662.63,day:-4.57,mon:2.37,dp:2,src:"ceo22dec",note:"Fell 4.57% on 22 December on the China chip-export bill; about 34% below its June high but up about 36% in 2026."},
+ {id:"vix",name:"VIX",cls:"Equities",last:17.35,day:null,mon:null,dp:2,src:"ceo22dec"},
+ {id:"sensex",name:"BSE Sensex",cls:"Equities",last:82806.55,day:-0.57,mon:-2.6,dp:0,src:"univ22dec"},
+ {id:"nifty",name:"Nifty 50",cls:"Equities",last:25446.3,day:-0.45,mon:-2.69,dp:2,src:"univ22dec",note:"Down about 2.7% in December after November's record foreign buying; the RBI raised rates by 50 bp on 4 December."},
+ {id:"nikkei",name:"Nikkei 225",cls:"Equities",last:61013.6,day:-0.69,mon:1.57,dp:2,src:"xin22dec",note:"Price-weighted, so a few AI-chip names dominate; record close 72,366 in June."},
+ {id:"topix",name:"Topix",cls:"Equities",last:3921.51,day:0.3,mon:1.1,dp:2,src:"xin22dec"},
+ {id:"stoxx",name:"STOXX Europe 600",cls:"Equities",last:650.54,day:0.53,mon:1.03,dp:2,src:"mlq22dec",note:"A fourth straight gain on 22 December."},
+ {id:"dax",name:"DAX",cls:"Equities",last:25951.22,day:0.64,mon:2.28,dp:2,src:"adhoc22dec"},
+ {id:"cac",name:"CAC 40",cls:"Equities",last:8266.13,day:0.54,mon:1.42,dp:2,src:"adhoc22dec"},
+ {id:"rut",name:"Russell 2000",cls:"Equities",last:2676.87,day:-0.7,mon:null,dp:2,src:"ceo22dec"},
+ {id:"us2y",name:"US 2-year",cls:"Rates",last:4.85,unit:"%",day:null,mon:null,dp:2,src:"ceo22dec"},
+ {id:"us10y",name:"US 10-year",cls:"Rates",last:5.02,unit:"%",day:null,mon:null,bp:true,dp:2,src:"ceo22dec",note:"Back above 5% since 21 December for the first time since 9 December."},
+ {id:"us30y",name:"US 30-year",cls:"Rates",last:5.41,unit:"%",day:null,mon:null,dp:2,src:"ceo22dec"},
+ {id:"uk10y",name:"UK 10-year gilt",cls:"Rates",last:5.03,unit:"%",day:null,mon:null,dp:2,src:"tegilt"},
+ {id:"hy",name:"US high-yield spread (21 Dec)",cls:"Credit",last:3.57,unit:"%",day:null,mon:null,dp:2,src:"fredpipe",note:"Narrower than the 3.77% of 26 November, the widest since May 2025."},
+ {id:"ig",name:"US investment-grade spread (21 Dec)",cls:"Credit",last:0.96,unit:"%",day:null,mon:null,dp:2,src:"fredpipe"},
+ {id:"tips10",name:"US 10-year real (TIPS) (21 Dec)",cls:"Rates",last:2.87,unit:"%",day:null,mon:null,bp:true,dp:2,src:"fredpipe"},
+ {id:"dxy",name:"Dollar index",cls:"FX",last:106.13,day:-0.03,mon:null,dp:2,src:"rio22dec",note:"Just below the 21-month high set the week before."},
+ {id:"eurusd",name:"EUR/USD (18 Dec)",cls:"FX",last:1.0693,day:null,mon:null,dp:4,src:"fredpipe"},
+ {id:"usdjpy",name:"USD/JPY (18 Dec)",cls:"FX",last:161.67,day:null,mon:null,dp:2,src:"fredpipe"},
+ {id:"usdinr",name:"USD/INR (18 Dec)",cls:"FX",last:92.31,day:null,mon:null,dp:2,src:"fredpipe"},
+ {id:"gbpusd",name:"GBP/USD (18 Dec)",cls:"FX",last:1.2787,day:null,mon:null,dp:4,src:"fredpipe"},
+ {id:"gold",name:"Gold, spot",cls:"Commodities",last:3606.28,day:-0.5,mon:-0.8,dp:2,unit:"$",src:"rio22dec",note:"Near a three-week low as Treasury yields rose back above 5%; about $3,589 in Asian trade on 23 December."},
+ {id:"silver",name:"Silver",cls:"Commodities",last:42.16,day:-0.3,mon:null,dp:2,unit:"$",src:"rio22dec"},
+ {id:"copper",name:"Copper, LME 3-month",cls:"Commodities",last:12039,day:null,mon:-1.2,dp:0,unit:"$",src:"admcu22dec",note:"Traded about $11,900–12,040 on 22 December; the November low was $11,571."},
+ {id:"brent",name:"Brent crude",cls:"Commodities",last:93.9,day:3.63,mon:3.64,dp:2,unit:"$",src:"nation23dec",note:"Jumped 3.6% on 22 December after attacks on tankers in the Gulf; it was $83.33 on 15 December."},
+ {id:"wti",name:"WTI crude",cls:"Commodities",last:84.34,day:3.27,mon:2.22,dp:2,unit:"$",src:"nation23dec"},
+ {id:"btc",name:"Bitcoin",cls:"Crypto",last:47096.51,day:-1.83,mon:null,dp:0,unit:"$",src:"fredpipe",note:"Fell to about $40,800 on 5 December after a leverage flush; Coinbase price, updated by the data pipeline."},
+ {id:"eth",name:"Ether",cls:"Crypto",last:1518.6,day:-1.7,mon:null,dp:2,unit:"$",src:"fredpipe"},
+ {id:"sol",name:"Solana",cls:"Crypto",last:58.58,day:-2.9,mon:null,dp:2,unit:"$",src:"fredpipe"},
+ {id:"xrp",name:"XRP",cls:"Crypto",last:0.7633,day:-1.98,mon:null,dp:3,unit:"$",src:"fredpipe"},
+ {id:"bnb",name:"BNB",cls:"Crypto",last:450.91,day:2.25,mon:null,dp:0,unit:"$",src:"fredpipe"}
 ];
 
 const SOURCES = {
@@ -207,7 +207,61 @@ const SOURCES = {
  fxs23dec:["FXStreet, Gold falls to three-week low near $3,600 ahead of US PCE inflation data, 22 Dec 2026","https://www.fxstreet.com/news/gold-falls-to-three-week-low-near-3-600-ahead-us-pce-inflation-data-202612222312"],
  brec23dec:["Reuters via Business Recorder, Japan's Nikkei falls as US chip stock rout hits tech shares, 23 Dec 2026","https://www.brecorder.com/news/40454950/japans-nikkei-falls-as-us-chip-stock-rout-hits-tech-shares"],
  piq23dec:["PiQ, Asia-Pacific shares gain 0.36% as Trump withholds chip bill backing, 23 Dec 2026","https://piqmarkets.com/story/asia-pacific-shares-gain-0-36-as-trump-withholds-chip-bill-backing"],
- adm23dec:["Admirals, US PCE and GDP preview 23 December 2026: bank forecasts, 17 Dec 2026","https://admiralmarkets.com/analytics/traders-blog/us-pce-and-gdp-preview-23-december-2026"]
+ adm23dec:["Admirals, US PCE and GDP preview 23 December 2026: bank forecasts, 17 Dec 2026","https://admiralmarkets.com/analytics/traders-blog/us-pce-and-gdp-preview-23-december-2026"],
+ fredpipe:["FRED and Coinbase daily data, via the site's data pipeline", "https://fred.stlouisfed.org/"],
+ ceo22dec:["CEO Economy, NYSE market close, 22 Dec 2026", "https://ceoeconomy.com/article/nyse-market-close-2026-12-22"],
+ univ22dec:["Univest, Sensex and Nifty close lower, 22 Dec 2026", "https://univest.in/blogs/sensex-today-22-december-2026-sensex-nifty-close-lower-airtel-financials-drag"],
+ xin22dec:["Xinhua, Tokyo stocks close, 22 Dec 2026", "https://english.news.cn/20261222/afbf7668cc2f4f33922e4152e5f10f4d/c.html"],
+ mlq22dec:["MLQ, European stocks rise for a fourth day, 22 Dec 2026", "https://mlq.ai/news/reckitt-sinks-77-and-bkw-11-as-european-stocks-rise-for-a-fourth-day"],
+ adhoc22dec:["ad-hoc-news, DAX closes 0.64% higher at 25,951.22, 22 Dec 2026", "https://www.ad-hoc-news.de/boerse/news/marktberichte/dax-closes-0-64-prozent-higher-at-25-951-22-amid-sector-rotation/70695873"],
+ adhocftse:["ad-hoc-news, FTSE 100 closes 0.45% higher, 22 Dec 2026", "https://www.ad-hoc-news.de/boerse/news/marktberichte/ftse-100-closes-0-45-prozent-higher-as-energy-stocks-lead-gains/70695607"],
+ tegilt:["Trading Economics, UK 10-year gilt yield, 23 Dec 2026", "https://tradingeconomics.com/united-kingdom/government-bond-yield"],
+ rio22dec:["Rio Times, gold, silver and precious metals, 22 Dec 2026", "https://www.riotimesonline.com/gold-silver-precious-metals-tuesday-december-22-2026/"],
+ admcu22dec:["Admirals, copper price today, 22 Dec 2026", "https://admiralmarkets.com/analytics/traders-blog/copper-price-today-december-2026"],
+ nation23dec:["The Nation, oil settles higher on Gulf tanker attacks, 23 Dec 2026", "https://www.nationthailand.com/news/world/40074950"],
+ fed9dec:["Advisor Perspectives, Fed's rate decision, 9 Dec 2026", "https://www.advisorperspectives.com/dshort/updates/2026/12/09/feds-interest-rate-decision-december-9-2026"],
+ h15:["Federal Reserve, H.15 selected interest rates, 22 Dec 2026", "https://www.federalreserve.gov/releases/h15/"],
+ ecb17dec:["ECB, monetary policy decisions, 17 Dec 2026", "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"],
+ boe17dec:["IG, Bank of England holds base rate at 4%, 17 Dec 2026", "https://www.ig.com/uk/news/base-rate-held-4-percent-bank-of-england-december-261218"],
+ boe17b:["Khaleej Times, Bank of England wrong-foots investors by holding rates, 17 Dec 2026", "https://www.khaleejtimes.com/business/bank-of-england-wrong-foots-investors-by-holding-rates-but-could-move-in-february-2"],
+ boj18dec:["Stock Analysis, BoJ raises rates to 1.50%, 18 Dec 2026", "https://stockanalysis.com/news/boj-raises-rates-december-2026/"],
+ rba8dec:["Babypips, RBA holds rates at 4.85%, 8 Dec 2026", "https://www.babypips.com/news/headline-rba-held-rates-485-bullock-tightening-hopes-alive-2026-12-08"],
+ rbi4dec:["Univest, RBI raises repo rate 50 bp to 6%, 4 Dec 2026", "https://univest.in/blogs/rbi-policy-highlights-december-2026-repo-rate-hike-50-bps-6-percent-gdp-inflation"],
+ rbnz9dec:["RBNZ, OCR increased by 25 basis points to 3%, 9 Dec 2026", "https://www.rbnz.govt.nz/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent"],
+ boc9dec:["Bank of Canada, rate decision, 9 Dec 2026", "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/"],
+ snb10dec:["Babypips, SNB holds at 0%, 10 Dec 2026", "https://www.babypips.com/news/headline-snb-rate-decision-december-2026-hold-0-percent-watchful-inflation"],
+ riks16dec:["Sveriges Riksbank, policy rate unchanged at 2 per cent, 16 Dec 2026", "https://www.riksbank.se/en-gb/press-and-published/notices-and-press-releases/press-releases/2026/policy-rate-unchanged-at-2-per-cent"],
+ norges17dec:["Norges Bank, monetary policy meeting, December 2026", "https://www.norges-bank.no/en/topics/monetary-policy/Monetary-policy-meetings/2026/december-2026/"],
+ nfp4dec:["Babypips, US November jobs report: payrolls fall 6,000, 4 Dec 2026", "https://www.babypips.com/news/headline-us-jobs-report-november-2026-payrolls-fall-6000-fed"],
+ cpi10dec:["Economy Facts, US CPI November 2026", "https://economyfacts.us/releases/cpi/2026-11"],
+ claims17dec:["Stock Analysis, jobless claims, 17 Dec 2026", "https://stockanalysis.com/news/jobless-claims-december-17-2026/"],
+ cb22dec:["Stock Analysis, Conference Board consumer confidence, December 2026", "https://stockanalysis.com/news/conference-board-consumer-confidence-december-2026/"],
+ umich18dec:["Stock Analysis, Michigan consumer sentiment final, December 2026", "https://stockanalysis.com/news/michigan-consumer-sentiment-final-december-2026/"],
+ pce22dec:["The Boston Report, November PCE and Q3 GDP preview, 22 Dec 2026", "https://thebostonreport.com/2026/12/22/november-pce-q3-gdp-preview/"],
+ ukcpi16dec:["ONS, consumer price inflation, UK: November 2026", "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026"],
+ uklm15dec:["ONS, employment in the UK: December 2026", "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/employmentintheuk/december2026"],
+ ezhicp17dec:["FinScans, euro-area November inflation finalised at 3.7%, 17 Dec 2026", "https://finscans.com/news/2026/12/17/eurozone-november-cpi-finalized-at-37-as-core-inflation"],
+ ezu3dec:["Fibre2Fashion, euro-area unemployment 6.6% in October, 3 Dec 2026", "https://www.fibre2fashion.com/news/textile-news/euro-area-unemployment-rate-rises-to-6-6-in-october-315536-newsdetails.htm"],
+ jpcpi18dec:["FinScans, Japan national CPI rises 2.5% in November, 18 Dec 2026", "https://finscans.com/news/2026/12/18/japan-national-cpi-rises-25-in-november-matching-market"],
+ incpi14dec:["The Tribune, India CPI inflation 6.17% in November, 14 Dec 2026", "https://www.tribuneindia.com/news/business/cpi-inflation-climbs-to-6-17-in-november-highest-since-october-2024"],
+ cajobs4dec:["Statistics Canada, Labour Force Survey, November 2026", "https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm"],
+ aulf17dec:["ABS, Labour Force, Australia, November 2026", "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/latest-release"],
+ aucpi:["ABS, Consumer Price Index, Australia, October 2026", "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/latest-release"],
+ chcpi2dec:["Swiss Federal Statistical Office, CPI November 2026", "https://www.admin.ch/en/newnsb/ahdpI2kd9Lw7"],
+ nzcpi:["Stats NZ, CPI September 2026 quarter", "https://www.stats.govt.nz/information-releases/consumers-price-index-september-2026-quarter/"],
+ kalk16dec:["Kalkine, best-performing sectors of 2026, 16 Dec 2026", "https://kalkine.com/news/financial/what-are-the-best-performing-sectors-of-2026-after-tuesdays-rout-with-energy-up-299"],
+ jpm18dec:["Stock Titan, JPMorgan to host Q4 2026 earnings call, 18 Dec 2026", "https://www.stocktitan.net/news/JPM/jp-morgan-chase-to-host-fourth-quarter-and-full-year-2026-earnings-e15pffp7qw7h.html"],
+ jorgai:["Jorgai, Q4 2026 earnings season starts 14 January 2027, 10 Dec 2026", "https://jorgai.com/blog/q4-2026-earnings-season-january-14-2027"],
+ btcdec:["BeforePump, bitcoin crash December 2026, updated 15 Dec 2026", "https://beforepump.com/blog/bitcoin-crash-december-2026/"],
+ bitget21dec:["Bitget, why is bitcoin down today, 21 Dec 2026", "https://www.bitget.com/academy/why-is-bitcoin-down-today-december-21-2026-btc-price-analysis-market-fear-outlook"],
+ mkthrs:["Markets Unpacked, market hours over Christmas and New Year 2026", "https://www.marketsunpacked.com/2026/12/market-hours-christmas-new-year-2026.html"],
+ blscal:["BLS, release schedule January 2027", "https://www.bls.gov/schedule/2027/01_sched_list.htm"],
+ beacal:["BEA, release schedule", "https://www.bea.gov/news/schedule/next-year"],
+ cibcwk:["CIBC, The Week Ahead, 21 Dec 2026 – 8 Jan 2027", "https://woodgundyadvisors.cibc.com/documents/10180/5475163/The-Week-Ahead.pdf"],
+ fomccal:["Federal Reserve, FOMC meeting calendar", "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"],
+ onscal:["ONS, UK CPI December 2026 release date", "https://www.ons.gov.uk/releases/consumerpriceinflationukdecember2026"],
+ ratep:["Rate Probability, Fed funds futures, 23 Dec 2026", "https://rateprobability.com/fed"],
+ inv22dec:["investingLive, European stock market open, 22 Dec 2026", "https://investinglive.com/stocks/european-stock-market-open-guileful-gains-in-europe-as-us-futures-come-under-pressure/"]
 };
 
 /* Monthly paths: recorded anchor points [index, value]; everything between anchors is modelled */
@@ -226,47 +280,58 @@ const PATHS = {
  eth:{x:CAL,anch:[[0,2218.29],[20,1735],[26,1698],[29,1633],[30,1655.57]],vol:.025,seed:20}
 };
 
-const CURVE = [["1M",null],["3M",4.27],["1Y",4.60],["2Y",4.72],["5Y",4.75],["10Y",4.94],["30Y",5.33]]; // 27 Nov; 3M implied from 10Y−3M spread of +67bp
+const CURVE = [["1M",4.31],["3M",4.45],["1Y",4.76],["2Y",4.86],["5Y",4.86],["10Y",5.02],["30Y",5.41]]; // 21 Dec, FRED via the data pipeline (the site overlays newer pipeline data)
 
 const CENTRAL_BANKS = [
- {cb:"Federal Reserve",ccy:"USD",rate:"3.75–4.00%",mid:3.875,last:"28 Oct: hold (hiked in September)",next:"9 Dec",lean:"Hike priced: 25 bp about 85–89%, 50 bp 11–15%",src:"fed",nd:"2026-12-09",dir:"hold",region:"Americas"},
- {cb:"European Central Bank",ccy:"EUR",rate:"2.50% (deposit)",mid:2.5,last:"29 Oct: hold (hiked 10 Sep)",next:"17 Dec",lean:"Hawkish hold; a December hike needs second-round inflation",src:"kpmg",nd:"2026-12-17",dir:"hold",region:"Europe"},
- {cb:"Bank of England",ccy:"GBP",rate:"4.00%",mid:4.0,last:"5 Nov: +25 bp, 8–1 vote",next:"17 Dec",lean:"Survey median sees 4.25% in February",src:"boe",nd:"2026-12-17",dir:"hike",region:"Europe"},
- {cb:"Bank of Japan",ccy:"JPY",rate:"1.25%",mid:1.25,last:"30 Oct: hold, 8–1 (hiked 18 Sep)",next:"18 Dec",lean:"One dissent for 1.50%",src:"cbcal",nd:"2026-12-18",dir:"hold",region:"Asia-Pacific"},
- {cb:"Reserve Bank of Australia",ccy:"AUD",rate:"4.85%",mid:4.85,last:"3 Nov: +25 bp, 6–3 vote (fifth hike of 2026)",next:"8 Dec",lean:"Three members wanted to hold; CommBank expects 4.85% to stay, February still live",src:"cba",nd:"2026-12-08",dir:"hike",region:"Asia-Pacific"},
- {cb:"Norges Bank",ccy:"NOK",rate:"4.50%",mid:4.5,last:"5 Nov: hold (hiked 23 Sep)",next:"17 Dec",lean:"Prepared to raise further; new forecasts in December",src:"norges",nd:"2026-12-17",dir:"hold",region:"Europe"},
- {cb:"Reserve Bank of India",ccy:"INR",rate:"5.50% (repo)",mid:5.5,last:"7 Oct: +25 bp; stance to calibrated tightening",next:"4 Dec",lean:"Cuts off the table near term; next move a hike or a pause",src:"rbi2",nd:"2026-12-04",dir:"hike",region:"Asia-Pacific"},
- {cb:"Reserve Bank of New Zealand",ccy:"NZD",rate:"2.75%",mid:2.75,last:"28 Oct: hold, 4–3 vote",next:"9 Dec",lean:"Tighter policy 'likely to be required'; inflation seen at 4.4% in Q4",src:"rbnz",nd:"2026-12-09",dir:"hold",region:"Asia-Pacific"},
- {cb:"Bank of Canada",ccy:"CAD",rate:"2.50%",mid:2.5,last:"28 Oct: +25 bp, first hike in over three years",next:"9 Dec",lean:"May need to go further but will proceed carefully; still below 2.75% neutral",src:"boc",nd:"2026-12-09",dir:"hike",region:"Americas"},
- {cb:"Sveriges Riksbank",ccy:"SEK",rate:"2.00%",mid:2.0,last:"4 Nov: +25 bp, first hike since 2023",next:"16 Dec",lean:"Further hikes signalled; next fully priced by March 2027",src:"reuterscb",nd:"2026-12-16",dir:"hike",region:"Europe"},
- {cb:"Swiss National Bank",ccy:"CHF",rate:"0.00%",mid:0,last:"24 Sep: hold",next:"10 Dec",lean:"Expected to stay at 0%; October inflation 1.5%",src:"reuterscb",nd:"2026-12-10",dir:"hold",region:"Europe"}
+ {cb:"Federal Reserve",ccy:"USD",rate:"4.00–4.25%",mid:4.125,last:"9 Dec: +25 bp, 12–0 (second rise of 2026)",next:"27 Jan",lean:"About 83% priced for +25 bp in January; median projection 4.6% for end-2027",src:"fed9dec",nd:"2027-01-27",dir:"hike",region:"Americas"},
+ {cb:"European Central Bank",ccy:"EUR",rate:"2.75% (deposit)",mid:2.75,last:"17 Dec: +25 bp",next:"4 Feb",lean:"Meeting by meeting; sources say March is the first chance for another rise",src:"ecb17dec",nd:"2027-02-04",dir:"hike",region:"Europe"},
+ {cb:"Bank of England",ccy:"GBP",rate:"4.00%",mid:4.0,last:"17 Dec: hold, 5–4 (four voted for 4.25%)",next:"4 Feb",lean:"About 60% priced for a February rise; CPI now seen near 4% by mid-2027",src:"boe17dec",nd:"2027-02-04",dir:"hold",region:"Europe"},
+ {cb:"Bank of Japan",ccy:"JPY",rate:"1.50%",mid:1.5,last:"18 Dec: +25 bp, 7–2",next:"22 Jan",lean:"Will keep raising rates if its outlook is realised; Danske expects one more rise in the first half of 2027",src:"boj18dec",nd:"2027-01-22",dir:"hike",region:"Asia-Pacific"},
+ {cb:"Reserve Bank of Australia",ccy:"AUD",rate:"4.85%",mid:4.85,last:"8 Dec: hold, unanimous (after five rises in 2026)",next:"9 Feb",lean:"Bullock is not sure 4.85% is high enough; inflation seen above 3% for most of 2027",src:"rba8dec",nd:"2027-02-09",dir:"hold",region:"Asia-Pacific"},
+ {cb:"Norges Bank",ccy:"NOK",rate:"4.50%",mid:4.5,last:"17 Dec: hold",next:"21 Jan",lean:"'It may become necessary to raise the policy rate'; rate path slightly higher than in September",src:"norges17dec",nd:"2027-01-21",dir:"hold",region:"Europe"},
+ {cb:"Reserve Bank of India",ccy:"INR",rate:"6.00% (repo)",mid:6.0,last:"4 Dec: +50 bp, 5–1",next:"5 Feb",lean:"Stance still 'calibrated tightening'; CPI inflation 6.17% in November",src:"rbi4dec",nd:"2027-02-05",dir:"hike",region:"Asia-Pacific"},
+ {cb:"Reserve Bank of New Zealand",ccy:"NZD",rate:"3.00%",mid:3.0,last:"9 Dec: +25 bp (third rise)",next:"10 Feb",lean:"'Further increases in the OCR are likely to be required'; about 50% priced for February",src:"rbnz9dec",nd:"2027-02-10",dir:"hike",region:"Asia-Pacific"},
+ {cb:"Bank of Canada",ccy:"CAD",rate:"2.75%",mid:2.75,last:"9 Dec: +25 bp",next:"27 Jan",lean:"The rise 'removes the monetary policy stimulus'; TD expects a hold from here",src:"boc9dec",nd:"2027-01-27",dir:"hike",region:"Americas"},
+ {cb:"Sveriges Riksbank",ccy:"SEK",rate:"2.00%",mid:2.0,last:"16 Dec: hold (hiked 4 Nov)",next:"3 Feb",lean:"Next rise expected 'some time into 2027'; an early-2027 move is less likely",src:"riks16dec",nd:"2027-02-03",dir:"hold",region:"Europe"},
+ {cb:"Swiss National Bank",ccy:"CHF",rate:"0.00%",mid:0,last:"10 Dec: hold (sixth meeting at zero)",next:"18 Mar",lean:"Sees 'initial signs of broader inflation dynamics'; inflation 1.4% in November",src:"snb10dec",nd:"2027-03-18",dir:"hold",region:"Europe"}
 ];
 
 const CALENDAR = [
- {d:"Thu 3 Dec",t:"08:30 ET",what:"US initial jobless claims (week to 28 Nov)",prev:"189k",cons:"about 195k",tag:"Macro"},
- {d:"Fri 4 Dec",t:"08:30 ET",what:"US jobs report, November",prev:"+165k, 4.1%",cons:"+90k, 4.1%",tag:"Macro"},
- {d:"Fri 4 Dec",t:"10:00 IST",what:"Reserve Bank of India decision",prev:"5.50%",cons:"",tag:"Central bank"},
- {d:"Tue 8 Dec",t:"14:30 AEDT",what:"Reserve Bank of Australia decision",prev:"4.85%",cons:"",tag:"Central bank"},
- {d:"Tue 8 Dec",t:"",what:"FOMC meeting begins",prev:"",cons:"",tag:"Central bank"},
- {d:"Wed 9 Dec",t:"14:00 ET",what:"FOMC decision, projections; Chair Warsh speaks 14:30",prev:"3.75–4.00%",cons:"+25 bp to 4.00–4.25%",tag:"Central bank"},
- {d:"Wed 9 Dec",t:"14:00 NZ",what:"Reserve Bank of New Zealand decision and statement",prev:"2.75%",cons:"",tag:"Central bank"},
- {d:"Wed 9 Dec",t:"09:45 ET",what:"Bank of Canada decision",prev:"2.50%",cons:"",tag:"Central bank"},
- {d:"Thu 10 Dec",t:"09:30 CET",what:"Swiss National Bank decision",prev:"0.00%",cons:"",tag:"Central bank"},
- {d:"Wed 16 Dec",t:"",what:"Riksbank decision",prev:"2.00%",cons:"",tag:"Central bank"},
- {d:"Thu 17 Dec",t:"10:00 CET",what:"Norges Bank decision and forecasts",prev:"4.50%",cons:"",tag:"Central bank"},
- {d:"Thu 17 Dec",t:"",what:"ECB decision",prev:"2.50%",cons:"",tag:"Central bank"},
- {d:"Thu 17 Dec",t:"12:00 UK",what:"Bank of England decision",prev:"4.00%",cons:"",tag:"Central bank"},
- {d:"Fri 18 Dec",t:"",what:"Bank of Japan decision",prev:"1.25%",cons:"",tag:"Central bank"}
+ {d:"Wed 23 Dec",t:"08:30 ET",what:"US PCE inflation, personal income and spending (November)",prev:"3.8% y/y; core 3.3%",cons:"Core +0.2% m/m, 3.3% y/y",tag:"Macro"},
+ {d:"Wed 23 Dec",t:"08:30 ET",what:"US final Q3 GDP; durable goods (November)",prev:"4.3% (second estimate)",cons:"4.3%",tag:"Macro"},
+ {d:"Wed 23 Dec",t:"08:30 ET",what:"US initial jobless claims (moved from Thursday)",prev:"181k",cons:"190k",tag:"Macro"},
+ {d:"Thu 24 Dec",t:"",what:"Early closes: New York 13:00 ET, London 12:30 UK; Frankfurt closed",prev:"",cons:"",tag:"Markets"},
+ {d:"Fri 25 Dec",t:"08:30 JST",what:"Tokyo CPI (December)",prev:"Core 2.9%",cons:"Core 3.2%",tag:"Macro"},
+ {d:"Fri 25 Dec",t:"",what:"Christmas Day: US, UK and European markets closed",prev:"",cons:"",tag:"Markets"},
+ {d:"Mon 28 Dec",t:"",what:"London closed (Boxing Day holiday); US 2- and 5-year auctions",prev:"",cons:"",tag:"Markets"},
+ {d:"Wed 30 Dec",t:"14:00 ET",what:"FOMC minutes (8–9 December meeting)",prev:"",cons:"",tag:"Central bank"},
+ {d:"Thu 31 Dec",t:"09:30 CST",what:"China official PMIs (December)",prev:"Manufacturing 49.4",cons:"",tag:"Macro"},
+ {d:"Fri 1 Jan",t:"",what:"New Year's Day: US, UK, European and Japanese markets closed",prev:"",cons:"",tag:"Markets"},
+ {d:"Tue 5 Jan",t:"10:00 ET",what:"US ISM manufacturing (December)",prev:"55.4",cons:"",tag:"Macro"},
+ {d:"Wed 6 Jan",t:"11:00 CET",what:"Euro-area flash inflation (December)",prev:"3.7%",cons:"",tag:"Macro"},
+ {d:"Thu 7 Jan",t:"10:00 ET",what:"US ISM services (December)",prev:"55.8",cons:"",tag:"Macro"},
+ {d:"Fri 8 Jan",t:"08:30 ET",what:"US jobs report (December)",prev:"−6k, 4.0%",cons:"CIBC forecast +80k, 4.0%",tag:"Macro"},
+ {d:"Wed 13 Jan",t:"08:30 ET",what:"US CPI (December)",prev:"3.7%; core 2.9%",cons:"",tag:"Macro"},
+ {d:"Thu 14 Jan",t:"",what:"JPMorgan, Wells Fargo and Citigroup Q4 results",prev:"",cons:"",tag:"Earnings"},
+ {d:"Fri 15 Jan",t:"",what:"Bank of America Q4 results",prev:"",cons:"",tag:"Earnings"},
+ {d:"Mon 18 Jan",t:"10:00 CST",what:"China Q4 GDP and December activity; US markets closed (Martin Luther King Day)",prev:"4.5% y/y (Q3)",cons:"",tag:"Macro"},
+ {d:"Wed 20 Jan",t:"07:00 UK",what:"UK CPI (December)",prev:"3.6%",cons:"",tag:"Macro"},
+ {d:"Thu 21 Jan",t:"",what:"Norges Bank decision",prev:"4.50%",cons:"",tag:"Central bank"},
+ {d:"Fri 22 Jan",t:"",what:"Bank of Japan decision and Outlook Report",prev:"1.50%",cons:"",tag:"Central bank"},
+ {d:"Wed 27 Jan",t:"09:45 ET",what:"Bank of Canada decision and Monetary Policy Report",prev:"2.75%",cons:"",tag:"Central bank"},
+ {d:"Wed 27 Jan",t:"14:00 ET",what:"FOMC decision",prev:"4.00–4.25%",cons:"+25 bp about 83% priced",tag:"Central bank"},
+ {d:"Thu 28 Jan",t:"08:30 ET",what:"US Q4 GDP (advance) and December PCE",prev:"",cons:"",tag:"Macro"}
 ];
 
 const MACRO = [
- ["US unemployment rate, Oct","4.1%","down from 4.2% in September","bls"],
- ["US payrolls, Oct","+165,000","beat expectations","bls"],
- ["Initial jobless claims, wk to 21 Nov","189,000","lowest since mid-October; expected 200k","claims"],
- ["Continuing claims, wk to 14 Nov","1.697m","down 95,000","claims"],
- ["US core PCE inflation, Oct","3.3%","released 25 Nov","mitrade"],
- ["UK CPI inflation, Oct","3.6%","BoE expects about 5% by mid-2027","boe"],
- ["Euro-area inflation, Sep","3.8%","driven mainly by energy","kpmg"]
+ ["US payrolls, Nov", "−6,000", "consensus about +82–90k; September and October revised down 78k", "nfp4dec"],
+ ["US unemployment rate, Nov", "4.0%", "down from 4.1% in October", "nfp4dec"],
+ ["US CPI inflation, Nov", "3.7%", "core 2.9%; headline −0.1% m/m", "cpi10dec"],
+ ["US core PCE inflation, Oct", "3.3%", "November due 23 Dec, 13:30 UK", "pce22dec"],
+ ["Initial jobless claims, wk to 12 Dec", "181,000", "four-week average 187,000", "claims17dec"],
+ ["Conference Board confidence, Dec", "92.2", "down from 102.4 in November", "cb22dec"],
+ ["UK CPI inflation, Nov", "3.6%", "core 2.8%, services 3.7%", "ukcpi16dec"],
+ ["Euro-area inflation, Nov", "3.7%", "core 2.4%; down from 4.0% in October", "ezhicp17dec"]
 ];
 
 /* World exchanges: local session times (regular hours) */
@@ -358,10 +423,18 @@ const LIBRARY = [
 
 /* ===== Site settings ===== */
 const SITE = {name:"Sharp Markets", email:(typeof CONTACT_EMAIL!=="undefined"?CONTACT_EMAIL:""), tagline:"Every market, explained as it moves."};
-const MONTH_LABEL = "Nov";   /* the month the 'mon' changes cover */
+const MONTH_LABEL = "Dec";   /* the month the 'mon' changes cover */
+const SECTOR_LABEL = "November";   /* the period of SECTORS[1] */
+
+/* ===== Page copy: dated sentences the site's pages show; rewritten with the data each weekday morning. ===== */
+const COPY = {"cbHead": "Central banks: who decides next", "cbDek": "After December's round of six rises and five holds, Norges Bank (21 January) and the Bank of Japan (22 January) decide first, then the Bank of Canada and the Fed (both 27 January); the ECB and Bank of England follow on 4 February.", "cbSummary": "Six of the 11 banks raised rates at their latest meeting, all in December: the Fed, ECB, Bank of Japan, Reserve Bank of India, Reserve Bank of New Zealand and Bank of Canada. The Bank of England (by 5–4), RBA, Riksbank and Norges Bank held after rising earlier in the year, and the Swiss National Bank is still at zero. None cut.", "cbSummarySrc": ["fed9dec", "ecb17dec", "boe17dec", "boj18dec"], "calHead": "The next five weeks", "calSrc": ["blscal", "beacal", "fomccal", "mkthrs", "cibcwk"], "mhDek": "Every US bear market since 1929, and how 2026's pullbacks compare.", "mhNote": "November 2026's correction, at a little over 10%, would be a short bar on this scale; the S&P 500 was up about 6.9% for 2026 at the 22 December close.", "globalNote": "On 22 December European shares rose for a fourth day while India slipped and Japan was split by the US chip-export bill; the Nikkei is on course for a gain of about 20% in 2026.", "hyNote": "377 bp on 26 Nov was the widest since May 2025"};
 
 /* ===== Daily notes, newest first. A scheduled task adds one after each New York close. ===== */
 const NOTES = [
+ {date:"22 Dec 2026", asof:"Tuesday 22 December 2026", title:"Chip curbs end a four-day rally as confidence slumps",
+  points:[["Chips sank, most stocks rose", "The S&P 500 fell 0.42% and the Nasdaq 1.08% after Congress sent a China chip-export bill to the White House, yet nine of the 11 S&P 500 sectors rose."], ["Confidence slumped", "The Conference Board index fell 10.2 points to 92.2 in December, well below expectations, with its expectations gauge down to 73.8."], ["Oil jumped, yields held", "Brent settled 3.6% higher at $93.90 after more attacks on Gulf shipping; the 10-year Treasury yield held near 5.02%."]],
+  body:[["The close", "The S&P 500 fell 0.42% to 7,318.07, ending a four-day winning run, the Nasdaq Composite 1.08% to 24,745.98 and the Dow 0.04% to 49,781.23. The damage was narrow: technology fell 2.06% and the Philadelphia semiconductor index 4.57% to 9,662.63, while energy rose 1.51% and nine of the 11 sectors gained. The Russell 2000 fell 0.70% to 2,676.87."], ["Why it moved", "The House passed legislation by 331 votes to 0 to tighten controls on exports of advanced AI chips and chipmaking equipment to China and sent it to President Trump, who said of signing it: \"We'll see.\" S&P Global cut Nvidia's credit rating to AA− from AA, and the stock fell 4.6%; AMD lost 5.8%. China's Commerce Ministry warned of countermeasures."], ["The consumer", "The Conference Board's confidence index fell to 92.2 in December from 102.4, with expectations at 73.8 and the present situation at 119.9. Its economist pointed to equity losses, higher interest rates, persistent inflation and weaker views of the job market."], ["Rates, oil, gold", "The 10-year Treasury yield held about 5.02% and the 2-year 4.85%; futures price about an 83% chance of another Fed rise on 27 January. Brent settled at $93.90 (+3.6%) and WTI at $84.34 (+3.3%) after attacks on shipping in the Gulf. Spot gold slipped 0.5% to about $3,606, near a three-week low."], ["Europe", "European shares rose for a fourth day: the STOXX 600 gained 0.53% to 650.54, the DAX 0.64% to 25,951.22, the CAC 40 0.54% to 8,266.13 and the FTSE 100 0.45% to 10,802.32."], ["What to watch", "November PCE inflation, personal spending, final Q3 GDP, durable goods and weekly jobless claims all land at 08:30 ET (13:30 UK) on Wednesday. Thursday has early closes in New York and London; Tokyo's December inflation follows on Friday."]],
+  sources:["xin23dec", "ceo22dec", "piq23dec", "cb22dec", "fxs23dec", "nation23dec", "rio22dec", "mlq22dec", "adhoc22dec", "adhocftse"]},
  {date:"30 Nov 2026", asof:"Monday 30 November 2026", title:"Stocks end a bruising November higher",
   points:[["Stocks snapped back, the month did not","The Nasdaq rose 1.45% on Monday but lost 3.8% in November, its second monthly fall in a row. All three benchmarks were in a correction at one point."],
           ["A hike is priced for 9 December","Futures give a quarter-point Fed increase roughly 85–89% odds. The 10-year sits near 4.94%, back where it started the month."],
@@ -375,27 +448,27 @@ const NOTES = [
 ];
 
 /* ===== Chart of the day ===== */
-const COTD = {date:"30 Nov 2026",title:"The front end priced the hike; the long end shrugged",kind:"bar",unit:" bp",
- x:["3M","6M","1Y","2Y","5Y","7Y","10Y"],data:[16.4,16.7,14.5,1.2,null,null,0.5],legend:"Change over November (bp)",
- text:"Bills out to one year rose about 15 bp as markets priced a December hike. The 2-year barely moved and the 10-year finished up half a basis point. A Fed that is tightening into sticky inflation is flattening the curve from the front, while long bonds are bought as insurance.",
- note:"Changes 30 Oct to 27 Nov.",src:"miyano"};
+const COTD = {date:"23 Dec 2026",title:"December's round: six central banks hiked, none cut",kind:"bar",unit:" bp",
+ x:["Fed","ECB","BoE","BoJ","RBA","RBI","RBNZ","BoC","SNB","Riksbank","Norges"],data:[25,25,0,25,0,50,25,25,0,0,0],legend:"Change at the December 2026 meeting (bp)",
+ text:"Six of the 11 central banks tracked here raised rates in December and none cut. The Reserve Bank of India moved most, by 50 bp to 6.00%. The Bank of England held at 4.00% by five votes to four, and the RBA, Swiss National Bank, Riksbank and Norges Bank also held, most of them saying further rises are possible.",
+ note:"Decisions 4–18 December 2026, from each bank's announcement; see the central banks page for every source.",src:"fed9dec"};
 
 /* ===== Fed & rates ===== */
-const FED = {range:"3.75–4.00%",text:"Federal funds target range. The Fed hiked in September and held on 28 October with two dissents in favour of another increase. Effective rate about 3.88%.",
- next:"Wednesday 9 December, 14:00 ET",nextISO:"2026-12-09T19:00:00Z",nextNote:"Meeting 8–9 December. New projections with the statement; Chair Kevin Warsh speaks at 14:30.",
- odds:[["Hold at 3.75–4.00%",0],["+25 bp to 4.00–4.25%",87],["+50 bp to 4.25–4.50%",13]],
- oddsNote:"Midpoint of reported ranges (25 bp: 85–89%; 50 bp: 11–15%).",src:"fed"};
-const SPREADS = [["10Y − 2Y","+22 bp"],["10Y − 3M","+67 bp"],["10Y real","2.78%"],["Breakeven (10Y)","2.16%"]];
+const FED = {range:"4.00–4.25%",text:"Federal funds target range. The Fed raised rates by 25 bp on 9 December, its second rise of 2026, by 12 votes to 0; the median projection sees 4.6% at the end of 2027. The effective rate is 4.14%.",
+ next:"Wednesday 27 January 2027, 14:00 ET",nextISO:"2027-01-27T19:00:00Z",nextNote:"Meeting 26–27 January. Minutes of the December meeting are due on 30 December; new projections come in March.",
+ odds:[["Hold at 4.00–4.25%",17],["+25 bp to 4.25–4.50%",83],["+50 bp to 4.50–4.75%",0]],
+ oddsNote:"CME FedWatch on 22 December: 82.7% for a 25 bp rise in January, and about 59% for a rise by March.",src:"fxs23dec"};
+const SPREADS = [["10Y − 2Y","+16 bp"],["10Y − 3M","+57 bp"],["10Y real","2.87%"],["Breakeven (10Y)","2.15%"]];
 
 /* ===== Recession watch ===== */
-const RW = [["Curve 10Y−3M","+67 bp","Positive: no inversion","up"],["Sahm rule","~0.0–0.1 pp","Trigger is 0.5 pp","up"],["Initial claims","189k","Lowest since mid-Oct","up"],["High-yield spread","377 bp","Widest since May 2025","dn"]];
+const RW = [["Curve 10Y−3M","+57 bp","Positive: no inversion (21 Dec)","up"],["Sahm rule","~0.0 pp","Unemployment fell to 4.0% in November","up"],["Initial claims","181k","Week to 12 Dec; four-week average 187k","up"],["High-yield spread","357 bp","21 Dec","dn"]];
 
 /* ===== Recession watch text (each section's paragraph; plain text) ===== */
 const RW_TEXT = {
- curve:"An inverted curve (3-month above 10-year) has come before most US recessions, typically by 6 to 18 months. On 27 November the 10Y−3M spread was +67 bp and 10Y−2Y +22 bp: upward sloping.", curveSrc:"street",
- sahm:"The rule triggers when the three-month average unemployment rate rises 0.5 points above its low of the previous year. Unemployment has stayed in a narrow 4.1–4.2% band (4.1% in October), so the indicator sits near zero.", sahmVal:0.07, sahmSrc:"bls",
- claims:"Initial claims fell to 189,000 in the week to 21 November, below the 200,000 expected and the lowest since mid-October; continuing claims fell to 1.697 million. Sustained readings above about 300,000 have accompanied past recessions.", claimsSrc:"claims",
- credit:"US high-yield spreads were 3.77 points over Treasuries on 26 November, the widest since May 2025, with CCC-rated spreads at 14.17%; investment-grade spreads were 0.99 points, still tight. Stress is building at the bottom of the credit ladder first, which is where it showed up before past downturns. With real yields near 2.8% and the dollar at a 22-month high, conditions have also tightened through rates and currency.", creditSrc:"hy2"};
+ curve:"An inverted curve (3-month above 10-year) has come before most US recessions, typically by 6 to 18 months. On 21 December the 10Y−3M spread was +57 bp and 10Y−2Y +16 bp: still upward sloping, though flatter than in November as the Fed keeps raising short rates.", curveSrc:"fredpipe",
+ sahm:"The rule triggers when the three-month average unemployment rate rises 0.5 points above its low of the previous year. Unemployment fell to 4.0% in November from 4.1% in October and has stayed in a narrow band all year, so the indicator sits near zero, even though payrolls fell by 6,000 in November.", sahmVal:0.03, sahmSrc:"nfp4dec",
+ claims:"Initial claims fell to 181,000 in the week to 12 December from 195,000, with the four-week average at 187,000; continuing claims rose to 1.683 million. Sustained readings above about 300,000 have accompanied past recessions.", claimsSrc:"claims17dec",
+ credit:"US high-yield spreads were 3.57 points over Treasuries on 21 December, narrower than the 3.77 points of late November, the widest since May 2025; investment-grade spreads were 0.96 points. Credit has eased with the equity recovery, but conditions are still tightening through rates: the Fed raised again on 9 December and the 10-year real yield is near 2.9%.", creditSrc:"fredpipe"};
 
 /* CENTRAL_BANKS fields: nd = next decision (ISO date), dir = what the latest meeting did (hike / hold / cut), region. */
 
@@ -411,7 +484,7 @@ const MORNING = {
   "The 10-year Treasury yield held about 5.02%, and futures priced roughly an 83% chance of a Fed rise in January and 59% in March (Tuesday into Wednesday).",
   "Gold fell to about $3,589 in Asian trade, its lowest in three weeks; WTI settled 3.3% higher at $84.34 and Brent 3.6% higher at $93.90 on Tuesday after attacks on shipping in the Gulf, and WTI eased to $84.15 early Wednesday after Trump said there were no plans to attack Iran.",
   "The dollar index was 106.16, the euro $1.0684, the yen 161.64 per dollar and bitcoin about $48,300 after a rebound of more than 7% (early Wednesday, Asian time)."],
- today:[["Wed 23 Dec, 13:30 UK","US PCE inflation, personal income and spending (November); final Q3 GDP; durable goods","Headline PCE expected at 3.7% y/y after 3.8%; bank forecasts for core +0.2–0.26% m/m (about 3.3% y/y); Q3 GDP second estimate was 4.3%"],["Thu 24 Dec","Tokyo CPI (December); early closes","London closes from 12:30 UK; New York at 13:00 ET (18:00 UK)"],["Fri 25 Dec","Christmas Day","UK, US and European markets closed"],["Mon 28 Dec","Boxing Day holiday (UK)","London closed"]],
+ today:[["Wed 23 Dec, 13:30 UK","US PCE inflation, personal income and spending (November); final Q3 GDP; durable goods; weekly jobless claims (moved from Thursday)","Headline PCE expected at 3.7% y/y after 3.8%; bank forecasts for core +0.2–0.26% m/m (about 3.3% y/y); Q3 GDP second estimate was 4.3%; claims seen at 190k after 181k"],["Thu 24 Dec","Tokyo CPI (December); early closes","London closes from 12:30 UK; New York at 13:00 ET (18:00 UK)"],["Fri 25 Dec","Christmas Day","UK, US and European markets closed"],["Mon 28 Dec","Boxing Day holiday (UK)","London closed"]],
  levels:[["Gold","About $3,589 (Wednesday, Asian trade)","About 0.2R below the $3,635.40 long entry; the stop is $3,420, target $3,950"],["US 10-year","About 5.02% (Tuesday)","Breakeven pitch entry 2.16%, stop 1.95%, last marked 2.15% on 21 Dec; PCE at 13:30 is the next test"],["HY over IG","261 bp (21 Dec mark)","Decompression pitch entry 278 bp, stop 250 bp: about −0.6R and 11 bp from the stop"],["5s30s curve","55 bp (21 Dec mark)","Steepener entry 58 bp, stop 45 bp, target 85 bp"],["USD/JPY","161.64 (Wednesday, Asian trade)","Inside the 160/163 call spread, last marked +0.64R on 18 Dec"],["EUR/GBP","0.8362 (18 Dec mark)","Below the 0.8385 short entry (+0.30R); stop 0.8460, target 0.8250"]],
  focus:{id:"gold",text:"Sachin's long gold carries the largest share of risk among the live pitches (about 16% of the book's VaR) and at about $3,589 sits roughly 0.2R below the $3,635.40 entry, with the stop at $3,420. His case is that gold turns once real-yield pressure peaks; with the 10-year near 5% and a January rise about 83% priced, today's 13:30 PCE is the next read on whether that peak is close."},
  method:"Compiled from overnight news and the site's data for a 60-second read; rewritten automatically each weekday morning.",
@@ -419,14 +492,15 @@ const MORNING = {
 };
 
 /* ===== World economy table: [economy, policy rate, inflation, unemployment] ===== */
-const WORLD_ECON = [["United States","3.75–4.00%","Core PCE 3.3% (Oct)","4.1% (Oct)"],["United Kingdom","4.00%","CPI 3.6% (Oct)","—"],["Euro area","2.50%","HICP 3.8% (Sep)","—"],["Japan","1.25%","Underlying at 2% target","—"],["India","5.50% (repo)","RBI sees FY27 CPI at 5.2%","—"],["Australia","4.85%","—","—"],["Canada","2.50%","—","About 6.5%"],["New Zealand","2.75%","Seen at 4.4% in Q4","—"],["Norway","4.50%","Above target","—"],["Sweden","2.00%","—","—"],["Switzerland","0.00%","1.5% (Oct)","—"]];
-const WORLD_ECON_SRC = ["bls","boe","kpmg","mitrade","reuterscb","boc","rbnz","paisa"];
+const WORLD_ECON = [["United States", "4.00–4.25%", "CPI 3.7% (Nov); core PCE 3.3% (Oct)", "4.0% (Nov)"], ["United Kingdom", "4.00%", "CPI 3.6% (Nov)", "4.7% (Aug–Oct)"], ["Euro area", "2.75% (deposit)", "HICP 3.7% (Nov)", "6.6% (Oct)"], ["Japan", "1.50%", "CPI 2.5%, core 2.6% (Nov)", "—"], ["India", "6.00% (repo)", "CPI 6.17% (Nov)", "—"], ["Australia", "4.85%", "CPI 4.9% (Oct)", "4.8% (Nov)"], ["Canada", "2.75%", "—", "6.4% (Nov)"], ["New Zealand", "3.00%", "CPI 3.7% (Q3)", "—"], ["Norway", "4.50%", "Above target", "—"], ["Sweden", "2.00%", "—", "—"], ["Switzerland", "0.00%", "1.4% (Nov)", "—"]];
+const WORLD_ECON_SRC = ["cpi10dec","nfp4dec","ukcpi16dec","uklm15dec","ezhicp17dec","ezu3dec","jpcpi18dec","incpi14dec","aucpi","aulf17dec","cajobs4dec","nzcpi","chcpi2dec"];
 
 /* ===== Bitcoin log: notable recorded prices [date, price, what happened], oldest first ===== */
-const BTC_LOG = [["10 Nov","$74,600","Ahead of US consumer prices"],["14 Nov","$63,500","Breaks lower"],["20 Nov","$61,400","Lowest since July"],["21 Nov","$55,100","The trough"],["26 Nov","$60,510","Holds above $60,000 over Thanksgiving"],["30 Nov","$59,404","November ends about 23.5% lower"]];
+const BTC_LOG = [["10 Nov","$74,600","Ahead of US consumer prices"],["14 Nov","$63,500","Breaks lower"],["20 Nov","$61,400","Lowest since July"],["21 Nov","$55,100","The trough"],["26 Nov","$60,510","Holds above $60,000 over Thanksgiving"],["30 Nov","$59,404","November ends about 23.5% lower"],["3 Dec","$50,800","Breaks the $58,000 floor"],["5 Dec","$40,800","December low after about $3.67bn of liquidations"],["9 Dec","$51,000","High on the day of the Fed hike"],["16 Dec","$42,500","Low as US spot ETFs see outflows"],["19 Dec","$47,000","Short squeeze"],["23 Dec","$47,100","Coinbase, early morning"]];
+const BTC_LOG_SRC = ["btcdec","bitget21dec","fredpipe"];
 
-const EARNINGS_TEXT = "The third-quarter season has finished. The fourth-quarter season opens with the big US banks in mid-January. Dates are confirmed by companies about a month ahead; check each investor-relations page.";
-const FX_DEK = "The dollar index rose 2.1% in November to a 22-month high.";
+const EARNINGS_TEXT = "The fourth-quarter season opens on Thursday 14 January with JPMorgan, Wells Fargo and Citigroup, followed by Bank of America on Friday 15 January. Dates are confirmed by companies about a month ahead; check each investor-relations page.";
+const FX_DEK = "The dollar index is about 106, just below a 21-month high, with the Fed still raising rates.";
 
 /* ===== Trade ideas: what I think is mispriced, and why. Each idea is dated at its entry level and tracked against the latest recorded level.
    level(): how to read the current level from the recorded data, in the idea's units. ===== */
@@ -434,51 +508,43 @@ const IDEAS = [
  {id:"breakevens",title:"Inflation is underpriced: long US 10-year breakevens",short:"Long 10Y breakeven",dir:"Long",asset:"Rates / inflation",conv:"High",horizon:"3–6 months",date:"30 Nov 2026",
   entry:2.16,target:2.50,stop:1.95,unit:"%",dp:2,pnlUnit:"bp",pnlMult:100,levelKey:"breakeven",
   instrument:"Long 10-year TIPS against short 10-year nominal Treasuries, duration-matched (or long a breakeven ETF pair). Profit if the gap between nominal and real yields widens.",
-  oneLine:"The bond market prices 2.16% average inflation for ten years while every recent print runs at 3.3–3.8%.",
-  mispriced:"Ten-year breakeven inflation (nominal 4.94% minus real 2.78%) is 2.16%. Headline PCE inflation is 3.8% and core 3.3%, the highest in almost three years, and core has been at or above 3% since March. The market is pricing a fast, clean return to target that the data are not showing.",
-  why:["The Fed is hiking because inflation is re-accelerating, not because the economy is overheating. That keeps realised inflation above the breakeven for the next several prints, and TIPS accrue that inflation in their principal.",
-       "Energy is pushing headline inflation up across the G10: euro-area inflation is 3.8% and the Bank of England expects UK inflation near 5% by mid-2027. Inflation abroad is not falling either.",
-       "Breakevens are cheap insurance: if inflation surprises up, they reprice fast. If it falls, the move is slow because the Fed is already restrictive."],
-  catalysts:["November jobs report, 4 December","Fed decision and projections, 9 December","November CPI and PCE prints"],
-  risks:["A recession or oil collapse pulls inflation expectations down quickly.","A very hawkish Fed boosts credibility and compresses breakevens even as inflation stays high.","TIPS are less liquid than nominal Treasuries; spreads widen in a sell-off."],
+  oneLine:"Ten-year breakevens are still about 2.16% while US headline inflation runs at 3.7–3.8% and the Fed is still raising rates.",
+  mispriced:"Ten-year breakeven inflation was 2.16% on 22 December, where it was at entry, while US headline CPI is 3.7% and core PCE 3.3%. The Fed raised rates again on 9 December and its median projection sees 4.6% at the end of 2027: the market reads that as a credible path back to 2%, but the inflation data are not yet showing one. November's core CPI was softer, at 2.9%, so today's PCE release matters for the case.",
+  why:["Realised inflation is still well above the breakeven, and TIPS accrue that inflation in their principal for as long as it lasts.", "Inflation abroad is easing only slowly: euro-area HICP was 3.7% and UK CPI 3.6% in November, and the ECB and Bank of Japan both raised rates in December.", "Breakevens are cheap insurance: if inflation surprises up they reprice fast; if it falls, the move is slow because the Fed is already restrictive."],
+  catalysts:["November PCE, 23 December", "December CPI, 13 January", "FOMC decision, 27 January", "December PCE, 28 January"],
+  risks:["The Fed's higher path keeps buying credibility and compresses breakevens even while inflation stays high.", "A recession or an oil collapse pulls inflation expectations down quickly.", "Softer core prints: November core CPI was 2.9%."],
   wrong:"Two consecutive core PCE prints below 0.2% month on month, or the 10-year breakeven closing below 1.95%.",
   sizing:"Size to 1% of capital at risk to the stop: about 21 bp of breakeven move.",
   live:"DGS10",src:["street","miyano","mitrade"]},
  {id:"steepener",title:"Supply isn't priced: 5s30s Treasury curve steepener",short:"5s30s steepener",dir:"Steepener",asset:"Rates / curve",conv:"Medium",horizon:"3–9 months",date:"30 Nov 2026",
   entry:58,target:85,stop:45,unit:" bp",dp:0,pnlUnit:"bp",pnlMult:1,levelKey:"s5s30",
   instrument:"Receive 5-year, pay 30-year in DV01-neutral size (long 5-year notes, short 30-year bonds). Profit if 30-year yields rise relative to 5-year.",
-  oneLine:"US debt grew about $2.4tn in a year to $40.8tn, yet the 30-year pays only 58 bp more than the 5-year.",
-  mispriced:"The extra yield for lending for 30 years instead of 5 (the 5s30s spread) is 58 bp. With public debt at $40.82tn and rising roughly $2.4tn a year, and the average interest bill climbing, investors are being paid little for absorbing ever more long-dated supply.",
-  why:["Hiking cycles flatten the front of the curve (2s10s is only +22 bp), but the 5s30s segment is driven more by term premium, which rises with deficits and inflation uncertainty.",
-       "The Treasury's growing interest bill and cash needs mean more coupon issuance; the long end has to clear that supply.",
-       "Real yields rose 12 bp in November while nominal 10-year yields round-tripped: investors are already demanding more compensation for duration risk."],
-  catalysts:["Quarterly refunding announcement (early February)","Fed projections on 9 December: a higher long-run rate dot","Any fiscal package or debt-ceiling news"],
-  risks:["Recession fears: a growth scare rallies the long end and flattens the curve.","A dovish Fed pivot steepens via the 5-year instead, which still helps but changes the risk profile.","Pension and insurer demand for long bonds at year-end."],
+  oneLine:"The 30-year pays only about 55 bp more than the 5-year, even after another Fed hike and with heavy long-end supply still to come.",
+  mispriced:"The 5s30s spread was 55 bp on 21 December (5-year 4.86%, 30-year 5.41%), a little flatter than the 58 bp at entry: 5- and 30-year yields have both risen about 10 bp in December. Federal debt was above $40.8tn at the end of November and is still growing by about $2.4tn a year, so the long end keeps absorbing more supply for little extra yield.",
+  why:["Hiking cycles flatten the front of the curve (10Y−2Y is about +16 bp), but 5s30s is driven more by term premium, which rises with deficits and inflation uncertainty.", "The Treasury's growing interest bill means more coupon issuance; the long end has to clear that supply, with 2-, 5- and 7-year auctions on 28–29 December and 10- and 30-year reopenings in mid-January.", "Real yields have kept rising, to 2.87% on 21 December: investors are asking for more compensation for duration."],
+  catalysts:["FOMC minutes, 30 December", "Treasury auctions, 28–29 December and 11–13 January", "Quarterly refunding announcement, 3 February"],
+  risks:["Recession fears: a growth scare rallies the long end and flattens the curve.", "A dovish Fed pivot steepens via the 5-year instead, which still helps but changes the risk profile.", "Pension and insurer demand for long bonds at year-end."],
   wrong:"5s30s closes below 45 bp, or the Fed signals rate cuts within six months.",
   sizing:"DV01-neutral; risk 13 bp of spread to the stop. Target is 2:1 reward to risk.",
   live:"DGS30",src:["street","treasury"]},
  {id:"gold",title:"Positioning is washed out: long gold",short:"Long gold",dir:"Long",asset:"Commodities",conv:"Medium",horizon:"1–3 months",date:"30 Nov 2026",
   entry:3635.40,target:3950,stop:3420,unit:"",dp:0,pnlUnit:"%",levelKey:"gold",
   instrument:"Long spot gold (or a gold ETF / micro futures). Stop below the 15-month low.",
-  oneLine:"Gold fell about 6% in November and speculators' futures positioning is near the bottom of its one-year range.",
-  mispriced:"The move down was driven by higher real yields and a stronger dollar, both of which are now well known and largely priced: the December hike is 85–95% priced. Meanwhile speculative futures positioning in gold sits near the 6th percentile of the past year, so the selling has largely happened.",
-  why:["When the most-anticipated hike of the year is delivered, the 'sell the rumour, buy the fact' pattern often favours gold, especially if the Fed signals the end of the cycle.",
-       "Washed-out positioning means fewer forced sellers and more potential buyers if the trend turns.",
-       "Inflation re-accelerating (headline PCE 3.8%) is the classic environment for gold once real-yield pressure peaks."],
-  catalysts:["Fed decision, 9 December","Weekly CFTC positioning (every Friday)","A turn lower in the dollar index from its 22-month high"],
-  risks:["The Fed signals more hikes into 2027 and real yields push higher.","The dollar keeps rising.","Central-bank buying slows."],
+  oneLine:"Gold is near a three-week low just under $3,600 as the Fed keeps raising rates; positioning was washed out at entry.",
+  mispriced:"Gold was about $3,589 in Asian trade on 23 December, about 1.3% below the $3,635.40 entry and $169 above the stop. The Fed delivered its hike on 9 December but signalled more (a 4.6% median for end-2027), futures price about an 83% chance of another rise in January, and the 10-year real yield has risen to 2.87%. The case is unchanged: the selling came from real yields and the dollar, and gold turns once that pressure peaks. That peak has not yet come.",
+  why:["Speculative positioning was near the bottom of its one-year range at entry, so there are fewer forced sellers left.", "Inflation is still high (US CPI 3.7%), the classic support for gold once real-yield pressure eases.", "The dollar index is about 106, just below a 21-month high: a turn lower would help gold directly."],
+  catalysts:["November PCE, 23 December", "December jobs report, 8 January", "December CPI, 13 January", "FOMC decision, 27 January"],
+  risks:["The Fed signals more hikes into 2027 and real yields keep rising.", "The dollar breaks to new highs.", "Central-bank buying slows."],
   wrong:"A close below $3,420 (below the 15-month low near $3,426).",
   sizing:"Risk is about 5.9% to the stop, so position at roughly one sixth of normal notional for a 1% capital risk.",
   live:"OANDA:XAUUSD",src:["kitco","miyano","mitrade"]},
  {id:"usdjpy",title:"Two hikes, same gap: USD/JPY call spread",short:"USD/JPY 160/163 call spread",dir:"Long (capped)",asset:"FX",conv:"Medium",horizon:"1 month",date:"30 Nov 2026",
   entry:159.51,target:163,stop:null,unit:"",dp:2,pnlUnit:"%",levelKey:"usdjpy",option:{K1:160,K2:163,T:1/12,vol:10,rd:1.25,rf:3.9},
   instrument:"Buy a one-month USD/JPY 160 call and sell a 163 call. Maximum loss is the premium; maximum gain is the 3-yen width less the premium.",
-  oneLine:"Markets expect the BoJ hike on 18 December to rescue the yen, but the Fed hikes nine days earlier and the rate gap stays the same.",
-  mispriced:"Overnight swaps price about an 86% chance the Bank of Japan hikes to 1.50% on 18 December, and many expect that to support the yen. But the Fed is about 95% priced to hike on 9 December: if both move 25 bp, the interest-rate gap that drives the carry trade is unchanged. Speculators are already heavily long the yen in futures, so the crowded side is the yen.",
-  why:["Carry still pays: holding dollars against yen earns roughly 2.5 percentage points a year in rate difference.",
-       "A 'dovish hike' from the BoJ (hike, but signal a long pause) is the more likely shape given Japan's Q3 GDP contraction, and that would weaken the yen.",
-       "Japan's intervention line near 160 caps the upside, which is exactly why a call spread, not an outright long, is the right structure: it sells the part of the move intervention would take away."],
-  catalysts:["Fed decision, 9 December","BoJ decision and guidance, 18 December","Japan Ministry of Finance comments on intervention"],
+  oneLine:"Both central banks hiked as expected and the rate gap did not narrow; USD/JPY sits inside the 160/163 spread near expiry.",
+  mispriced:"This has played out as pitched so far. The Fed raised rates by 25 bp on 9 December and the Bank of Japan by 25 bp to 1.50% on 18 December, so the interest-rate gap that drives the carry trade is unchanged. USD/JPY was 161.67 on 18 December and 161.64 in Asian trade on 23 December, inside the 160/163 call spread. With the one-month spread close to expiry, the main question is whether Tokyo intervenes first.",
+  why:["Carry still pays: US policy rates are about 2.6 points above Japan's.", "The BoJ hiked with guidance that it will keep raising only as its outlook is realised, and two members voted to hold: not the hawkish signal that would rescue the yen.", "Intervention risk near 162–163 is why the structure is capped: the spread does not pay for the part of the move intervention would take back."],
+  catalysts:["Governor Ueda at Keidanren, 24 December", "Tokyo CPI, 25 December", "Ministry of Finance comments on intervention", "Option expiry around the end of December"],
   risks:["Actual intervention: Tokyo sells dollars and USD/JPY drops several yen in minutes.","A hawkish BoJ that signals more hikes.","A US growth scare that pulls US yields down sharply."],
   wrong:"The BoJ signals consecutive hikes into early 2027, or Japan intervenes and USD/JPY closes below 155.",
   sizing:"Premium at risk only; size so the full premium is about 0.5% of capital.",
@@ -486,12 +552,10 @@ const IDEAS = [
  {id:"basis",title:"Fear without capitulation: bitcoin cash-and-carry",short:"BTC basis carry",dir:"Market-neutral",asset:"Crypto",conv:"Medium",horizon:"Ongoing, reviewed weekly",date:"30 Nov 2026",
   entry:11.0,target:null,stop:4,unit:"% a year",dp:1,pnlUnit:"",levelKey:"funding",
   instrument:"Buy spot bitcoin and short the same amount of the bitcoin perpetual future. Collect the funding that leveraged longs pay, with no net exposure to the price.",
-  oneLine:"Sentiment is at 'Extreme Fear' (19/100) after a 23% fall, yet leveraged longs still pay about 11% a year to stay in.",
-  mispriced:"Funding on bitcoin perpetuals is about +11% annualised while one-month Treasury bills yield around 4%. In a market at 'Extreme Fear' after its worst month of the year, leveraged traders are still paying a large premium to be long. That premium is the mispricing: a hedged position earns it without taking a view on price.",
-  why:["The trade is delta-neutral: if bitcoin falls, the short perpetual gains what the spot loses.",
-       "Persistent positive funding in a falling market means leverage has not been flushed out, a sign the premium may last until there is a proper capitulation.",
-       "At 11% against about 4% for cash, the excess return is around 7 percentage points a year before costs."],
-  catalysts:["Funding rate (live on this page)","Open interest falling sharply (a leverage flush)","ETF flows"],
+  oneLine:"The leverage flush came on 4–5 December; the trade now depends on funding staying above cash.",
+  mispriced:"At entry, funding on bitcoin perpetuals was about +11% a year while one-month bills yielded around 4%: leveraged longs were paying a large premium to stay long in 'Extreme Fear'. The washout the pitch said had not yet happened came in early December, when bitcoin broke $50,000 with about $3.67bn of liquidations and bottomed near $40,800 on 5 December. The premium that remains is shown live on this page; the trade earns it only while funding stays above the 4% stop.",
+  why:["The trade is delta-neutral: if bitcoin falls, the short perpetual gains what the spot loses.", "A leverage flush usually resets funding lower; if funding stays above cash after one, the premium is persistent.", "One-month Treasury bills yield about 4.3%: that is the hurdle the funding rate has to clear."],
+  catalysts:["Funding rate (live on this page)", "Open interest after the December flush", "US spot-ETF flows: about $902m out over 14–18 December"],
   risks:["Funding turns negative and the trade starts to cost money.","Exchange or counterparty failure on the derivatives leg.","A sharp rally forces margin calls on the short leg; keep it well collateralised."],
   wrong:"Seven-day average funding below 4% a year, at which point cash pays the same with less risk.",
   sizing:"Capital-intensive but low-volatility; keep the short leg at no more than 2x leverage.",
@@ -500,37 +564,42 @@ const IDEAS = [
 
 /* ===== Deep dives: long-form research. Each section is [heading, paragraph]. ===== */
 const DEEP = [
- {id:"inflation",t:"Inflation is re-accelerating, and the bond market is not pricing it",d:"30 Nov 2026",read:"7 min",tag:"Macro",idea:"breakevens",
+ {id:"inflation",t:"Inflation is re-accelerating, and the bond market is not pricing it",d:"30 Nov 2026, updated 23 Dec",read:"7 min",tag:"Macro",idea:"breakevens",
   key:[["Headline PCE","3.8%"],["Core PCE","3.3%"],["10Y breakeven","2.16%"],["Fed hike priced","85–95%"]],
-  s:[["The data","The Fed's preferred inflation gauge, the personal consumption expenditures price index, rose 3.8% in the year to October. Core PCE, which strips out food and energy, rose 3.3%, up from 3.1% in September, above the 3.2% forecast and the highest in almost three years. Both rose 0.3% on the month. Core PCE has been at or above 3% every month since March."],
+  s:[["Update, 23 December", "Since this was written the Fed raised rates to 4.00–4.25% on 9 December, and its median projection now sees 4.6% at the end of 2027. November CPI cooled to 3.7% headline and 2.9% core, while October core PCE was 3.3%; November PCE is due at 13:30 UK on 23 December. The ten-year breakeven is still about 2.16%. Abroad, euro-area inflation eased to 3.7% and the ECB hiked to 2.75%; UK CPI held at 3.6%, and the Bank of England now sees inflation near 4% by mid-2027, not 5%."],
+     ["The data","The Fed's preferred inflation gauge, the personal consumption expenditures price index, rose 3.8% in the year to October. Core PCE, which strips out food and energy, rose 3.3%, up from 3.1% in September, above the 3.2% forecast and the highest in almost three years. Both rose 0.3% on the month. Core PCE has been at or above 3% every month since March."],
      ["A strange divergence","Normally the consumer price index runs above PCE. In 2026 it has not: core CPI was 2.6% in September while core PCE was 3.1%. The gap comes from what each measure covers and weights, including health care and financial services that PCE counts and CPI largely does not. October CPI could not publish a year-on-year rate because the 2025 government shutdown left October 2025 prices missing, so PCE is the cleaner read right now."],
      ["What the market prices","The ten-year breakeven, the inflation rate at which nominal and inflation-protected Treasuries return the same, is about 2.16% (4.94% nominal minus 2.78% real). That implies inflation averaging just over 2% for a decade, starting from a 3.3–3.8% run rate. Either the market expects a sharp disinflation, or it trusts the Fed to deliver one."],
      ["Why the Fed is hiking","The FOMC raised rates in September, held in October with two dissents for another hike, and is 85–95% priced to hike again on 9 December. It is not hiking into a boom: payrolls are slowing and unemployment is steady at 4.1%. It is hiking because inflation is moving the wrong way."],
      ["The international picture","This is not just American. Euro-area inflation is 3.8%, driven by energy, and the Bank of England raised rates in November and expects UK inflation near 5% by mid-2027. The Bank of Japan, with Japanese inflation at 3.5%, is set to hike for the third time this year."],
      ["What to watch","The November jobs report on 4 December, the Fed's new projections on 9 December, and whether core PCE monthly prints stay at 0.3%. Three more prints like October's would make a 2.16% breakeven very hard to defend."]]},
- {id:"yen",t:"Fed versus BoJ: why two hikes will not rescue the yen",d:"30 Nov 2026",read:"6 min",tag:"FX",idea:"usdjpy",
+ {id:"yen",t:"Fed versus BoJ: why two hikes will not rescue the yen",d:"30 Nov 2026, updated 23 Dec",read:"6 min",tag:"FX",idea:"usdjpy",
   key:[["USD/JPY","159.5–159.7"],["BoJ hike odds","~86%"],["Fed hike odds","85–95%"],["Japan CPI (Oct)","3.5%"]],
-  s:[["The setup","USD/JPY is pressing against 160, the level where Tokyo has intervened before. Japanese inflation hit 3.5% in October, the highest in about three years, and Governor Ueda's comments pushed overnight-swap odds of a 25 bp hike on 18 December to about 86%. A Reuters poll found 61 of 71 economists expecting the policy rate to reach 1.50%."],
+  s:[["Update, 23 December", "Both central banks did as expected: the Fed raised rates by 25 bp on 9 December and the Bank of Japan by 25 bp to 1.50% on 18 December, by seven votes to two. The rate gap is unchanged, and USD/JPY was 161.64 in Asian trade on 23 December against about 159.5 when this was written. Japan's national core inflation was 2.6% in November; Tokyo's December figures follow on 25 December, and the BoJ meets next on 22 January."],
+     ["The setup","USD/JPY is pressing against 160, the level where Tokyo has intervened before. Japanese inflation hit 3.5% in October, the highest in about three years, and Governor Ueda's comments pushed overnight-swap odds of a 25 bp hike on 18 December to about 86%. A Reuters poll found 61 of 71 economists expecting the policy rate to reach 1.50%."],
      ["The problem","The Fed decides nine days earlier and is also expected to hike 25 bp. If both move, the gap between US and Japanese rates, which is what makes borrowing yen to buy dollars profitable, does not narrow. Analysts at Commerzbank argue that expected Fed tightening has neutralised the currency effect of BoJ hikes."],
      ["Growth limits the BoJ","Japan's economy contracted in the third quarter. That makes a 'dovish hike' likely: the BoJ raises rates but signals a long pause. For the yen, guidance matters more than the hike itself."],
      ["The intervention ceiling","Japan has spent heavily defending the yen this year, and intervention risk near 160 is why many strategists say chasing USD/JPY higher is unattractive. That is the case for a capped structure: a call spread profits from a grind higher but does not pay for the part of the move intervention would take back."],
      ["What would change the view","A hawkish BoJ that signals consecutive hikes into 2027, or a US growth scare that pulls Treasury yields sharply lower, would narrow the rate gap and support the yen."]]},
- {id:"nvidia",t:"The Nvidia shock: eleven days that moved the whole market",d:"30 Nov 2026",read:"5 min",tag:"Equities",idea:null,
+ {id:"nvidia",t:"The Nvidia shock: eleven days that moved the whole market",d:"30 Nov 2026, updated 23 Dec",read:"5 min",tag:"Equities",idea:null,
   key:[["Fall before return","about 33%"],["Day of return","+31%"],["Nasdaq that day","+6.5%"],["Nasdaq, November","−3.8%"]],
-  s:[["What happened","Nvidia's chief executive, Jensen Huang, resigned on 13 November amid investigations into his personal conduct. Over the following days the stock fell about 33% from its level before the news broke. On 23 November the board unanimously reinstated him as president, chief executive and director, saying it had received input from senior levels of the US government. Investigations are continuing."],
+  s:[["Update, 23 December", "On 22 December S&P Global cut Nvidia's credit rating to AA− from AA, citing management oversight, and the stock fell 4.6% as Congress sent a China chip-export bill to the White House. The Philadelphia semiconductor index fell 4.57% that day; it is about 34% below its June high but still up about 36% in 2026."],
+     ["What happened","Nvidia's chief executive, Jensen Huang, resigned on 13 November amid investigations into his personal conduct. Over the following days the stock fell about 33% from its level before the news broke. On 23 November the board unanimously reinstated him as president, chief executive and director, saying it had received input from senior levels of the US government. Investigations are continuing."],
      ["The market reaction","Nvidia closed up about 31% on the day of his return, its third-best day on record, adding close to $1 trillion of market value. The Nasdaq rose about 6.5% and the Dow more than 1,400 points. One company's governance had moved the entire index."],
      ["Why one stock can do this","Nvidia is one of the largest companies in the S&P 500 and the Nasdaq, and the AI build-out it supplies underpins the earnings outlook for much of big tech. When the market priced a key-person discount into Nvidia, it repriced the whole AI complex with it. That concentration is the main structural risk in US equities."],
      ["What it means now","The return removed the immediate leadership risk but not the investigations, so some discount may linger. The broader lesson for risk management: index exposure is now heavily single-name exposure, and diversification by holding 'the market' is weaker than it looks."]]},
- {id:"ipo",t:"Record supply: what Anthropic's IPO tells us about AI valuations",d:"30 Nov 2026",read:"5 min",tag:"Equities",idea:null,
+ {id:"ipo",t:"Record supply: what Anthropic's IPO tells us about AI valuations",d:"30 Nov 2026, updated 23 Dec",read:"5 min",tag:"Equities",idea:null,
   key:[["Raised","$81.3bn"],["IPO price","$83"],["First-day close","$97.17"],["Opening trade","$111.50"]],
-  s:[["The deal","Anthropic priced its IPO at $83 a share on 18 November, selling 980 million shares and raising $81.3bn, the largest IPO on record, ahead of SpaceX's $75bn earlier this year. Bloomberg reported the book was about six times oversubscribed."],
+  s:[["Update, 23 December", "The wider AI complex has stayed under pressure in December. Anthropic's shares were down close to 2% before the open on 22 December as US chip-export curbs hit AI stocks, and the semiconductor index fell 4.57% that day."],
+     ["The deal","Anthropic priced its IPO at $83 a share on 18 November, selling 980 million shares and raising $81.3bn, the largest IPO on record, ahead of SpaceX's $75bn earlier this year. Bloomberg reported the book was about six times oversubscribed."],
      ["The first week","The shares opened at $111.50, valuing the company at roughly $2 trillion, then faded to close the first day at $97.17, up 17%. Within three trading days the stock had slipped below its IPO price as a wider tech sell-off hit AI valuations, before rebounding on 30 November on revenue forecasts and index inclusion."],
      ["Why supply matters","A record $81bn of new stock, alongside SpaceX's listing, has to be bought by someone. Large issuance soaks up money that would otherwise go into existing shares, which is one reason AI-related stocks struggled during November even before the Nvidia news."],
      ["Index inclusion","Inclusion in major indices such as MSCI's forces passive funds to buy, which can support the shares around the inclusion date. Watch for the opposite effect afterwards, when that forced demand is gone."],
      ["The takeaway","Investor appetite for AI is still strong enough to absorb record deals, but the fade from the opening price shows that valuations, not access, are now the constraint."]]},
- {id:"crypto",t:"Crypto: fear without capitulation",d:"30 Nov 2026",read:"5 min",tag:"Crypto",idea:"basis",
+ {id:"crypto",t:"Crypto: fear without capitulation",d:"30 Nov 2026, updated 23 Dec",read:"5 min",tag:"Crypto",idea:"basis",
   key:[["Bitcoin, November","about −23.5%"],["Weekly losses","8 in a row"],["Fear & greed","19"],["BTC funding","about +11%/yr"]],
-  s:[["The fall","Bitcoin fell from about $77,600 at the start of November to around $59,400, its worst month of 2026, after eight consecutive weekly losses, one short of the 2022 record. Ether fell about 25% to roughly $1,656. The low came on 21 November near $55,100."],
+  s:[["Update, 23 December", "The capitulation this piece said had not yet happened came in early December: bitcoin broke $50,000 on 4 December with about $3.67bn of liquidations, mostly longs, and bottomed near $40,800 on 5 December, about 68% below its October 2025 high. It has since ranged between about $42,500 and $51,000 and was about $47,100 on 23 December, with the fear and greed index at 13–14."],
+     ["The fall","Bitcoin fell from about $77,600 at the start of November to around $59,400, its worst month of 2026, after eight consecutive weekly losses, one short of the 2022 record. Ether fell about 25% to roughly $1,656. The low came on 21 November near $55,100."],
      ["The mood","The crypto fear and greed index is at 19, 'Extreme Fear'. In past cycles, readings this low have often come near local lows, but they are a description of mood, not a timing signal."],
      ["The tell","What has not happened is a leverage flush. Funding on bitcoin perpetual futures is still about +11% a year: traders are paying to stay long. In a true capitulation, funding usually turns negative as leveraged longs are liquidated. That leaves room for one more washout, and it also creates a carry opportunity (see the trade idea)."],
      ["Macro links","A stronger dollar and higher real yields have weighed on every asset that pays no income, crypto included. A turn in either would matter more for bitcoin than any crypto-specific news."],
@@ -555,12 +624,12 @@ IDEAS.push(
  {id:"oil",title:"The war premium is leaving: short Brent crude",short:"Short Brent",dir:"Short",asset:"Commodities",conv:"Medium",horizon:"3–6 months",date:"30 Nov 2026",theme:"oil",
   entry:90.60,target:80,stop:97,unit:"",dp:2,pnlUnit:"%",levelKey:"brent",
   instrument:"Short Brent futures (a deferred contract such as June 2027 reduces roll exposure). A bear put spread caps the risk if you prefer options.",
-  oneLine:"Brent fell from $117.64 to about $90.60 in November, but the market is still pricing a war that is easing while a 2027 glut builds.",
-  mispriced:"Brent peaked at $117.64 in early November with OPEC+ output 4.2 million barrels a day below quota, because the Iran war shut in Gulf supply. Shut-ins have since fallen from 10.9 million barrels a day at the May peak to about 2.5 million, and the US Energy Information Administration expects global inventories to build by 3.5 million barrels a day in the first half of 2027, taking Brent below $90 by the second quarter. A price still near $90 leaves room for that surplus to be priced.",
+  oneLine:"Stopped out on 1 December, when Brent closed at $98.28 above the $97 stop. Kept here as the record of the call.",
+  mispriced:"At entry Brent was $90.60, down from $117.64 in early November, and the case was that the war premium was leaving as Gulf supply recovered and a 2027 surplus built. The $97 stop was hit the next day. Brent later fell to $83.33 on 15 December, below the entry, but the pitch was already closed; on 22 December it jumped 3.6% to $93.90 after more attacks on Gulf shipping.",
   why:["Supply is coming back: Gulf exports are recovering via bypass pipelines, ship-to-ship transfers and new capacity due in 2027.",
        "Demand is slowing as central banks hike into a weaker global economy.",
        "OPEC+ has frozen targets rather than cut: it has no appetite to defend price while members are already under quota."],
-  catalysts:["EIA Short-Term Energy Outlook, 8 December","OPEC+ 2027 production framework","Weekly US inventory data"],
+  catalysts:["Closed: stopped out on 1 December", "For the record: EIA Short-Term Energy Outlook and OPEC+ 2027 framework", "Gulf shipping attacks"],
   risks:["Escalation around the Strait of Hormuz: Iran has widened its list of targeted vessels.","A coordinated OPEC+ cut.","A weaker dollar lifting all commodities."],
   wrong:"Brent closes above $97, or Gulf shut-ins rise back above 5 million barrels a day.",
   sizing:"Risk is about 7% to the stop; size so a stop-out costs 1% of capital.",
@@ -568,12 +637,10 @@ IDEAS.push(
  {id:"credit",title:"Stress starts at the bottom: long investment grade, short high yield",short:"HY over IG decompression",dir:"Long spread",asset:"Credit",conv:"Medium",horizon:"3–6 months",date:"30 Nov 2026",theme:"credit",
   entry:278,target:340,stop:250,unit:" bp",dp:0,pnlUnit:"bp",pnlMult:1,levelKey:"hyig",
   instrument:"Buy protection on the CDX High Yield index and sell protection on CDX Investment Grade, sized to equal spread duration (or short HYG against long LQD, duration-hedged). Profit if the gap between high-yield and investment-grade spreads widens.",
-  oneLine:"High-yield spreads are the widest since May 2025 and CCC bonds are at record stress, yet investment grade has barely moved.",
-  mispriced:"The US high-yield spread widened 110 bp in two months to 3.77%, the widest since May 2025, and CCC spreads reached 14.17%. Investment-grade spreads are only about 0.99%. The 278 bp gap between them prices stress as contained to the weakest borrowers; I think rate hikes push it up the quality ladder.",
-  why:["Lower-rated companies borrow more at floating rates: around 40% of small-cap debt floats, against under 10% for large companies, so each Fed hike lands on them first.",
-       "Credit did not join the equity rebound: on the day the S&P 500 rose 4.7%, high-yield spreads narrowed by only about 5 bp.",
-       "Investment grade is supported by strong balance sheets and buyers seeking yields near 6%, so the pair isolates the part of the market most exposed to tighter money."],
-  catalysts:["Fed decision, 9 December","Default and downgrade data","Leveraged-loan prices and new-issue concessions"],
+  oneLine:"The HY–IG gap has narrowed to 261 bp, 11 bp above the stop, as stocks recovered.",
+  mispriced:"The gap between high-yield and investment-grade spreads was 261 bp on 21 December (3.57% against 0.96%), down from 278 bp at entry and 11 bp above the 250 bp stop. High-yield spreads have come in from 3.77% as equities recovered. The case remains that the Fed's hikes (another on 9 December, with more signalled) land first on floating-rate, lower-rated borrowers, but so far the market has moved against it.",
+  why:["Lower-rated companies borrow more at floating rates: around 40% of small-cap debt floats, against under 10% for large companies, so each Fed hike lands on them first.", "The Fed is still tightening: futures price about an 83% chance of another rise in January.", "Investment grade is supported by strong balance sheets and buyers seeking yields near 6%, so the pair isolates the part of the market most exposed to tighter money."],
+  catalysts:["FOMC minutes, 30 December", "December jobs report, 8 January", "Default and downgrade data"],
   risks:["A dovish Fed or a soft landing compresses high-yield spreads.","Investment-grade supply widens IG spreads and hurts the long leg.","Index roll and basis effects."],
   wrong:"The HY–IG gap closes below 250 bp, or high-yield spreads fall back under 3.2% (their 12 November level).",
   sizing:"Duration-matched legs; risk 28 bp of the gap to the stop.",
@@ -581,12 +648,10 @@ IDEAS.push(
  {id:"india",title:"The oil hedge with momentum: long Indian equities",short:"Long Nifty 50",dir:"Long",asset:"Equities / EM",conv:"Medium",horizon:"3–6 months",date:"30 Nov 2026",theme:"oil",
   entry:26150.55,target:28000,stop:24900,unit:"",dp:0,pnlUnit:"%",levelKey:"nifty",
   instrument:"Long Nifty 50 futures (or an India ETF in US dollars, which adds rupee exposure).",
-  oneLine:"Foreign investors poured a record ₹1.54 lakh crore into India in November, yet they are still net sellers for 2026.",
-  mispriced:"India imports most of its oil, so the fall in crude is a direct tailwind to its trade balance, inflation and the rupee. The Nifty rose about 13% in November, its best month in over six years, on record foreign buying, but foreign investors are still about ₹1.41 lakh crore net sellers for the year. Positioning is still light after months of outflows.",
-  why:["Lower oil improves India's current account and lets the rupee strengthen: it rose 2.8% in November, its best month since 2018.",
-       "Global money rotating out of AI-heavy markets is looking for domestic growth stories, and India has the least AI exposure among large markets.",
-       "Momentum after a long underperformance tends to persist while foreign ownership is rebuilding."],
-  catalysts:["Reserve Bank of India policy","Monthly foreign portfolio flow data","Oil prices (see the short Brent idea)"],
+  oneLine:"The Nifty has slipped to about 25,450 as the RBI hiked by 50 bp and inflation rose to 6.17%.",
+  mispriced:"The Nifty closed at 25,446.30 on 22 December, about 2.7% below the 26,150.55 entry and 546 points above the stop. December brought a 50 bp rise in the RBI's repo rate to 6.00% on 4 December, November CPI inflation of 6.17%, and Brent back at $93.90 on 22 December. The case is still that foreign investors, net sellers for 2026 even after November's record buying, have room to rebuild positions in the large market least exposed to AI.",
+  why:["The rupee has held its November gain: about 92.3 per dollar on 18 December against 92.4 at entry.", "Global money rotating out of AI-heavy markets is looking for domestic growth stories, and India has the least AI exposure among large markets.", "Momentum after a long underperformance tends to persist while foreign ownership is rebuilding."],
+  catalysts:["RBI decision, 5 February", "Monthly foreign portfolio flow data", "Oil prices after the Gulf attacks"],
   risks:["Oil spikes again on a Hormuz escalation.","A strong dollar and Fed hikes pull money back out of emerging markets.","Valuations are not cheap after the rally."],
   wrong:"A close below 24,900, or foreign flows turning to sustained net selling.",
   sizing:"Risk is about 4.8% to the stop.",
@@ -594,12 +659,10 @@ IDEAS.push(
  {id:"japan",title:"The index is not the market: long Topix, short Nikkei 225",short:"Topix over Nikkei (short NT ratio)",dir:"Short ratio",asset:"Equities / Japan",conv:"Medium",horizon:"1–3 months",date:"30 Nov 2026",theme:"crowd",
   entry:15.49,target:14.60,stop:15.95,unit:"",dp:2,pnlUnit:"%",levelKey:"nt",
   instrument:"Long Topix futures, short Nikkei 225 futures in equal value (the 'NT ratio' trade). Profit if broad Japanese stocks beat the chip-heavy Nikkei.",
-  oneLine:"The Nikkei is price-weighted, so a handful of AI-chip names drive it; the broad Topix holds the banks that a BoJ hike helps.",
-  mispriced:"The NT ratio (Nikkei divided by Topix) is about 15.5. Because the Nikkei is price-weighted, high-priced chip names such as Advantest and Tokyo Electron dominate it: on 5 November the Nikkei fell 1.8% while the Topix rose 1.2%. The ratio still prices continued AI leadership just as the AI trade is being questioned and the Bank of Japan is about to hike, which helps the banks that weigh more heavily in the Topix.",
-  why:["A BoJ hike on 18 December (about 86% priced) widens bank lending margins; banks are a large part of the Topix and a small part of the Nikkei.",
-       "Hedge funds hold their lowest AI exposure since September 2025: any further AI wobble hits the Nikkei far harder than the Topix.",
-       "The pair is close to market-neutral, so it isolates the concentration call from the direction of Japanese stocks."],
-  catalysts:["BoJ decision, 18 December","Chip-sector earnings and AI news","Japanese bank results"],
+  oneLine:"The BoJ hiked as expected; the NT ratio is about 15.5, close to entry, with chip stocks under pressure again.",
+  mispriced:"The Bank of Japan raised rates to 1.50% on 18 December, which helps the banks that weigh more in the Topix. The NT ratio was about 15.56 on 22 December (Nikkei 61,013.60, Topix 3,921.51), slightly above the 15.49 entry, and about 15.5 in morning trade on 23 December, when chip names fell after the US chip-export bill. The price-weighted Nikkei still carries the AI-hardware risk the pitch is short.",
+  why:["BoJ hikes widen bank lending margins; banks are a large part of the Topix and a small part of the Nikkei, and the BoJ says it will keep raising rates if its outlook holds.", "US curbs on chip exports to China hit Japan's chip-equipment makers, such as Advantest and Tokyo Electron, which dominate the Nikkei.", "The pair is close to market-neutral, so it isolates the concentration call from the direction of Japanese stocks."],
+  catalysts:["BoJ decision and Outlook Report, 22 January", "The US chip-export bill: President Trump's decision", "Japanese bank results"],
   risks:["A renewed AI rally (for example on Nvidia or SoftBank news) lifts the Nikkei's chip names.","A dovish BoJ that skips the hike.","Yen moves affect exporters in both indices differently."],
   wrong:"The NT ratio closes above 15.95.",
   sizing:"Equal notional legs; risk about 3% of the ratio to the stop.",
@@ -607,12 +670,10 @@ IDEAS.push(
  {id:"eurgbp",title:"Two central banks, two speeds: short EUR/GBP",short:"Short EUR/GBP",dir:"Short",asset:"FX",conv:"Medium",horizon:"1–3 months",date:"30 Nov 2026",theme:"inflation",
   entry:0.8385,target:0.8250,stop:0.8460,unit:"",dp:4,pnlUnit:"%",levelKey:"eurgbp",
   instrument:"Short EUR/GBP spot or forwards (sell euros, buy sterling). Earn the interest-rate difference while you wait.",
-  oneLine:"The Bank of England is at 4% and still hiking towards inflation near 5%; the ECB is at 2.5% and only debating its next move.",
-  mispriced:"Sterling pays about 1.5 percentage points more than the euro in policy rates, and the gap is more likely to widen than narrow: the Bank of England hiked to 4% in November and its survey median sees 4.25% in February, while the ECB sits at 2.5% with a December move undecided. UK 10-year gilts yield about 5.18%. Holding sterling against the euro pays carry and benefits if the rate gap widens.",
-  why:["UK inflation (3.6%, expected near 5% by mid-2027) leaves the Bank of England little room to stop.",
-       "Euro-area growth is weaker and the euro is near a 19-month low against the dollar; the ECB has less reason to keep pace.",
-       "Carry: the rate difference pays the position about 1.5% a year."],
-  catalysts:["ECB and Bank of England decisions, both 17 December","UK and euro-area inflation prints","UK fiscal news"],
+  oneLine:"The ECB hiked and the Bank of England held, narrowing the rate gap; the pair is still below entry.",
+  mispriced:"The rate gap narrowed in December rather than widening: the ECB raised its deposit rate to 2.75% on 17 December, while the Bank of England held at 4.00% by five votes to four, with four members wanting 4.25%. Sterling's advantage is now 1.25 points, not 1.5. EUR/GBP was 0.8362 on 18 December, below the 0.8385 entry. The case still rests on the BoE having further to go: futures price about a 60% chance of a February rise, while ECB sources point to March at the earliest.",
+  why:["UK inflation is 3.6% with services at 3.7%, and the BoE still sees it near 4% by mid-2027.", "Euro-area inflation is easing (3.7% in November, core 2.4%), giving the ECB less reason to keep pace.", "Carry: the rate difference still pays the position about 1.25% a year."],
+  catalysts:["Euro-area flash inflation, 6 January", "UK CPI, 20 January", "ECB and Bank of England decisions, 4 February"],
   risks:["A UK fiscal scare pushes gilt yields up for the wrong reasons and weakens sterling.","The ECB hikes aggressively.","A global risk-off move favours the euro."],
   wrong:"A close above 0.8460, or the Bank of England signalling a pause.",
   sizing:"Risk about 0.9% to the stop.",
@@ -620,12 +681,12 @@ IDEAS.push(
  {id:"copper",title:"The AI-demand scare in copper went too far: copper call spread",short:"Copper 12,500/13,500 call spread",dir:"Long (capped)",asset:"Commodities",conv:"Low",horizon:"2 months",date:"30 Nov 2026",theme:"crowd",
   entry:12297,target:13500,stop:null,unit:"",dp:0,pnlUnit:"%",levelKey:"copper",option:{K1:12500,K2:13500,T:2/12,vol:25,rd:3.9,rf:3.9},
   instrument:"Buy a two-month LME copper 12,500 call and sell a 13,500 call (or the COMEX equivalent). Maximum loss is the premium.",
-  oneLine:"Copper fell about 17% in November on fears for AI demand and higher rates, then bounced 9% in two days on Chinese support.",
-  mispriced:"Copper slid to an 11-month low of $11,571 a tonne on 25 November, then recovered about 9% in two sessions after China pledged support for its stock market and industrial profits grew at their fastest pace in five months. Chinese premiums hit records during the sell-off, a sign physical demand stayed firm while speculators sold.",
+  oneLine:"Copper is near $12,000, below the 12,500 strike, with about five weeks left on the call spread.",
+  mispriced:"LME copper traded around $11,900–12,040 on 22 December, below the 12,297 entry and the 12,500 lower strike, and above the $11,571 November low that would prove the pitch wrong. The case is unchanged: physical demand from China and grid spending looked firmer than November's AI-demand scare implied. The two-month spread runs to about the end of January, so copper needs to rise about 4% for it to start paying.",
   why:["Physical tightness in China: very low Shanghai stocks and record import premiums.",
        "Structural demand from power grids, electrification and data centres has not changed.",
        "A call spread keeps the cost low in a market that is still volatile."],
-  catalysts:["China's November PMIs and any new stimulus","Fed decision, 9 December","LME and COMEX inventory data"],
+  catalysts:["China official PMIs, 31 December", "China Q4 GDP and December activity, 18 January", "LME and COMEX inventory data"],
   risks:["Rising LME stocks suggest the bounce was sentiment, not demand.","US stocks of about 800,000 short tons accumulated ahead of tariffs could flow back.","Higher rates and a strong dollar."],
   wrong:"Copper back below $11,571 (the November low).",
   sizing:"Premium at risk only; low conviction, so half the usual size.",
@@ -635,68 +696,72 @@ IDEAS.find(x=>x.id==="breakevens").theme="inflation";IDEAS.find(x=>x.id==="steep
 
 /* Themes that connect the ideas */
 const THEMES = [
- {id:"inflation",t:"Inflation is sticky, and central banks are still hiking",d:"Core PCE at 3.3%, headline at 3.8%, the Fed, BoE, BoJ and possibly the ECB all tightening. The market still prices a fast return to 2%."},
- {id:"oil",t:"The war premium is leaving oil",d:"Brent fell from $117.64 to about $90.60 as Gulf supply recovers and a 2027 surplus builds. Short the barrel, own the biggest beneficiary."},
- {id:"crowd",t:"Fade the crowd where positioning is extreme",d:"Gold positioning near the bottom of its range, speculators long yen at the top of theirs, leveraged crypto longs still paying 11%, AI concentration in the Nikkei."},
- {id:"credit",t:"Late-cycle stress shows up at the bottom first",d:"High-yield spreads at the widest since May 2025 and CCC stress at a record, while investment grade barely moves."}];
+ {id:"inflation",t:"Inflation is sticky, and central banks are still hiking",d:"Six of 11 central banks hiked in December, including the Fed, ECB and Bank of Japan; US CPI is 3.7% and core PCE 3.3%. Ten-year breakevens are still about 2.16%."},
+ {id:"oil",t:"The war premium is leaving oil",d:"The short-Brent pitch was stopped out on 1 December. Brent then fell to $83 by mid-December before jumping to $93.90 on 22 December on Gulf shipping attacks; India is the importer most exposed to that swing."},
+ {id:"crowd",t:"Fade the crowd where positioning is extreme",d:"Gold near a three-week low, the yen carry gap unchanged after both hikes, crypto's leverage flush in early December, and chip names leading the Nikkei down again."},
+ {id:"credit",t:"Late-cycle stress shows up at the bottom first",d:"High-yield spreads have narrowed to 3.57% from 3.77% and the HY–IG gap to 261 bp, close to the stop, even as the Fed keeps hiking."}];
 
 /* Cross-asset house view. View: OW overweight, N neutral, UW underweight. */
 const HOUSE = [
- ["US equities","N","Index risk is now single-stock risk: one CEO's exit and return moved the whole market. Prefer breadth: 54% of S&P 500 stocks rose in November while the index fell.",[]],
- ["European equities","N","Fell far less than the US in November (STOXX 600 −0.4%) thanks to low AI exposure, but the ECB may hike and tariff talk is live.",[]],
- ["Japanese equities","OW","Own the broad market, not the chip-heavy Nikkei; banks gain from BoJ hikes.",["japan"]],
- ["Emerging markets: India","OW","Falling oil, a recovering rupee and record foreign buying from light positioning.",["india"]],
- ["US Treasuries","UW","Underweight the long end: supply and term premium. Curve steepener rather than outright duration.",["steepener"]],
- ["Inflation-linked bonds","OW","Breakevens at a 2026 low while inflation runs at 3.3–3.8%.",["breakevens"]],
- ["Investment-grade credit","N","Strong balance sheets, ~6% yields; spreads near 1% leave little upside.",["credit"]],
- ["High-yield credit","UW","Floating-rate borrowers take the hikes first; CCC stress already at a record.",["credit"]],
- ["US dollar","N","Supported by the Fed, but already at a 22-month high. Tactically long only against the yen, with capped risk.",["usdjpy"]],
- ["Sterling","OW","The highest policy rate in the G4 (4%) and still rising; short EUR/GBP.",["eurgbp"]],
- ["Gold","OW","Positioning washed out, hike priced, inflation rising.",["gold"]],
- ["Oil","UW","War premium fading into a forecast 2027 surplus.",["oil"]],
- ["Industrial metals","N","Tactical, capped long in copper after the AI-demand scare.",["copper"]],
- ["Crypto","N","No directional view after a 23% fall; harvest the funding premium instead.",["basis"]],
- ["Volatility","N","VIX back to about 24 from 35.9 on 20 November; event risk around the jobs report and the Fed keeps it from falling much further.",[]]];
+ ["US equities","N","Index risk is still concentrated: on 22 December the semiconductor index fell 4.6% while nine of 11 sectors rose. Prefer breadth to the cap-weighted index.",[]],
+ ["European equities","N","The STOXX 600 is up about 1% in December, at 650.54 after four straight gains, but the ECB raised rates again on 17 December.",[]],
+ ["Japanese equities","OW","Own the broad market, not the chip-heavy Nikkei; the BoJ's rise to 1.50% on 18 December helps the banks.",["japan"]],
+ ["Emerging markets: India","OW","A soft December after a record November: the RBI hiked 50 bp to 6.00% and CPI rose to 6.17%. Light foreign positioning is still the case.",["india"]],
+ ["US Treasuries","UW","Underweight the long end: the 30-year yields 5.41% and supply keeps coming. Curve steepener rather than outright duration.",["steepener"]],
+ ["Inflation-linked bonds","OW","Breakevens about 2.16% while US CPI runs at 3.7% and core PCE at 3.3%.",["breakevens"]],
+ ["Investment-grade credit","N","Spreads about 0.96%: strong balance sheets, but little room to tighten further.",["credit"]],
+ ["High-yield credit","UW","Spreads have narrowed to 3.57%, but floating-rate borrowers take each Fed hike first.",["credit"]],
+ ["US dollar","N","The dollar index is about 106, just below a 21-month high, and the Fed is still hiking. Long only against the yen, with capped risk.",["usdjpy"]],
+ ["Sterling","OW","The Bank of England held at 4.00% by 5–4, with a February rise about 60% priced; short EUR/GBP.",["eurgbp"]],
+ ["Gold","OW","Near a three-week low below $3,600; waiting for real-yield pressure to peak.",["gold"]],
+ ["Oil","UW","The short-Brent pitch was stopped out on 1 December; Brent rose to $93.90 on 22 December after attacks on Gulf shipping.",["oil"]],
+ ["Industrial metals","N","Copper near $12,000, below the call-spread strikes; capped exposure only.",["copper"]],
+ ["Crypto","N","Bitcoin about $47,000 after a December low near $40,800; harvest funding rather than take a direction.",["basis"]],
+ ["Volatility","N","VIX at 17.35 on 22 December, down from about 24 at the end of November; thin holiday trading can exaggerate moves.",[]]];
 
 /* S&P 500 sector views: [sector, November %, year to date %, view, why] (null = not on the record) */
 const SECTORS = [
- ["Energy",-11.8,38.9,"UW","Best sector of 2026 on the war premium; that premium is now unwinding (see short Brent)."],
- ["Information technology",-9.7,3.9,"N","Concentration and AI-return doubts, but hedge funds are already at their lowest AI exposure since September 2025."],
- ["Consumer staples",null,21.1,"N","A crowded defensive: good in a slowdown, but expensive after a strong year."],
- ["Health care",null,20.1,"OW","Held up best in the late-November sell-off; earnings less tied to rates or AI."],
- ["Financials",null,null,"OW","Large banks gain from higher rates and a steeper curve; avoid regional lenders with commercial-property exposure."],
- ["Industrials",null,null,"N","Grid and defence spending support, but sensitive to tariffs and a slowdown."],
- ["Materials",null,8.0,"N","Copper's slide hit miners; see the copper idea for a capped way back in."],
- ["Utilities",null,4.3,"N","AI power demand versus higher bond yields: the two forces roughly cancel."],
- ["Communication services",null,-9.7,"N","Worst sector of the year; advertising and platform names have de-rated."],
- ["Consumer discretionary",null,-1.0,"UW","Rate hikes and mortgage rates above 7% squeeze households."],
- ["Real estate",null,null,"UW","Real yields near 2.8% keep pressure on property valuations."]];
-const SECTOR_SRC = ["sectors","sectorsytd","alloc"];
+ ["Energy",-11.8,29.9,"UW","Still the best sector of 2026, though its lead has shrunk; oil's swing back to $94 on Gulf attacks is the risk to the view."],
+ ["Information technology",-9.7,6.0,"N","Chip-export curbs and Nvidia's credit downgrade hit the group on 22 December, when tech fell 2.06%."],
+ ["Consumer staples",null,15.3,"N","A crowded defensive: good in a slowdown, but expensive after a strong year."],
+ ["Health care",null,15.0,"OW","Among the year's leaders; earnings less tied to rates or AI."],
+ ["Financials",null,-2.4,"OW","Lagging in 2026, but large banks gain from higher rates; fourth-quarter results start on 14 January."],
+ ["Industrials",null,3.4,"N","Grid and defence spending support, but sensitive to tariffs and a slowdown."],
+ ["Materials",null,7.2,"N","Copper is near $12,000; see the copper idea for a capped way in."],
+ ["Utilities",null,0.2,"N","AI power demand against 5% bond yields: roughly flat for the year."],
+ ["Communication services",null,-7.4,"N","Worst sector of the year; platform names have de-rated."],
+ ["Consumer discretionary",null,-4.2,"UW","Consumer confidence fell to 92.2 in December; rate hikes squeeze households."],
+ ["Real estate",null,10.4,"UW","Up about 10% in 2026, but real yields near 2.9% keep pressure on valuations."]];
+const SECTOR_SRC = ["sectors","kalk16dec","alloc"];   /* November column from sectors; 2026 to date is sector-fund total return to 15 Dec (kalk16dec) */
 
 /* More deep dives */
 DEEP.push(
- {id:"oil",t:"Oil: from war premium to 2027 glut",d:"30 Nov 2026",read:"6 min",tag:"Commodities",idea:"oil",src:["oil","eia","opec"],
+ {id:"oil",t:"Oil: from war premium to 2027 glut",d:"30 Nov 2026, updated 23 Dec",read:"6 min",tag:"Commodities",idea:"oil",src:["oil","eia","opec"],
   key:[["Brent, 30 Nov","$90.60"],["Early-Nov peak","$117.64"],["Gulf shut-ins","~2.5m b/d"],["H1 2027 stock build","3.5m b/d"]],
-  s:[["How we got here","The Iran war shut in Middle East supply, peaking at 10.9 million barrels a day in May. In early November Brent settled at $117.64 with OPEC+ producing 4.2 million barrels a day below its own quotas, not by choice but because barrels could not get out."],
+  s:[["Update, 23 December", "Brent fell to $83.33 on 15 December as Gulf supply kept recovering, then jumped 3.6% to $93.90 on 22 December after more attacks on tankers in the Gulf and Houthi-claimed strikes on Saudi energy sites. The short-Brent pitch was stopped out on 1 December, when Brent closed at $98.28, above its $97 stop."],
+     ["How we got here","The Iran war shut in Middle East supply, peaking at 10.9 million barrels a day in May. In early November Brent settled at $117.64 with OPEC+ producing 4.2 million barrels a day below its own quotas, not by choice but because barrels could not get out."],
      ["The turn","Shut-ins fell to about 2.5 million barrels a day in October as producers used bypass pipelines, overland routes and ship-to-ship transfers. Brent fell through November and posted its first monthly decline since June, ending at $90.60; WTI ended at $82.51."],
      ["What forecasters see","The US Energy Information Administration expects Brent to average around $100 in November and December, then sees global inventories building by 3.5 million barrels a day in the first half of 2027, pushing Brent below $90 in the second quarter. Analysts at PVM expect a $87–97 range for now."],
      ["The risk that never goes away","Iran has widened its list of 'offending vessels' in the Strait of Hormuz to include tugboats used for ship-to-ship transfers, and the US is blockading Iranian loading ports. Any escalation can add $10–20 in days."],
      ["Who wins","Importers. India is the clearest beneficiary: lower oil narrows its trade deficit, lowers inflation and supports the rupee. That is why the short-oil and long-India ideas sit together."]]},
- {id:"credit",t:"Credit is cracking at the bottom, not the top",d:"30 Nov 2026",read:"5 min",tag:"Credit",idea:"credit",src:["hy","hy2","ccc","smallrate","alloc"],
+ {id:"credit",t:"Credit is cracking at the bottom, not the top",d:"30 Nov 2026, updated 23 Dec",read:"5 min",tag:"Credit",idea:"credit",src:["hy","hy2","ccc","smallrate","alloc"],
   key:[["HY spread","3.77%"],["Widening, 2 months","+110 bp"],["CCC spread","14.17%"],["IG spread","~0.99%"]],
-  s:[["The numbers","The ICE BofA US high-yield spread closed at 3.77% on 25 and 26 November, the widest since May 2025 and about 110 bp wider than in late September. CCC-rated bonds, the riskiest part of the market, reached 14.17%. Investment-grade spreads moved far less, to about 0.99%."],
+  s:[["Update, 23 December", "Spreads have narrowed since this was written: the high-yield spread was 3.57% and investment grade 0.96% on 21 December, so the gap between them is 261 bp, against 278 bp at the pitch. The Fed raised rates again on 9 December and signals more, which is the pressure this piece expects to move up the quality ladder."],
+     ["The numbers","The ICE BofA US high-yield spread closed at 3.77% on 25 and 26 November, the widest since May 2025 and about 110 bp wider than in late September. CCC-rated bonds, the riskiest part of the market, reached 14.17%. Investment-grade spreads moved far less, to about 0.99%."],
      ["Equities rallied, credit did not","Stocks rose about 5.6% in Thanksgiving week, but on the day the S&P 500 jumped 4.7% the high-yield spread narrowed by only about 5 bp. When credit refuses to follow equities up, it is usually credit that is right about the economy."],
      ["Why the bottom cracks first","Smaller and weaker companies borrow at floating rates: about 40% of Russell 2000 companies' debt floats, against under 10% for large companies. Each Fed hike passes straight into their interest bill, while large companies locked in fixed rates years ago."],
      ["What to watch","High-yield spreads holding above 4% for several days, investment-grade spreads widening past their 2026 range, and new-issue concessions in leveraged loans."]]},
- {id:"india",t:"India's record month, and why it can continue",d:"30 Nov 2026",read:"5 min",tag:"Emerging markets",idea:"india",src:["nifty","fpi","fpi2"],
+ {id:"india",t:"India's record month, and why it can continue",d:"30 Nov 2026, updated 23 Dec",read:"5 min",tag:"Emerging markets",idea:"india",src:["nifty","fpi","fpi2"],
   key:[["Nifty, 30 Nov","26,150.55"],["Nifty, November","about +13%"],["FPI inflow, Nov","₹1.54 lakh crore"],["Rupee, November","+2.8%"]],
-  s:[["The month","The Nifty 50 closed at 26,150.55 on 30 November, back above 26,000 for the first time since January and positive for 2026, after rising about 13% in November, its best month in over six years. It had fallen to 22,231.80 in October."],
+  s:[["Update, 23 December", "December has gone the other way so far: the Nifty closed at 25,446.30 on 22 December, down about 2.7% for the month, after the Reserve Bank of India raised its repo rate by 50 bp to 6.00% on 4 December and November CPI inflation rose to 6.17%. Brent's jump back above $90 on 22 December is a headwind for the oil-importer case."],
+     ["The month","The Nifty 50 closed at 26,150.55 on 30 November, back above 26,000 for the first time since January and positive for 2026, after rising about 13% in November, its best month in over six years. It had fallen to 22,231.80 in October."],
      ["The money","Foreign portfolio investors bought a record ₹1.54 lakh crore of Indian equities in November, far above the previous monthly record of about ₹60,000 crore from November 2020. Even so, they remain net sellers of about ₹1.41 lakh crore for the year."],
      ["Three tailwinds at once","Foreign buying, a stronger rupee (its best month since 2018) and falling crude oil all moved in India's favour together, improving its standing among emerging markets."],
      ["Why it matters globally","Money leaving the AI trade is looking for growth that does not depend on it. India's domestic earnings story fits, and its low weight in global portfolios after two years of outflows leaves room to rebuild."]]},
- {id:"sectors",t:"The year energy beat technology",d:"30 Nov 2026",read:"4 min",tag:"Equities",idea:null,src:["sectors","sectorsytd","alloc"],
+ {id:"sectors",t:"The year energy beat technology",d:"30 Nov 2026, updated 23 Dec",read:"4 min",tag:"Equities",idea:null,src:["sectors","sectorsytd","alloc"],
   key:[["Energy, YTD","+38.9%"],["Energy, November","−11.8%"],["Tech, November","−9.7%"],["Comm. services, YTD","−9.7%"]],
-  s:[["The scoreboard","Energy has been the best S&P 500 sector of 2026, up about 39% this year on the war in the Gulf, followed by consumer staples and health care, each up around 20%. Communication services is the worst, down about 10%."],
+  s:[["Update, 23 December", "Sector-fund returns for 2026 to 15 December: energy +29.9%, consumer staples +15.3%, health care +15.0% and real estate +10.4% lead; communication services (−7.4%), consumer discretionary (−4.2%) and financials (−2.4%) lag. Technology is up 6.0%."],
+     ["The scoreboard","Energy has been the best S&P 500 sector of 2026, up about 39% this year on the war in the Gulf, followed by consumer staples and health care, each up around 20%. Communication services is the worst, down about 10%."],
      ["November reversed the leaders","Both of the year's engines stalled in November: energy fell 11.8% as oil dropped, and technology fell 9.7% on AI doubts and the Nvidia shock. Yet 54% of S&P 500 stocks rose during the month: the damage was concentrated, not broad."],
      ["What it tells us","The index has become a bet on a few themes. When those themes wobble together, cap-weighted indices fall while the typical stock is fine. That argues for breadth, equal weighting and sector views rather than a single market call."],
      ["Positioning","Hedge funds now hold their lowest AI exposure since September 2025, while US equity funds took in about $150bn in a month. Professionals are cautious; retail money is still arriving."]]}
