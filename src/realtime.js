@@ -1,5 +1,6 @@
 /* ===== Real-time layer: streams prices in the visitor's browser. Nothing here runs on a server. =====
-   - Crypto: Coinbase public WebSocket (tick by tick), plus CoinGecko every 60 s.
+   - Crypto and gold (PAX Gold): Coinbase public WebSocket (tick by tick), plus CoinGecko every 60 s.
+   - Indices, yields, FX and commodities: the intraday feed in marketslive.js, every minute.
    - Indices, yields, FX, commodities, heatmaps, news, calendar: TradingView's free embeddable widgets.
    Where a feed cannot load (blocked network, preview frames), the page keeps the dated record from data.js. */
 const TV_SYM={spx:"FOREXCOM:SPXUSD",nikkei:"INDEX:NKY",dax:"INDEX:DEU40",gbpusd:"FX:GBPUSD",indu:"FOREXCOM:DJI",ndx:"FOREXCOM:NSXUSD",vix:"CAPITALCOM:VIX",sensex:"BSE:SENSEX",
@@ -32,7 +33,7 @@ function applyQuote(id,last,day,src){const i=instById(id);if(!i||!isFinite(last)
  (LIVE.hist[id]=LIVE.hist[id]||[]).push(last);if(LIVE.hist[id].length>240)LIVE.hist[id].shift();setLive(src);liveRender()}
 
 /* Crypto: Coinbase WebSocket (tick by tick), CoinGecko every 60 s for the rest and as a fallback */
-function cryptoFeed(){const P={btc:"BTC-USD",eth:"ETH-USD",sol:"SOL-USD",xrp:"XRP-USD"};let alive=false;
+function cryptoFeed(){const P={btc:"BTC-USD",eth:"ETH-USD",sol:"SOL-USD",xrp:"XRP-USD",gold:"PAXG-USD"};let alive=false;
  const gecko=()=>fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,ripple,binancecoin&vs_currencies=usd&include_24hr_change=true").then(r=>r.json()).then(j=>{
   const m={btc:"bitcoin",eth:"ethereum",sol:"solana",xrp:"ripple",bnb:"binancecoin"};for(const k in m)if(j[m[k]]&&(k==="bnb"||!alive))applyQuote(k,j[m[k]].usd,j[m[k]].usd_24h_change,"CoinGecko")}).catch(()=>{});
  gecko();setInterval(gecko,60000);

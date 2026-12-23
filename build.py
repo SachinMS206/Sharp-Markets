@@ -9,11 +9,11 @@ ROOT = pathlib.Path(__file__).parent
 SITE_URL = "https://sachinms206.github.io/Sharp-Markets/"   # change to your own domain once it is set up
 NAME = "Sharp Markets"
 DESC = "Markets, on the record. What moved, and why, every trading day after the New York close."
-JS = ["land.js", "core.js", "quant.js", "pages.js", "tools.js", "live.js", "realtime.js", "signals.js", "extras.js", "ideas.js", "deep.js", "realdata.js", "vol.js", "research.js", "paper.js", "desk.js", "creditdesk.js", "deskmore.js"]
+JS = ["land.js", "core.js", "quant.js", "pages.js", "tools.js", "live.js", "realtime.js", "marketslive.js", "signals.js", "extras.js", "ideas.js", "deep.js", "realdata.js", "vol.js", "research.js", "paper.js", "desk.js", "creditdesk.js", "deskmore.js"]
 
 css = (ROOT / "src/style.css").read_text()
 js = "\n".join((ROOT / "src" / f).read_text() for f in JS)
-js += '\napplyHistory();shell();liveHeader();addEventListener("hashchange",()=>go());go();cryptoFeed();\n'
+js += '\napplyHistory();shell();liveHeader();addEventListener("hashchange",()=>go());go();cryptoFeed();marketsFeed();\n'
 
 stack = ("new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;"
          "while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}})"

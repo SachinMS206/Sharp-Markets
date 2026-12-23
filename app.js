@@ -699,7 +699,8 @@ route("fed-rates",{title:"Fed & Rates",top:"markets",secs:["fr-policy","fr-prici
 {const old=ROUTES["recession-watch"],h=old.html;old.html=()=>h().replace(/<div class="grid g4">[\s\S]*?<\/div>\s*<section class="part" id="rw-curve"/,()=>`<div class="grid g4">${RW.map(s=>`<div class="card"><small class="mute">${esc(s[0])}</small><div style="font:600 26px var(--ser)">${esc(s[1])}</div><small class="${s[3]}">${esc(s[2])}</small></div>`).join("")}</div>\n <section class="part" id="rw-curve"`)}
 
 /* ===== Real-time layer: streams prices in the visitor's browser. Nothing here runs on a server. =====
-   - Crypto: Coinbase public WebSocket (tick by tick), plus CoinGecko every 60 s.
+   - Crypto and gold (PAX Gold): Coinbase public WebSocket (tick by tick), plus CoinGecko every 60 s.
+   - Indices, yields, FX and commodities: the intraday feed in marketslive.js, every minute.
    - Indices, yields, FX, commodities, heatmaps, news, calendar: TradingView's free embeddable widgets.
    Where a feed cannot load (blocked network, preview frames), the page keeps the dated record from data.js. */
 const TV_SYM={spx:"FOREXCOM:SPXUSD",nikkei:"INDEX:NKY",dax:"INDEX:DEU40",gbpusd:"FX:GBPUSD",indu:"FOREXCOM:DJI",ndx:"FOREXCOM:NSXUSD",vix:"CAPITALCOM:VIX",sensex:"BSE:SENSEX",
@@ -732,7 +733,7 @@ function applyQuote(id,last,day,src){const i=instById(id);if(!i||!isFinite(last)
  (LIVE.hist[id]=LIVE.hist[id]||[]).push(last);if(LIVE.hist[id].length>240)LIVE.hist[id].shift();setLive(src);liveRender()}
 
 /* Crypto: Coinbase WebSocket (tick by tick), CoinGecko every 60 s for the rest and as a fallback */
-function cryptoFeed(){const P={btc:"BTC-USD",eth:"ETH-USD",sol:"SOL-USD",xrp:"XRP-USD"};let alive=false;
+function cryptoFeed(){const P={btc:"BTC-USD",eth:"ETH-USD",sol:"SOL-USD",xrp:"XRP-USD",gold:"PAXG-USD"};let alive=false;
  const gecko=()=>fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,ripple,binancecoin&vs_currencies=usd&include_24hr_change=true").then(r=>r.json()).then(j=>{
   const m={btc:"bitcoin",eth:"ethereum",sol:"solana",xrp:"ripple",bnb:"binancecoin"};for(const k in m)if(j[m[k]]&&(k==="bnb"||!alive))applyQuote(k,j[m[k]].usd,j[m[k]].usd_24h_change,"CoinGecko")}).catch(()=>{});
  gecko();setInterval(gecko,60000);
@@ -825,6 +826,22 @@ function liveHeader(){const m=$(".mast");if(m&&!$("#livePill"))$(".logo",m).inse
  const tape=$(".tape");if(tape){const box=document.createElement("div");box.style.cssText="height:0;overflow:hidden";tape.after(box);
   tv(box,"ticker-tape",{symbols:[["spx","S&P 500"],["ndx","Nasdaq 100"],["indu","Dow"],["vix","VIX"],["dxy","Dollar index"],["eurusd","EUR/USD"],["usdjpy","USD/JPY"],["gold","Gold"],["brent","Brent"],["btc","Bitcoin"],["eth","Ether"]].map(([k,t])=>({proName:TV_SYM[k],title:t})),showSymbolLogo:false,displayMode:"adaptive"},{html:()=>""});
   new MutationObserver((_,o)=>{if(box.querySelector("iframe")){box.style.height="46px";tape.style.display="none";o.disconnect()}}).observe(box,{childList:true,subtree:true})}}
+
+/* ===== Intraday markets feed: every index, yield, FX rate and commodity, through the day =====
+   A GitHub Action (.github/workflows/markets-live.yml, pipeline/markets_live.py) fetches quotes every
+   10 minutes on weekdays and pushes markets_live.json to the `live-markets` branch. This polls it every
+   minute and writes each quote into the page through applyQuote (realtime.js), but only when the quote
+   is at least as recent as the recorded close. Crypto and gold stream from Coinbase instead. */
+const MARKETS_LIVE_URL="https://raw.githubusercontent.com/SachinMS206/Sharp-Markets/live-markets/markets_live.json";
+const MKT={t:null,n:0};
+function marketsFeed(){
+ const pull=()=>fetch(MARKETS_LIVE_URL+"?t="+Math.floor(Date.now()/6e4),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
+  if(!j||!j.quotes)return;let n=0;
+  for(const id in j.quotes){const q=j.quotes[id],i=instById(id);if(!i||!q||!isFinite(q.last))continue;
+   const qd=new Date(q.ts*1000).toISOString().slice(0,10),rec=i.piped||recISO(i);if(qd<rec)continue;
+   applyQuote(id,+q.last,q.day!=null?+q.day:NaN,(q.src||"intraday feed")+", "+new Date(q.ts*1000).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}));n++}
+  if(n){MKT.t=new Date(j.generated);MKT.n=n}}).catch(()=>{});
+ pull();setInterval(pull,60000)}
 
 /* ===== Signals: nine real, live alternative-data feeds, each explained. All fetched in the visitor's browser. ===== */
 const CACHE={};
@@ -1859,4 +1876,4 @@ function deskStrip(){const rows=[];
  const A=RX("auctions");if(A){const l=A.latest.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];rows.push(["Last coupon auction",`<a href="#auctions">${l.term}, ${l.date}</a>: bid-to-cover ${nf(l.btc,2)} (avg ${nf(l.avg_btc,2)})`])}
  return rows.length?`<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Desk dashboard</h3><table><tbody>${rows.map(r=>`<tr><td class="small">${r[0]}</td><td class="small">${r[1]}</td></tr>`).join("")}</tbody></table><p class="small mute" style="margin:6px 0 0">Updated with the data, independent of the written call.</p></div>`:""}
 
-applyHistory();shell();liveHeader();addEventListener("hashchange",()=>go());go();cryptoFeed();
+applyHistory();shell();liveHeader();addEventListener("hashchange",()=>go());go();cryptoFeed();marketsFeed();

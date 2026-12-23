@@ -1,0 +1,34 @@
+name: Markets intraday
+# Every 10 minutes on weekdays, around the clock (Asia, Europe and the US all trade on weekdays).
+# Fetches intraday quotes for the site's indices, yields, FX and commodities and force-pushes one
+# small JSON file to the `live-markets` branch, so main's history stays clean and the site does not
+# rebuild. The site reads it from raw.githubusercontent.com and overlays it on the recorded closes.
+on:
+  schedule:
+    - cron: "*/10 * * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: markets-live
+  cancel-in-progress: true
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch intraday quotes
+        run: python3 -m pipeline.markets_live --out live
+      - name: Publish to the live-markets branch
+        run: |
+          cd live
+          git init -q -b live-markets
+          git config user.name "SachinMS206"
+          git config user.email "317124550+SachinMS206@users.noreply.github.com"
+          git add markets_live.json
+          git commit -qm "Intraday markets $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" live-markets
