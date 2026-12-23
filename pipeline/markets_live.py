@@ -26,14 +26,14 @@ UA = "Mozilla/5.0 (compatible; SharpMarkets/1.0; +https://sachinms206.github.io/
 # site instrument id -> Yahoo symbol
 YAHOO = {
     "spx": "^GSPC", "ccmp": "^IXIC", "indu": "^DJI", "ndx": "^NDX", "sox": "^SOX", "vix": "^VIX",
-    "rut": "^RUT", "sensex": "^BSESN", "nifty": "^NSEI", "nikkei": "^N225", "topix": "^TOPX",
+    "rut": "^RUT", "sensex": "^BSESN", "nifty": "^NSEI", "nikkei": "^N225", "topix": ("^TOPX", "998405.T"),
     "stoxx": "^STOXX", "dax": "^GDAXI", "cac": "^FCHI",
     "us10y": "^TNX", "us30y": "^TYX",
     "dxy": "DX-Y.NYB", "eurusd": "EURUSD=X", "gbpusd": "GBPUSD=X", "usdjpy": "JPY=X", "usdinr": "INR=X",
     "silver": "SI=F", "brent": "BZ=F", "wti": "CL=F",
 }
 # fallback: site id -> Stooq symbol (no previous close in this endpoint, so no day change)
-STOOQ = {"spx": "^spx", "indu": "^dji", "ndx": "^ndx", "nikkei": "^nkx", "dax": "^dax", "cac": "^cac",
+STOOQ = {"topix": "^tpx", "spx": "^spx", "indu": "^dji", "ndx": "^ndx", "nikkei": "^nkx", "dax": "^dax", "cac": "^cac",
          "eurusd": "eurusd", "gbpusd": "gbpusd", "usdjpy": "usdjpy", "silver": "xagusd"}
 RATES = {"us10y", "us30y"}
 LABEL = {"us10y": "US 10-year yield (CBOE ^TNX)", "us30y": "US 30-year yield (CBOE ^TYX)",
@@ -57,20 +57,32 @@ def _get(url: str, retries: int = 2, pause: float = 1.5) -> str:
 
 
 def yahoo_url(sym: str) -> str:
-    return f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=1d&interval=5m"
+    return f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=10d&interval=1d"
 
 
 def parse_yahoo(payload: str | dict) -> dict | None:
+    """Latest price and the previous session's close. The previous close comes from the daily
+    bars (the last bar dated before the latest trade), because the meta 'previousClose' field
+    can lag by a session."""
     j = json.loads(payload) if isinstance(payload, str) else payload
     res = ((j or {}).get("chart") or {}).get("result") or []
     if not res:
         return None
-    m = res[0].get("meta") or {}
-    last = m.get("regularMarketPrice")
-    prev = m.get("previousClose") or m.get("chartPreviousClose")
-    ts = m.get("regularMarketTime")
+    r0 = res[0]
+    m = r0.get("meta") or {}
+    last, ts = m.get("regularMarketPrice"), m.get("regularMarketTime")
     if last is None or ts is None:
         return None
+    off = int(m.get("gmtoffset") or 0)
+    day = lambda t: datetime.fromtimestamp(int(t) + off, timezone.utc).date()
+    prev = None
+    stamps = r0.get("timestamp") or []
+    closes = (((r0.get("indicators") or {}).get("quote") or [{}])[0] or {}).get("close") or []
+    for t, c in zip(stamps, closes):
+        if c is not None and day(t) < day(ts):
+            prev = float(c)
+    if prev is None:                     # no earlier bar in the window: fall back to the meta fields
+        prev = m.get("chartPreviousClose") or m.get("previousClose")
     return {"last": float(last), "prev": float(prev) if prev else None, "ts": int(ts)}
 
 
@@ -119,12 +131,14 @@ def collect(now: float, get=_get) -> tuple[dict, list[str]]:
     quotes, failed = {}, []
     for iid, sym in YAHOO.items():
         q = None
-        try:
-            q = clean(iid, parse_yahoo(get(yahoo_url(sym))), now)
+        for one in (sym if isinstance(sym, tuple) else (sym,)):
+            try:
+                q = clean(iid, parse_yahoo(get(yahoo_url(one))), now)
+            except Exception:  # noqa: BLE001
+                q = None
             if q:
-                q["src"] = "Yahoo Finance " + sym
-        except Exception:  # noqa: BLE001
-            q = None
+                q["src"] = "Yahoo Finance " + one
+                break
         if not q and iid in STOOQ:
             try:
                 q = clean(iid, parse_stooq(get(stooq_url(STOOQ[iid]))), now)

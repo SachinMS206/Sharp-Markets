@@ -16,6 +16,13 @@ class ParseTests(unittest.TestCase):
         q = ml.parse_yahoo(yahoo(7318.07, 7349.16))
         self.assertEqual(q, {"last": 7318.07, "prev": 7349.16, "ts": NOW - 60})
 
+    def test_yahoo_prev_from_daily_bars(self):
+        day = 86400
+        payload = {"chart": {"result": [{"meta": {"regularMarketPrice": 7318.07, "previousClose": 7301.3, "regularMarketTime": NOW, "gmtoffset": 0},
+                   "timestamp": [NOW - 2 * day, NOW - day, NOW], "indicators": {"quote": [{"close": [7301.3, 7349.16, 7318.07]}]}}]}}
+        q = ml.parse_yahoo(payload)
+        self.assertEqual(q["prev"], 7349.16)        # yesterday's bar, not the lagging meta field
+
     def test_yahoo_empty(self):
         self.assertIsNone(ml.parse_yahoo('{"chart":{"result":null,"error":{"code":"Not Found"}}}'))
 
