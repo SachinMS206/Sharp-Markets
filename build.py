@@ -2,6 +2,7 @@
 data.js stays a separate file at the repo root so the daily refresh only touches figures, never code.
 """
 import hashlib
+import json
 import re
 import pathlib, sys
 
@@ -50,7 +51,14 @@ def page(data_tag, app):
 # so the static first screen above paints while they download.
 (ROOT / "app.js").write_text(js)
 ver = hashlib.sha256(js.encode()).hexdigest()[:10]
-(ROOT / "index.html").write_text(page("".join(f'<script defer src="{f}"></script>' for f in ["contact.js", "data.js", "history.js", "research.js", "credit.js", "credit_research.js"]), f'<script defer src="app.js?v={ver}"></script>'))
+# The data files change every day without a rebuild, so they are loaded with a five-minute version
+# stamp: a browser or CDN can never show a copy more than a few minutes old. They are written in
+# order by the parser (document.write), so they run before the deferred app.
+DATA_FILES = ["contact.js", "data.js", "history.js", "research.js", "credit.js", "credit_research.js"]
+loader = ("<script>(function(){var v=Math.floor(Date.now()/3e5);" + json.dumps(DATA_FILES) +
+          ".forEach(function(f){var u=f+'?v='+v;try{document.write('<script src=\"'+u+'\"><\\/script>')}"
+          "catch(e){var s=document.createElement('script');s.src=u;s.async=false;document.head.appendChild(s)}})})()</script>")
+(ROOT / "index.html").write_text(page(loader, f'<script defer src="app.js?v={ver}"></script>'))
 if "--test" in sys.argv:  # single self-contained file for local testing
     (ROOT / "test.html").write_text(page("<script>" + (ROOT / "data.js").read_text() + "</script>" + (("<script>" + (ROOT / "history.js").read_text() + "</script>") if (ROOT / "history.js").exists() else "") + (("<script>" + (ROOT / "research.js").read_text() + "</script>") if (ROOT / "research.js").exists() else "") + (("<script>" + (ROOT / "credit.js").read_text() + "</script>") if (ROOT / "credit.js").exists() else "") + (("<script>" + (ROOT / "credit_research.js").read_text() + "</script>") if (ROOT / "credit_research.js").exists() else ""), "<script>" + js + "</script>"))
 print("built index.html")
