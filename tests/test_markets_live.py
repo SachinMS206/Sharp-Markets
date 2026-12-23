@@ -14,7 +14,7 @@ def yahoo(price, prev, ts=NOW - 60):
 class ParseTests(unittest.TestCase):
     def test_yahoo(self):
         q = ml.parse_yahoo(yahoo(7318.07, 7349.16))
-        self.assertEqual(q, {"last": 7318.07, "prev": 7349.16, "ts": NOW - 60})
+        self.assertEqual((q["last"], q["prev"], q["ts"]), (7318.07, 7349.16, NOW - 60))
 
     def test_yahoo_prev_from_daily_bars(self):
         day = 86400
@@ -33,6 +33,32 @@ class ParseTests(unittest.TestCase):
 
     def test_stooq_no_data(self):
         self.assertIsNone(ml.parse_stooq("Symbol,Date,Time,Close\n^XXX,N/D,N/D,N/D\n"))
+
+
+def bars(price, meta_prev, closes, ts):
+    day = 86400
+    return {"chart": {"result": [{"meta": {"regularMarketPrice": price, "chartPreviousClose": meta_prev, "regularMarketTime": ts, "gmtoffset": 0},
+            "timestamp": [ts - (len(closes) - 1 - k) * day for k in range(len(closes))], "indicators": {"quote": [{"close": closes}]}}]}}
+
+
+class ChooseTests(unittest.TestCase):
+    TS = int(ml.datetime(2026, 12, 23, 6, 0, tzinfo=ml.timezone.utc).timestamp())   # a Wednesday
+
+    def _get(self, one_day, five_day):
+        return lambda url: json.dumps(one_day if "range=1d" in url else five_day)
+
+    def test_index_uses_yesterdays_bar(self):
+        g = self._get(bars(7318.07, 7301.3, [7318.07], self.TS), bars(7318.07, 7200, [7301.3, 7349.16, 7318.07], self.TS))
+        self.assertEqual(ml.quote_yahoo("^GSPC", g)["prev"], 7349.16)
+
+    def test_index_with_missing_bar_uses_meta(self):
+        five = bars(60196.6, 1, [61437.0, None, 60196.6], self.TS)   # yesterday's bar missing
+        g = self._get(bars(60196.6, 61013.6, [60196.6], self.TS), five)
+        self.assertEqual(ml.quote_yahoo("^N225", g)["prev"], 61013.6)
+
+    def test_futures_use_meta(self):
+        g = self._get(bars(89.62, 91.34, [89.62], self.TS), bars(89.62, 80, [90.2, 93.9, 89.62], self.TS))
+        self.assertEqual(ml.quote_yahoo("BZ=F", g)["prev"], 91.34)
 
 
 class CleanTests(unittest.TestCase):

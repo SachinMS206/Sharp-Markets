@@ -18,7 +18,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 UA = "Mozilla/5.0 (compatible; SharpMarkets/1.0; +https://sachinms206.github.io/Sharp-Markets/)"
@@ -56,14 +56,15 @@ def _get(url: str, retries: int = 2, pause: float = 1.5) -> str:
     raise RuntimeError(f"{url}: {err}")
 
 
-def yahoo_url(sym: str) -> str:
-    return f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=1d&interval=1d"
+def yahoo_url(sym: str, rng: str = "1d") -> str:
+    return f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range={rng}&interval=1d"
 
 
 def parse_yahoo(payload: str | dict) -> dict | None:
-    """Latest price and the previous session's close. The previous close comes from the daily
-    bars (the last bar dated before the latest trade), because the meta 'previousClose' field
-    can lag by a session."""
+    """Latest price, its time, and a previous close.
+
+    With daily bars in the payload, the previous close is the last bar dated before the latest
+    trade (and prev_day is that bar's date); otherwise it is the chart's previousClose fields."""
     j = json.loads(payload) if isinstance(payload, str) else payload
     res = ((j or {}).get("chart") or {}).get("result") or []
     if not res:
@@ -75,15 +76,41 @@ def parse_yahoo(payload: str | dict) -> dict | None:
         return None
     off = int(m.get("gmtoffset") or 0)
     day = lambda t: datetime.fromtimestamp(int(t) + off, timezone.utc).date()
-    prev = None
+    prev, prev_day = None, None
     stamps = r0.get("timestamp") or []
     closes = (((r0.get("indicators") or {}).get("quote") or [{}])[0] or {}).get("close") or []
     for t, c in zip(stamps, closes):
         if c is not None and day(t) < day(ts):
-            prev = float(c)
+            prev, prev_day = float(c), day(t)
     if prev is None:                     # no earlier bar in the window: fall back to the meta fields
         prev = m.get("chartPreviousClose") or m.get("previousClose")
-    return {"last": float(last), "prev": float(prev) if prev else None, "ts": int(ts)}
+    return {"last": float(last), "prev": float(prev) if prev else None, "ts": int(ts),
+            "prev_day": prev_day, "day": day(ts)}
+
+
+def prev_business_day(d):
+    d -= timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= timedelta(days=1)
+    return d
+
+
+def quote_yahoo(sym: str, get=None) -> dict | None:
+    """Yahoo's two previous-close sources each fail somewhere: the chart's previousClose field lags
+    a session for US and European indices, and the daily bars can miss a session (Japan) or span a
+    futures roll. Futures and FX use the field (same contract); indices use the daily bar when it is
+    the previous business day's, otherwise the field."""
+    get = get or _get
+    q = parse_yahoo(get(yahoo_url(sym, "1d")))
+    if not q or sym.endswith(("=F", "=X")):
+        return q
+    try:
+        b = parse_yahoo(get(yahoo_url(sym, "5d")))
+    except Exception:  # noqa: BLE001
+        b = None
+    if b and b["prev_day"] is not None and b["prev_day"] == prev_business_day(q["day"]):
+        q["prev"] = b["prev"]
+    return q
 
 
 def stooq_url(sym: str) -> str:
@@ -133,7 +160,7 @@ def collect(now: float, get=_get) -> tuple[dict, list[str]]:
         q = None
         for one in (sym if isinstance(sym, tuple) else (sym,)):
             try:
-                q = clean(iid, parse_yahoo(get(yahoo_url(one))), now)
+                q = clean(iid, quote_yahoo(one, get), now)
             except Exception:  # noqa: BLE001
                 q = None
             if q:
