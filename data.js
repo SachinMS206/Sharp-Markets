@@ -10,10 +10,10 @@ const INST = [
  {id:"ndx",name:"Nasdaq-100",cls:"Equities",last:27865.04,day:1.22,mon:null,dp:2,src:"il23dec"},
  {id:"sox",name:"Philadelphia Semis (22 Dec)",cls:"Equities",last:9662.63,day:-4.57,mon:2.37,dp:2,src:"ceo22dec",note:"Fell 4.57% on 22 December on the China chip-export bill; Nvidia (+4.4%), Broadcom (+2.8%) and AMD (+2.5%) rebounded on 23 December, but the index close was not on the record."},
  {id:"vix",name:"VIX",cls:"Equities",last:15.77,day:-9.09,mon:null,dp:2,src:"yf23dec"},
- {id:"sensex",name:"BSE Sensex",cls:"Equities",last:82965.33,day:0.16,mon:-2.41,dp:0,src:"kotak23dec"},
- {id:"nifty",name:"Nifty 50",cls:"Equities",last:25526,day:0.24,mon:-2.39,dp:2,src:"kotak23dec",note:"Ended a two-day fall on 23 December, led by banks, autos and property, while IT fell 1.28%; the rupee closed at 92.845 per dollar."},
- {id:"nikkei",name:"Nikkei 225",cls:"Equities",last:60196.63,day:-1.34,mon:0.21,dp:2,src:"adhoc23dec",note:"Fell 1.34% on 23 December, its second daily fall, as Advantest and Tokyo Electron led chip names down; Tokyo closed before the US trade-truce news."},
- {id:"topix",name:"Topix (22 Dec)",cls:"Equities",last:3921.51,day:0.3,mon:1.1,dp:2,src:"xin22dec"},
+ {id:"sensex",name:"BSE Sensex (24 Dec)",cls:"Equities",last:82179.20,day:-0.95,mon:-3.34,dp:0,src:"hdfc24dec",note:"Fell 786 points on 24 December as 27 of the 30 stocks declined, on US inflation and January Fed-hike fears in thin pre-Christmas trade."},
+ {id:"nifty",name:"Nifty 50 (24 Dec)",cls:"Equities",last:25280.40,day:-0.96,mon:-3.33,dp:2,src:"hdfc24dec",note:"Fell 245.60 points on 24 December with every sector index lower and IT, FMCG and property down about 2%; the rupee closed at 92.93 per dollar."},
+ {id:"nikkei",name:"Nikkei 225 (24 Dec)",cls:"Equities",last:60615.39,day:0.70,mon:0.91,dp:2,src:"arm24dec",note:"Rose 0.70% on 24 December, ending a two-day fall, after China confirmed the trade-truce extension and oil fell; Nissan jumped almost 10%."},
+ {id:"topix",name:"Topix (24 Dec)",cls:"Equities",last:3925.33,day:0.66,mon:1.2,dp:2,src:"arm24dec"},
  {id:"stoxx",name:"STOXX Europe 600",cls:"Equities",last:657,day:1.02,mon:2.03,dp:0,src:"lb23dec",note:"A fifth straight gain on 23 December, about 4.5% over the run, led by banks and defence."},
  {id:"dax",name:"DAX",cls:"Equities",last:26305,day:1.41,mon:3.67,dp:0,src:"lb23dec"},
  {id:"cac",name:"CAC 40",cls:"Equities",last:8355,day:1.07,mon:2.51,dp:0,src:"lb23dec"},
@@ -279,7 +279,17 @@ const SOURCES = {
  kotak23dec:["Kotak Neo, closing bell 23 December 2026: Sensex snaps two-day losing streak", "https://www.kotakneo.com/news/market-news/closing-bell-23-december-2026-sensex-snaps-two-day-losing-streak-gains-134-points-nifty-above-25500/"],
  adhoc23dec:["Ad-hoc News, Nikkei 225 closes 1.34% lower at 60,196.63 on chip curbs, 23 Dec 2026", "https://www.ad-hoc-news.de/boerse/news/marktberichte/nikkei-225-closes-1-34-prozent-lower-at-60-196-63-on-chip-curbs/70697242"],
  tcc23dec:["The Company Chronicle, crypto prices today, 23 Dec 2026 (08:08 ET)", "https://thecompanychronicle.com/story/crypto-prices-today-december-23-2026"],
- fortbtc23dec:["Fortune, current price of bitcoin, 23 Dec 2026", "https://fortune.com/article/price-of-bitcoin-12-23-2026/"]
+ fortbtc23dec:["Fortune, current price of bitcoin, 23 Dec 2026", "https://fortune.com/article/price-of-bitcoin-12-23-2026/"],
+ kitco24dec:["Kitco, gold and silver extend gains as dollar eases, US–China trade truce lifts Christmas Eve markets, 24 Dec 2026 (08:31 ET)", "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-extend-gains-dollar-eases-us-china-trade-truce-lifts"],
+ il24dec:["investingLive, NA morning kickstart: stocks rise and the USD slips as traders head into Christmas, 24 Dec 2026", "https://investinglive.com/technical-analysis/na-morning-kickstart-stocks-rise-and-the-usd-slips-as-traders-head-into-christmas/"],
+ tcc24dec:["The Company Chronicle, before the bell: China confirms truce, futures rise, 24 Dec 2026", "https://thecompanychronicle.com/story/before-the-bell-december-24-2026"],
+ brnk24dec:["Reuters via Business Recorder, Japan's Nikkei rises as tech tracks US peers and lower oil, 24 Dec 2026", "https://www.brecorder.com/news/40455152/japans-nikkei-rises-as-tech-stocks-track-us-peers-lower-oil-boosts-sentiment"],
+ brasia24dec:["Reuters via Business Recorder, US–China trade truce lends Christmas lift to stocks, 24 Dec 2026", "https://www.brecorder.com/news/40455139/us-china-trade-truce-lends-christmas-lift-to-stocks"],
+ ds24dec:["Dimsum Daily, Hang Seng closes 103 points higher at 22,697 in half-day session, 24 Dec 2026", "https://www.dimsumdaily.hk/hang-seng-index-closes-103-points-higher-at-22697-in-christmas-eve-half-day-session/"],
+ se24dec:["Seoul Economic Daily, KOSPI closes at 5,246 on Christmas Eve, 24 Dec 2026", "https://en.sedaily.com/market/2026/12/24/kospi-pulls-back-at-5300-threshold-on-christmas-eve-closes"],
+ gv24dec:["Global View, overnight: trade-truce extension lifts Asian stocks, 24 Dec 2026", "https://global-view.com/market-desk/overnight-us-china-truce-extension-asia/"],
+ arm24dec:["Armenpress, Asian stocks up, 24 Dec 2026", "https://armenpress.am/en/article/1269204"],
+ hdfc24dec:["HDFC Sky, market close 24 December 2026: Sensex falls 786 points, Nifty slips", "https://hdfcsky.com/news/market-close-report-today-december-24-2026-nifty-sensex-plunge-as-oil-fed-scare-stocks"]
 };
 
 /* Monthly paths: recorded anchor points [index, value]; everything between anchors is modelled */
@@ -301,7 +311,7 @@ const PATHS = {
 const CURVE = [["1M",4.31],["3M",4.45],["1Y",4.76],["2Y",4.86],["5Y",4.86],["10Y",5.02],["30Y",5.41]]; // 21 Dec, FRED via the data pipeline (the site overlays newer pipeline data)
 
 const CENTRAL_BANKS = [
- {cb:"Federal Reserve",ccy:"USD",rate:"4.00–4.25%",mid:4.125,last:"9 Dec: +25 bp, 12–0 (second rise of 2026)",next:"27 Jan",lean:"About 83–85% priced for +25 bp in January after core PCE rose to 3.4% in November; markets expect at least two rises in 2027",src:"il23dec",nd:"2027-01-27",dir:"hike",region:"Americas"},
+ {cb:"Federal Reserve",ccy:"USD",rate:"4.00–4.25%",mid:4.125,last:"9 Dec: +25 bp, 12–0 (second rise of 2026)",next:"27 Jan",lean:"About 85% priced for +25 bp in January (CME FedWatch, 24 Dec), up from 83% before November's core PCE rose to 3.4%; markets expect at least two rises in 2027",src:"kitco24dec",nd:"2027-01-27",dir:"hike",region:"Americas"},
  {cb:"European Central Bank",ccy:"EUR",rate:"2.75% (deposit)",mid:2.75,last:"17 Dec: +25 bp",next:"4 Feb",lean:"Meeting by meeting; sources say March is the first chance for another rise",src:"ecb17dec",nd:"2027-02-04",dir:"hike",region:"Europe"},
  {cb:"Bank of England",ccy:"GBP",rate:"4.00%",mid:4.0,last:"17 Dec: hold, 5–4 (four voted for 4.25%)",next:"4 Feb",lean:"About 60% priced for a February rise; CPI now seen near 4% by mid-2027",src:"boe17dec",nd:"2027-02-04",dir:"hold",region:"Europe"},
  {cb:"Bank of Japan",ccy:"JPY",rate:"1.50%",mid:1.5,last:"18 Dec: +25 bp, 7–2",next:"22 Jan",lean:"Minutes released 23 December show members agree rates need to keep rising, some urging a swift move toward neutral",src:"kitfx23dec",nd:"2027-01-22",dir:"hike",region:"Asia-Pacific"},
@@ -322,7 +332,7 @@ const CALENDAR = [
  {d:"Tue 29 Dec",t:"",what:"US 7-year note auction",prev:"",cons:"",tag:"Markets"},
  {d:"Wed 30 Dec",t:"14:00 ET",what:"FOMC minutes (8–9 December meeting)",prev:"",cons:"",tag:"Central bank"},
  {d:"Thu 31 Dec",t:"09:30 CST",what:"China official PMIs (December)",prev:"Manufacturing 49.4",cons:"",tag:"Macro"},
- {d:"Fri 1 Jan",t:"",what:"New Year's Day: US, UK, European and Japanese markets closed",prev:"",cons:"",tag:"Markets"},
+ {d:"Fri 1 Jan",t:"",what:"New Year's Day: US, UK, European and Japanese markets closed; deadline for President Trump to act on the China chip-export bill",prev:"",cons:"",tag:"Markets"},
  {d:"Tue 5 Jan",t:"10:00 ET",what:"US ISM manufacturing (December); next Anthropic lockup tranche expires",prev:"55.4",cons:"",tag:"Macro"},
  {d:"Wed 6 Jan",t:"11:00 CET",what:"Euro-area flash inflation (December)",prev:"3.7%",cons:"",tag:"Macro"},
  {d:"Thu 7 Jan",t:"10:00 ET",what:"US ISM services (December)",prev:"55.8",cons:"",tag:"Macro"},
@@ -431,7 +441,7 @@ const MONTH_LABEL = "Dec";   /* the month the 'mon' changes cover */
 const SECTOR_LABEL = "November";   /* the period of SECTORS[1] */
 
 /* ===== Page copy: dated sentences the site's pages show; rewritten with the data each weekday morning. ===== */
-const COPY = {"cbHead": "Central banks: who decides next", "cbDek": "No decisions until late January: Norges Bank (21 January) and the Bank of Japan (22 January) go first, then the Bank of Canada and the Fed (both 27 January); the Fed is about 83–85% priced to hike again after core PCE rose to 3.4%.", "cbSummary": "Six of the 11 banks raised rates at their latest meeting, all in December: the Fed, ECB, Bank of Japan, Reserve Bank of India, Reserve Bank of New Zealand and Bank of Canada. The Bank of England (by 5–4), RBA, Riksbank and Norges Bank held after rising earlier in the year, and the Swiss National Bank is still at zero. None cut. The Bank of Japan's minutes, out on 23 December, show its board agrees rates need to keep rising.", "cbSummarySrc": ["fed9dec", "ecb17dec", "boe17dec", "boj18dec", "kitfx23dec", "il23dec"], "calHead": "The next five weeks", "calSrc": ["blscal", "beacal", "fomccal", "mkthrs", "cibcwk", "lb23dec", "yf23dec"], "mhDek": "Every US bear market since 1929, and how 2026's pullbacks compare.", "mhNote": "November 2026's correction, at a little over 10%, would be a short bar on this scale; the S&P 500 was up about 7.8% for 2026 at the 23 December close.", "globalNote": "On 23 December European shares rose for a fifth day and India ended a two-day fall, while the Nikkei fell 1.34% on chip curbs before the US–China trade-truce news arrived.", "hyNote": "377 bp on 26 Nov was the widest since May 2025"};
+const COPY = {"cbHead": "Central banks: who decides next", "cbDek": "No decisions until late January: Norges Bank (21 January) and the Bank of Japan (22 January) go first, then the Bank of Canada and the Fed (both 27 January); the Fed is about 85% priced to hike again after core PCE rose to 3.4%.", "cbSummary": "Six of the 11 banks raised rates at their latest meeting, all in December: the Fed, ECB, Bank of Japan, Reserve Bank of India, Reserve Bank of New Zealand and Bank of Canada. The Bank of England (by 5–4), RBA, Riksbank and Norges Bank held after rising earlier in the year, and the Swiss National Bank is still at zero. None cut. The Bank of Japan's minutes, out on 23 December, show its board agrees rates need to keep rising.", "cbSummarySrc": ["fed9dec", "ecb17dec", "boe17dec", "boj18dec", "kitfx23dec", "il23dec", "kitco24dec"], "calHead": "The next five weeks", "calSrc": ["blscal", "beacal", "fomccal", "mkthrs", "cibcwk", "lb23dec", "yf23dec", "il24dec"], "mhDek": "Every US bear market since 1929, and how 2026's pullbacks compare.", "mhNote": "November 2026's correction, at a little over 10%, would be a short bar on this scale; the S&P 500 was up about 7.8% for 2026 at the 23 December close.", "globalNote": "On 24 December Tokyo rose 0.70% and Seoul and Hong Kong edged higher after China confirmed the trade-truce extension, while India fell almost 1% on fears of another Fed rise.", "hyNote": "377 bp on 26 Nov was the widest since May 2025"};
 
 /* ===== Daily notes, newest first. A scheduled task adds one after each New York close. ===== */
 const NOTES = [
@@ -464,8 +474,8 @@ const COTD = {date:"23 Dec 2026",title:"Oil fell, and almost everything it had h
 /* ===== Fed & rates ===== */
 const FED = {range:"4.00–4.25%",text:"Federal funds target range. The Fed raised rates by 25 bp on 9 December, its second rise of 2026, by 12 votes to 0; the median projection sees 4.6% at the end of 2027. November's core PCE, its preferred gauge, rose to 3.4%, the highest since November 2023.",
  next:"Wednesday 27 January 2027, 14:00 ET",nextISO:"2027-01-27T19:00:00Z",nextNote:"Meeting 26–27 January. Minutes of the December meeting are due on 30 December; December CPI comes on 13 January; new projections come in March.",
- odds:[["Hold at 4.00–4.25%",17],["+25 bp to 4.25–4.50%",83],["+50 bp to 4.50–4.75%",0]],
- oddsNote:"Futures on 23 December, after the PCE report: 82.7% for a 25 bp rise in January (Yahoo Finance), about 85% in other reports; markets expect at least two rises in 2027.",src:"yf23dec"};
+ odds:[["Hold at 4.00–4.25%",15],["+25 bp to 4.25–4.50%",85],["+50 bp to 4.50–4.75%",0]],
+ oddsNote:"CME FedWatch on the morning of 24 December: about 85% for a 25 bp rise in January, up from 83% before the 23 December PCE report; markets expect at least two rises in 2027.",src:"kitco24dec"};
 const SPREADS = [["10Y − 2Y","+16 bp"],["10Y − 3M","+57 bp"],["10Y real","2.87%"],["Breakeven (10Y)","2.15%"]];
 
 /* ===== Recession watch ===== */
@@ -484,19 +494,20 @@ const RW_TEXT = {
    bullets: 4–6 one-sentence points; today: [time, event, note]; levels: [market, level, why it matters];
    focus: {id: one of IDEAS, text}; sources: SOURCES keys. ===== */
 const MORNING = {
- date:"Wednesday 23 December 2026", asof:"06:55 London, before the European open",
- headline:"Chip stocks dragged Tokyo and Taiwan lower and gold slipped to a three-week low near $3,590, below Sachin's entry, as markets wait for US PCE inflation at 13:30",
+ date:"Thursday 24 December 2026", asof:"17:50 London, Christmas Eve (compiled after the London close)",
+ headline:"China confirmed the trade-truce extension and Tokyo rose 0.7%, but Indian stocks fell almost 1% on Fed-hike fears, leaving the Nifty 380 points above Sachin's stop",
  bullets:[
-  "Asia was mixed early on Wednesday: the Nikkei fell 0.9% to 60,446 and Taiwan's Taiex 3% (TSMC −3.5%) on the US chip-export bill, while the Hang Seng rose 2.2% to 22,716, the Kospi 0.9% to 5,218 and Shanghai slipped 0.3% to 3,592; the Sensex was about 82,779 in early trade.",
-  "On Tuesday the S&P 500 fell 0.42% to 7,318.07, ending a four-day run, the Nasdaq 1.08% to 24,745.98 and the Dow 0.04% to 49,781.23, as Nvidia lost 4.6% after an S&P downgrade to AA− and Conference Board confidence fell to 92.2 from 102.4; US futures edged lower in Asia and Trump said only \"we'll see\" on signing the chip bill.",
-  "The 10-year Treasury yield held about 5.02%, and futures priced roughly an 83% chance of a Fed rise in January and 59% in March (Tuesday into Wednesday).",
-  "Gold fell to about $3,589 in Asian trade, its lowest in three weeks; WTI settled 3.3% higher at $84.34 and Brent 3.6% higher at $93.90 on Tuesday after attacks on shipping in the Gulf, and WTI eased to $84.15 early Wednesday after Trump said there were no plans to attack Iran.",
-  "The dollar index was 106.16, the euro $1.0684, the yen 161.64 per dollar and bitcoin about $48,300 after a rebound of more than 7% (early Wednesday, Asian time)."],
- today:[["Wed 23 Dec, 13:30 UK","US PCE inflation, personal income and spending (November); final Q3 GDP; durable goods; weekly jobless claims (moved from Thursday)","Headline PCE expected at 3.7% y/y after 3.8%; bank forecasts for core +0.2–0.26% m/m (about 3.3% y/y); Q3 GDP second estimate was 4.3%; claims seen at 190k after 181k"],["Thu 24 Dec","Tokyo CPI (December); early closes","London closes from 12:30 UK; New York at 13:00 ET (18:00 UK)"],["Fri 25 Dec","Christmas Day","UK, US and European markets closed"],["Mon 28 Dec","Boxing Day holiday (UK)","London closed"]],
- levels:[["Gold","About $3,589 (Wednesday, Asian trade)","About 0.2R below the $3,635.40 long entry; the stop is $3,420, target $3,950"],["US 10-year","About 5.02% (Tuesday)","Breakeven pitch entry 2.16%, stop 1.95%, last marked 2.15% on 21 Dec; PCE at 13:30 is the next test"],["HY over IG","261 bp (21 Dec mark)","Decompression pitch entry 278 bp, stop 250 bp: about −0.6R and 11 bp from the stop"],["5s30s curve","55 bp (21 Dec mark)","Steepener entry 58 bp, stop 45 bp, target 85 bp"],["USD/JPY","161.64 (Wednesday, Asian trade)","Inside the 160/163 call spread, last marked +0.64R on 18 Dec"],["EUR/GBP","0.8362 (18 Dec mark)","Below the 0.8385 short entry (+0.30R); stop 0.8460, target 0.8250"]],
- focus:{id:"gold",text:"Sachin's long gold carries the largest share of risk among the live pitches (about 16% of the book's VaR) and at about $3,589 sits roughly 0.2R below the $3,635.40 entry, with the stop at $3,420. His case is that gold turns once real-yield pressure peaks; with the 10-year near 5% and a January rise about 83% priced, today's 13:30 PCE is the next read on whether that peak is close."},
+  "China's Commerce Ministry on Thursday confirmed the six-month extension of the US–China trade truce to 10 July, and most of Asia rose: the Nikkei closed 0.70% higher at 60,615.39, the Topix 0.66% at 3,925.33, the Kospi 0.44% at 5,246.43 and the Hang Seng 103 points at 22,697 in a half-day session, while Taiwan's Taiex gained about 1.9% and Shanghai slipped 0.1%.",
+  "India went the other way: the Sensex fell 786 points (0.95%) to 82,179.20 and the Nifty 0.96% to 25,280.40, with every sector index lower and IT, FMCG and property down about 2%, as US inflation kept a January Fed rise in view; the rupee closed at 92.93 per dollar.",
+  "US stock futures were 0.2–0.3% higher before New York's 13:00 ET (18:00 UK) early close, after Wednesday's 0.82% gain in the S&P 500 to 7,378.44; the STOXX 600 was up 0.21% at 658.42 in the morning, its highest since 17 November, with Frankfurt, Zurich and Milan shut.",
+  "The 10-year Treasury yield was about 5.03% and the 2-year 4.87% at 08:34 ET, and CME FedWatch put the chance of a January Fed rise at about 85%, up from 83% before Wednesday's PCE report.",
+  "Gold rose 0.49% to $3,642.60 at 08:31 ET, just above Sachin's entry, while Brent eased to about $90.14 and WTI to $80.68 after Trump said further action against Iran was not imminent; the euro was $1.0693, sterling $1.2777, the yen 161.94 per dollar and bitcoin back above $48,000.",
+  "The main risk left is the China chip-export bill: Trump has until 1 January to act on it and has not signed, and Beijing is weighing broader rare-earth curbs if it becomes law."],
+ today:[["Thu 24 Dec, 18:00 UK", "New York stocks close early (13:00 ET); bond market recommended to close at 19:00 UK (14:00 ET)", "London closed at 12:30; Frankfurt, Zurich and Milan shut all day"], ["Thu 24 Dec, 23:30 UK", "Tokyo CPI (December), 08:30 JST on Friday", "Core expected at 3.2% after 2.9%"], ["Fri 25 Dec", "Christmas Day", "US, UK and European markets closed"], ["Mon 28 Dec", "Boxing Day holiday (UK); US 2- and 5-year note auctions", "London closed; New York reopens"], ["By Fri 1 Jan", "Deadline for Trump to act on the China chip-export bill", "China has threatened countermeasures"]],
+ levels:[["Nifty 50", "25,280.40 (24 Dec close)", "Long entry 26,150.55, stop 24,900: about −0.7R and 380 points from the stop"], ["Gold", "$3,642.60 (08:31 ET)", "Just above the $3,635.40 long entry (about +0.03R); stop $3,420, target $3,950"], ["NT ratio (Nikkei ÷ Topix)", "About 15.44 (24 Dec closes)", "Just below the 15.49 short entry (about +0.1R); stop 15.95, target 14.60"], ["5s30s curve", "About 56 bp (5-year 4.87%, 30-year 5.43%, 08:34 ET)", "Steepener entry 58 bp, stop 45 bp, target 85 bp"], ["USD/JPY", "161.94 (08:34 ET)", "Inside the 160/163 call spread, last marked +0.64R on 18 Dec"], ["EUR/GBP", "About 0.8369 (EUR/USD 1.0693, GBP/USD 1.2777, 08:34 ET)", "Below the 0.8385 short entry (about +0.2R); stop 0.8460, target 0.8250"]],
+ focus:{id:"india",text:"Sachin's long Nifty is the live pitch today's news hit hardest: the index fell 0.96% to 25,280.40, about −0.7R from the 26,150.55 entry and 380 points above the 24,900 stop. His case rests on domestic growth and cheaper oil, and Brent did ease again to about $90; what weighed today was the Fed, with a January rise about 85% priced, and a rupee at 92.93."},
  method:"Compiled from overnight news and the site's data for a 60-second read; rewritten automatically each weekday morning.",
- sources:["n4j23dec","xin23dec","brec23dec","piq23dec","mit23dec","fxs23dec","adm23dec"]
+ sources:["hdfc24dec", "arm24dec", "brnk24dec", "brasia24dec", "ds24dec", "se24dec", "gv24dec", "tcc24dec", "kitco24dec", "il24dec"]
 };
 
 /* ===== World economy table: [economy, policy rate, inflation, unemployment] ===== */
@@ -538,14 +549,14 @@ const IDEAS = [
  {id:"gold",title:"Positioning is washed out: long gold",short:"Long gold",dir:"Long",asset:"Commodities",conv:"Medium",horizon:"1–3 months",date:"30 Nov 2026",
   entry:3635.40,target:3950,stop:3420,unit:"",dp:0,pnlUnit:"%",levelKey:"gold",
   instrument:"Long spot gold (or a gold ETF / micro futures). Stop below the 15-month low.",
-  oneLine:"Gold is back at about $3,623, within 0.4% of the $3,635.40 entry, after core inflation hit a three-year high.",
-  mispriced:"Gold rose 0.66% to about $3,623 on 23 December, about 0.35% below the $3,635.40 entry (about −0.06R) and $203 above the $3,420 stop, recovering from a three-week low near $3,589 earlier in the day. Core PCE rose to 3.4% and futures still price about an 83–85% chance of a January Fed rise, so the real-yield pressure the pitch is waiting to see peak has not eased: a 5-year TIPS auction cleared at 2.712%, the highest real yield since 2008. The case is unchanged: the selling came from real yields and the dollar, and gold turns once that pressure peaks.",
+  oneLine:"Gold rose to about $3,643 on the morning of 24 December, just above the $3,635.40 entry, as the dollar eased.",
+  mispriced:"Gold rose 0.66% to about $3,623 on 23 December, about 0.35% below the $3,635.40 entry (about −0.06R) and $203 above the $3,420 stop, recovering from a three-week low near $3,589 earlier in the day. Core PCE rose to 3.4% and futures still price about an 83–85% chance of a January Fed rise, so the real-yield pressure the pitch is waiting to see peak has not eased: a 5-year TIPS auction cleared at 2.712%, the highest real yield since 2008. On the morning of 24 December spot gold rose 0.49% to $3,642.60 (08:31 ET), just above the entry (about +0.03R), as the dollar index eased to about 106.30. The case is unchanged: the selling came from real yields and the dollar, and gold turns once that pressure peaks.",
   why:["Speculative positioning was near the bottom of its one-year range at entry, and gold and silver are deeply oversold (RSI near 25), so there are fewer forced sellers left.", "Inflation is still high and rising at the core (PCE 3.4%), the classic support for gold once real-yield pressure eases.", "The dollar index is 106.37, near its 21-month high: a turn lower would help gold directly."],
   catalysts:["FOMC minutes, 30 December", "December jobs report, 8 January", "December CPI, 13 January", "FOMC decision, 27 January"],
   risks:["The Fed signals more hikes into 2027 and real yields keep rising.", "The dollar breaks above its 16 December high of 106.65.", "Central-bank buying slows."],
   wrong:"A close below $3,420 (below the 15-month low near $3,426).",
   sizing:"Risk is about 5.9% to the stop, so position at roughly one sixth of normal notional for a 1% capital risk.",
-  live:"OANDA:XAUUSD",src:["il23dec", "pce23dec", "yf23dec", "cc23dec", "rio22dec", "fed9dec", "kitco", "miyano", "mitrade"]},
+  live:"OANDA:XAUUSD",src:["kitco24dec", "il23dec", "pce23dec", "yf23dec", "cc23dec", "rio22dec", "fed9dec", "kitco", "miyano", "mitrade"]},
  {id:"usdjpy",title:"Two hikes, same gap: USD/JPY call spread",short:"USD/JPY 160/163 call spread",dir:"Long (capped)",asset:"FX",conv:"Medium",horizon:"1 month",date:"30 Nov 2026",
   entry:159.51,target:163,stop:null,unit:"",dp:2,pnlUnit:"%",levelKey:"usdjpy",option:{K1:160,K2:163,T:1/12,vol:10,rd:1.25,rf:3.9},
   instrument:"Buy a one-month USD/JPY 160 call and sell a 163 call. Maximum loss is the premium; maximum gain is the 3-yen width less the premium.",
@@ -656,25 +667,25 @@ IDEAS.push(
  {id:"india",title:"The oil hedge with momentum: long Indian equities",short:"Long Nifty 50",dir:"Long",asset:"Equities / EM",conv:"Medium",horizon:"3–6 months",date:"30 Nov 2026",theme:"oil",
   entry:26150.55,target:28000,stop:24900,unit:"",dp:0,pnlUnit:"%",levelKey:"nifty",
   instrument:"Long Nifty 50 futures (or an India ETF in US dollars, which adds rupee exposure).",
-  oneLine:"The Nifty ended a two-day fall at 25,526 on 23 December, still about 2.4% below entry (about −0.5R).",
-  mispriced:"The Nifty closed at 25,526 on 23 December, up 0.24% but about 2.4% below the 26,150.55 entry (about −0.5R) and 626 points above the stop. December brought a 50 bp rise in the RBI's repo rate to 6.00%, CPI inflation of 6.17% and a rupee that has slipped to 92.845 per dollar from about 92.4 at entry. Two things moved in the pitch's favour on 23 December: Brent fell 3.5% to $90.65, and banks and autos led the market while IT fell 1.28%, the domestic-growth rotation the case relies on. Foreign investors, net sellers for 2026 even after November's record buying, still have room to rebuild positions.",
+  oneLine:"The Nifty fell 0.96% to 25,280.40 on 24 December, about 3.3% below entry (about −0.7R) and 380 points above the stop.",
+  mispriced:"The Nifty fell 0.96% to 25,280.40 on 24 December, about 3.3% below the 26,150.55 entry (about −0.7R) and 380 points above the 24,900 stop, as every sector index fell in thin pre-Christmas trade and US inflation kept a January Fed rise about 85% priced; the rupee closed at 92.93. The day before, it had closed at 25,526, up 0.24%. December brought a 50 bp rise in the RBI's repo rate to 6.00%, CPI inflation of 6.17% and a rupee that has slipped to 92.845 per dollar from about 92.4 at entry. Two things moved in the pitch's favour on 23 December: Brent fell 3.5% to $90.65, and banks and autos led the market while IT fell 1.28%, the domestic-growth rotation the case relies on. Foreign investors, net sellers for 2026 even after November's record buying, still have room to rebuild positions.",
   why:["India has the least AI exposure among large markets, and on 23 December its IT stocks fell while banks, autos and property rose: the market is being driven by domestic growth.", "Cheaper oil helps India's trade balance directly; Brent's fall to $90.65 reverses most of Tuesday's jump.", "Momentum after a long underperformance tends to persist while foreign ownership is rebuilding."],
   catalysts:["RBI decision, 5 February", "Monthly foreign portfolio flow data", "Oil and the Gulf"],
   risks:["Oil spikes again on a Hormuz escalation.", "A strong dollar and Fed hikes pull money back out of emerging markets; the rupee is weaker at about 92.8.", "Valuations are not cheap after November's rally."],
   wrong:"A close below 24,900, or foreign flows turning to sustained net selling.",
   sizing:"Risk is about 4.8% to the stop.",
-  live:"NSE:NIFTY",src:["kotak23dec", "rig23dec", "univ22dec", "rbi4dec", "incpi14dec", "nifty", "fpi", "fpi2"]},
+  live:"NSE:NIFTY",src:["hdfc24dec", "kotak23dec", "rig23dec", "univ22dec", "rbi4dec", "incpi14dec", "nifty", "fpi", "fpi2"]},
  {id:"japan",title:"The index is not the market: long Topix, short Nikkei 225",short:"Topix over Nikkei (short NT ratio)",dir:"Short ratio",asset:"Equities / Japan",conv:"Medium",horizon:"1–3 months",date:"30 Nov 2026",theme:"crowd",
   entry:15.49,target:14.60,stop:15.95,unit:"",dp:2,pnlUnit:"%",levelKey:"nt",
   instrument:"Long Topix futures, short Nikkei 225 futures in equal value (the 'NT ratio' trade). Profit if broad Japanese stocks beat the chip-heavy Nikkei.",
-  oneLine:"Chip names led the Nikkei down 1.34% on 23 December; the NT ratio was about 15.56 at Tuesday's close, near entry.",
-  mispriced:"The Nikkei fell 1.34% to 60,196.63 on 23 December as Advantest and Tokyo Electron led chip names lower on US export curbs, while Tokyo's Prime market breadth was close to even (706 rising, 764 falling). That is the gap the pitch is built on: the price-weighted Nikkei carries the AI-hardware risk, the broad market does not. The NT ratio was 15.56 at the 22 December close (Nikkei 61,013.60, Topix 3,921.51), slightly above the 15.49 entry (about −0.15R); the 23 December Topix close was not on the record. BoJ minutes released the same day said rates need to keep rising, which helps the banks that weigh more in the Topix.",
+  oneLine:"The NT ratio closed about 15.44 on 24 December (Nikkei 60,615.39, Topix 3,925.33), just below the 15.49 entry, after chip names led the Nikkei down on 23 December.",
+  mispriced:"The Nikkei fell 1.34% to 60,196.63 on 23 December as Advantest and Tokyo Electron led chip names lower on US export curbs, while Tokyo's Prime market breadth was close to even (706 rising, 764 falling). That is the gap the pitch is built on: the price-weighted Nikkei carries the AI-hardware risk, the broad market does not. The NT ratio was 15.56 at the 22 December close (Nikkei 61,013.60, Topix 3,921.51), slightly above the 15.49 entry (about −0.15R); on 23 December, with the Topix at 3,899.59, it was about 15.44, and on 24 December, when the Nikkei rose 0.70% and the Topix 0.66% after China confirmed the trade-truce extension, it closed about 15.44 again, just below entry (about +0.1R). BoJ minutes released the same day said rates need to keep rising, which helps the banks that weigh more in the Topix.",
   why:["BoJ hikes widen bank lending margins; banks are a large part of the Topix and a small part of the Nikkei, and the BoJ's minutes say rates need to keep rising.", "US curbs on chip exports to China hit Japan's chip-equipment makers, such as Advantest and Tokyo Electron, which dominate the Nikkei.", "The pair is close to market-neutral, so it isolates the concentration call from the direction of Japanese stocks."],
   catalysts:["The US chip-export bill: President Trump's decision", "BoJ decision and Outlook Report, 22 January", "Japanese bank results"],
   risks:["A renewed AI rally lifts the Nikkei's chip names: Nvidia rose 4.4% in New York after Tokyo closed on 23 December.", "A veto of the chip bill would remove pressure on Japan's chip-equipment makers.", "Yen moves affect exporters in both indices differently."],
   wrong:"The NT ratio closes above 15.95.",
   sizing:"Equal notional legs; risk about 3% of the ratio to the stop.",
-  live:"INDEX:NKY",src:["adhoc23dec", "kitfx23dec", "xin22dec", "brec23dec", "boj18dec", "cnbc", "nkyfall", "nky2", "boj", "alloc"]},
+  live:"INDEX:NKY",src:["arm24dec", "adhoc23dec", "kitfx23dec", "xin22dec", "brec23dec", "boj18dec", "cnbc", "nkyfall", "nky2", "boj", "alloc"]},
  {id:"eurgbp",title:"Two central banks, two speeds: short EUR/GBP",short:"Short EUR/GBP",dir:"Short",asset:"FX",conv:"Medium",horizon:"1–3 months",date:"30 Nov 2026",theme:"inflation",
   entry:0.8385,target:0.8250,stop:0.8460,unit:"",dp:4,pnlUnit:"%",levelKey:"eurgbp",
   instrument:"Short EUR/GBP spot or forwards (sell euros, buy sterling). Earn the interest-rate difference while you wait.",
@@ -713,15 +724,15 @@ const THEMES = [
 const HOUSE = [
  ["US equities","N","The S&P 500 rose 0.82% on 23 December on a trade truce and cheaper oil, but the index still swings on a handful of chip names and the President's decision on the chip bill. Prefer breadth to the cap-weighted index.",[]],
  ["European equities","N","The STOXX 600 rose for a fifth day to about 657, up about 2% in December, led by banks and defence; the ECB raised rates again on 17 December.",[]],
- ["Japanese equities","OW","Own the broad market, not the chip-heavy Nikkei, which fell 1.34% on 23 December on export curbs; BoJ minutes say rates need to keep rising, which helps the banks.",["japan"]],
- ["Emerging markets: India","OW","The Nifty ended a two-day fall at 25,526 as banks and autos led and IT lagged, and Brent's fall to $90.65 helps; the RBI's 50 bp hike and a rupee near 92.8 are the headwinds.",["india"]],
+ ["Japanese equities","OW","Own the broad market, not the chip-heavy Nikkei, which fell 1.34% on 23 December on export curbs before rising 0.70% on 24 December; BoJ minutes say rates need to keep rising, which helps the banks.",["japan"]],
+ ["Emerging markets: India","OW","The Nifty fell 0.96% to 25,280.40 on 24 December on Fed-hike fears, near the pitch's stop; Brent near $90 helps, while the RBI's 50 bp hike and a rupee at 92.93 are the headwinds.",["india"]],
  ["US Treasuries","UW","Underweight the long end: the 30-year yields 5.41% with core PCE at 3.4% and supply still coming. Curve steepener rather than outright duration.",["steepener"]],
  ["Inflation-linked bonds","OW","Breakevens about 2.15% while core PCE has risen to 3.4%; a 5-year TIPS auction on 23 December cleared at a 2.712% real yield.",["breakevens"]],
  ["Investment-grade credit","N","Spreads about 0.96%: strong balance sheets, but little room to tighten further.",["credit"]],
  ["High-yield credit","UW","Spreads have narrowed to 3.57%, but GDPNow is down to 0.8% and floating-rate borrowers take each Fed hike first.",["credit"]],
  ["US dollar","N","The dollar index is 106.37, near its 21-month high and up about 8% in 2026, with the Fed still hiking. Long only against the yen, with capped risk.",["usdjpy"]],
  ["Sterling","OW","The Bank of England held at 4.00% by 5–4, with a February rise about 60% priced; short EUR/GBP, near 0.8376.",["eurgbp"]],
- ["Gold","OW","Back at about $3,623, close to the entry, and deeply oversold; waiting for real-yield pressure to peak.",["gold"]],
+ ["Gold","OW","About $3,643 on the morning of 24 December, just above the entry; waiting for real-yield pressure to peak.",["gold"]],
  ["Oil","UW","The short-Brent pitch was stopped out on 1 December; Brent fell 3.5% to $90.65 on 23 December, about the pitch's entry level, after Trump eased Iran-strike fears.",["oil"]],
  ["Industrial metals","N","Copper near $12,000 on the LME, below the call-spread strikes; the US–China truce extension helps the demand case. Capped exposure only.",["copper"]],
  ["Crypto","N","Bitcoin about $47,000, swinging 4–5% a day after a December low near $40,800; harvest funding rather than take a direction.",["basis"]],
